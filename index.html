@@ -1635,7 +1635,7 @@ N(Q("Quelle forme dose-t-on pour connaître le statut en vitamine D ?",["La 25(O
 N(A("Relie chaque cible du calcitriol à son effet.",[["Intestin","↑ absorption du calcium et du phosphore"],["Os","Remaniement, minéralisation"],["Rein","↑ réabsorption du calcium et du phosphore"]],"Rôle global : ↑ calcémie et phosphatémie."),
   E(["Les hydroxylations de la vitamine D"," sont réalisées par la vitamine C."],1,"Par des enzymes à cytochrome P450. La vitamine C intervient dans le collagène de l'os.",""),
   CAS("Patient insuffisant rénal chronique, carencé en vitamine D active.",W("Pourquoi lui donne-t-on directement la forme active ?","Le rein réalise la 1α-hydroxylation qui produit le calcitriol (forme active). En insuffisance rénale, cette activation ne se fait plus : donner de la vitamine D native ne suffit pas, on donne la forme déjà active.",["Rein = 1α-hydroxylation","Insuffisance rénale → pas d'activation"]))),
-N(A("Carence ou surdosage en vitamine D ?",[["Rachitisme (enfant)","Carence"],["Ostéomalacie (adulte)","Carence"],["Hypercalcémie, dépôts calciques dans le rein","Surdosage"]],""),
+N(A("Carence ou surdosage en vitamine D ?",[["Rachitisme (enfant)","Carence chez l'enfant"],["Ostéomalacie (adulte)","Carence chez l'adulte"],["Hypercalcémie, dépôts calciques dans le rein","Surdosage"]],""),
   Q("Qui est exposé à la carence en vitamine D ?",["Peu de soleil (hiver, peau couverte, personne âgée) et peu de poissons gras","Les gros mangeurs de viande","Les sportifs uniquement"],"")),
 "5 Vitamines E et K",
 N(Q("La forme la plus active de la vitamine E :",["L'α-tocophérol","Le γ-tocotriénol","Le rétinol"],"Le foie la sélectionne grâce à l'α-TTP."),
@@ -1839,7 +1839,7 @@ N(Q("Pourquoi l'acétyl-CoA a-t-il besoin d'une navette ?",["Les membranes mitoc
 N(Q("Quelle est l'étape clé de la synthèse des AG ?",["Acétyl-CoA → malonyl-CoA par l'acétyl-CoA carboxylase (biotine), irréversible","Citrate → acétyl-CoA","Palmitate → stéarate"],""),
   S("Quelle vitamine est le cofacteur de l'ACC ?",["biotine","b8","vitamine b8","la biotine"],"")),
 N(Q("L'acide gras synthase…",["Complexe multienzymatique du cytosol ; la chaîne reste fixée sur l'ACP","Enzyme de la mitochondrie","Utilise le FAD"],"Fin : la palmityl thioestérase libère le palmitate."),
-  O("Remets les 4 réactions de l'hélice de Wakil dans l'ordre.",["Condensation (+ malonyl, − CO₂)","Réduction (NADPH)","Déshydratation","Réduction (NADPH)"],""),
+  O("Remets les 4 réactions de l'hélice de Wakil dans l'ordre.",["Condensation (+ malonyl, − CO₂)","Réduction de la fonction cétone (NADPH)","Déshydratation","Réduction de la double liaison (NADPH)"],""),
   CAS("On t'interroge sur le bilan de la synthèse d'un palmitate.",W("Explique d'où viennent 7 ATP et 14 NADPH.","7 ATP : il faut 7 malonyl-CoA (un par tour), chacun formé par l'ACC avec 1 ATP. 14 NADPH : 2 réductions par tour × 7 tours. Il faut 8 acétyl-CoA : 1 d'amorçage + 7 transformés en malonyl-CoA.",["7 malonyl-CoA = 7 ATP","2 réductions × 7 tours = 14 NADPH","8 acétyl-CoA"]))),
 N(Q("Que devient le CO₂ fixé par l'ACC ?",["Il est relâché à la condensation","Il est stocké","Il devient de l'urée"],"")),
 "4 AG insaturés",
@@ -2698,6 +2698,365 @@ var CEL_STATIONS=[
  {id:"crep",icon:"tube",name:"La Photocopieuse",sub:"Fiche 4",desc:"Réplication semi-conservative, enzymes, fidélité, télomères, transcription, maturation.",levels:[LV.cl4]},
  {id:"cdefi",icon:"star",name:"Défi de la cellule",sub:"Révision express",desc:"20 notions tirées de la biologie cellulaire.",levels:[{id:"clx",t:"Révision express",s:"Biologie cellulaire",ic:"⏱",defi:"cel",n:20}]}
 ];
+/* ================= BIOLOGIE CELLULAIRE (2) : protéines, mutations, hémostase, cicatrisation (vague 7) ================= */
+var SVG_RIBO=(function(){
+ function trna(x,tilt,col){return '<g transform="translate('+x+',166) rotate('+tilt+')"><rect x="-9" y="-44" width="18" height="36" rx="5" fill="'+col+'"/><rect x="-12" y="-8" width="24" height="8" rx="2" fill="#ffb547"/></g>'}
+ var ticks="";for(var x=22;x<330;x+=18)ticks+='<line x1="'+x+'" y1="164" x2="'+x+'" y2="170" stroke="#72c6ff" stroke-width="2"/>';
+ return '<svg viewBox="0 0 340 230" role="img" aria-label="Un ribosome en train de traduire un ARNm">'+
+ '<ellipse cx="175" cy="182" rx="112" ry="20" fill="#221a3d" stroke="#55d6cf" stroke-width="3"/>'+
+ '<ellipse cx="175" cy="118" rx="118" ry="50" fill="#2d2450" stroke="#ae8dff" stroke-width="3"/>'+
+ '<line x1="14" y1="170" x2="330" y2="170" stroke="#72c6ff" stroke-width="4"/>'+ticks+
+ '<text x="12" y="160" font-family="JetBrains Mono, monospace" font-size="12" fill="#72c6ff">5′</text><text x="316" y="160" font-family="JetBrains Mono, monospace" font-size="12" fill="#72c6ff">3′</text>'+
+ trna(118,-28,"#8f85b3")+trna(175,0,"#d6a8ff")+trna(232,0,"#d6a8ff")+
+ '<g fill="#ff8a70"><circle cx="175" cy="114" r="6"/><circle cx="166" cy="100" r="6"/><circle cx="156" cy="88" r="6"/><circle cx="146" cy="76" r="6"/><circle cx="139" cy="62" r="6"/><circle cx="133" cy="48" r="6"/></g>'+
+ '<circle cx="232" cy="114" r="6" fill="#ffb547"/>'+
+ mk(1,250,197,300,218)+mk(2,264,92,314,60)+mk(3,40,170,24,206)+mk(4,108,138,34,120)+mk(5,178,140,215,22)+mk(6,236,138,292,108)+mk(7,133,48,80,24)+'</svg>';
+})();
+var SVG_CLOU=(function(){
+ function star(cx,cy){var p=[];for(var i=0;i<16;i++){var r=i%2?6:14,t=i*Math.PI/8;p.push((cx+r*Math.cos(t)).toFixed(1)+","+(cy+r*Math.sin(t)).toFixed(1))}return '<polygon points="'+p.join(" ")+'" fill="#d6a8ff" stroke="#ae8dff" stroke-width="1.5"/>'}
+ var endo="";[10,50,90,220,260,300].forEach(function(x){endo+='<rect x="'+x+'" y="150" width="36" height="18" rx="7" fill="#72c6ff" fill-opacity=".55"/>'});
+ return '<svg viewBox="0 0 340 230" role="img" aria-label="Formation du clou plaquettaire sur une brèche du vaisseau">'+
+ '<path d="M0 176 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#ffb547" stroke-width="3"/>'+
+ '<path d="M0 186 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#ffb547" stroke-width="3" opacity=".7"/>'+endo+
+ '<ellipse cx="70" cy="70" rx="14" ry="6" fill="#d6a8ff"/><ellipse cx="262" cy="52" rx="14" ry="6" fill="#d6a8ff"/>'+
+ '<path d="M158 176 l-5 -4 l9 -4 l-9 -4 l9 -4 l-4 -4" fill="none" stroke="#55d6cf" stroke-width="2.5"/>'+
+ '<line x1="166" y1="140" x2="181" y2="131" stroke="#ff8a70" stroke-width="4"/><line x1="192" y1="134" x2="200" y2="144" stroke="#ff8a70" stroke-width="4"/>'+
+ star(158,148)+star(188,126)+star(206,152)+
+ '<g fill="#ffb547"><circle cx="200" cy="106" r="2.5"/><circle cx="212" cy="116" r="2.5"/><circle cx="176" cy="106" r="2.5"/><circle cx="222" cy="136" r="2.5"/></g>'+
+ mk(1,68,160,40,212)+mk(2,252,181,292,214)+mk(3,156,168,112,212)+mk(4,70,70,30,30)+mk(5,214,152,302,124)+mk(6,173,136,132,44)+'</svg>';
+})();
+var SVG_CASC=(function(){
+ function bx(x,y,c){return '<rect x="'+x+'" y="'+y+'" width="72" height="24" rx="8" fill="#2d2450" stroke="'+c+'" stroke-width="2.5"/>'}
+ function ar(x1,y1,x2,y2){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#b4a9d2" stroke-width="2" marker-end="url(#arC)"/>'}
+ function k(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="7" fill="#5fe0b4"/><text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#17122b">K</text>'}
+ return '<svg viewBox="0 0 340 230" role="img" aria-label="La cascade de coagulation"><defs><marker id="arC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b4a9d2"/></marker></defs>'+
+ '<text x="54" y="14" text-anchor="middle" font-size="10" fill="#8f85b3">contact</text><text x="286" y="14" text-anchor="middle" font-size="10" fill="#8f85b3">lésion</text>'+
+ bx(18,22,"#72c6ff")+bx(18,60,"#72c6ff")+bx(18,98,"#72c6ff")+bx(250,22,"#ff8a70")+bx(250,68,"#ff8a70")+bx(134,124,"#ffb547")+bx(134,162,"#ffb547")+bx(134,198,"#ffb547")+
+ ar(54,46,54,59)+ar(54,84,54,97)+ar(286,46,286,67)+ar(90,114,133,132)+ar(286,92,207,132)+ar(170,148,170,161)+ar(170,186,170,197)+
+ k(318,70)+k(88,100)+k(204,126)+k(204,164)+
+ mk(1,250,34,226,34)+mk(2,250,80,226,82)+mk(3,90,34,114,34)+mk(4,90,104,116,84)+mk(5,134,140,100,148)+mk(6,134,176,98,182)+mk(7,134,212,98,216)+'</svg>';
+})();
+var SVG_PLAIE='<svg viewBox="0 0 340 230" role="img" aria-label="Coupe de peau : plaie en phase de prolifération">'+
+ '<rect x="0" y="150" width="340" height="80" fill="#ffb547" fill-opacity=".08"/><rect x="0" y="60" width="340" height="90" fill="#d6a8ff" fill-opacity=".10"/>'+
+ '<rect x="0" y="40" width="112" height="20" fill="#ffb547" fill-opacity=".45"/><rect x="228" y="40" width="112" height="20" fill="#ffb547" fill-opacity=".45"/>'+
+ '<text x="6" y="54" font-size="10" fill="#b4a9d2">épiderme</text><text x="6" y="100" font-size="10" fill="#b4a9d2">derme</text><text x="6" y="196" font-size="10" fill="#b4a9d2">hypoderme</text>'+
+ '<path d="M112 40 Q118 132 170 134 Q222 132 228 40 Z" fill="#ff6b8a" fill-opacity=".30"/>'+
+ '<g fill="#ff6b8a" opacity=".6"><circle cx="150" cy="70" r="2"/><circle cx="182" cy="66" r="2"/><circle cx="168" cy="82" r="2"/><circle cx="200" cy="78" r="2"/><circle cx="140" cy="88" r="2"/></g>'+
+ '<path d="M104 38 Q170 20 236 38 L230 47 Q170 33 110 47 Z" fill="#5a3040" stroke="#ff6b8a" stroke-width="1.5"/>'+
+ '<g fill="#ffb547"><ellipse cx="117" cy="52" rx="6" ry="3.5"/><ellipse cx="128" cy="57" rx="6" ry="3.5"/><ellipse cx="223" cy="52" rx="6" ry="3.5"/><ellipse cx="212" cy="57" rx="6" ry="3.5"/></g>'+
+ '<g fill="none" stroke="#ff4d4d" stroke-width="2.5"><path d="M182 124 q3 -32 11 -32 q8 0 10 32"/><path d="M196 124 q2 -20 8 -20 q6 0 8 20"/></g>'+
+ '<g fill="#55d6cf"><ellipse cx="150" cy="100" rx="11" ry="3.5" transform="rotate(-20 150 100)"/><ellipse cx="162" cy="112" rx="11" ry="3.5" transform="rotate(15 162 112)"/></g>'+
+ '<g><ellipse cx="132" cy="122" rx="12" ry="4" fill="#ff8a70" transform="rotate(30 132 122)"/><ellipse cx="210" cy="122" rx="12" ry="4" fill="#ff8a70" transform="rotate(-30 210 122)"/>'+
+ '<path d="M144 128 l8 0 m-3 -3 l3 3 l-3 3 M198 128 l-8 0 m3 -3 l-3 3 l3 3" fill="none" stroke="#ff8a70" stroke-width="2"/></g>'+
+ mk(1,170,30,204,12)+mk(2,124,55,72,24)+mk(3,176,70,300,82)+mk(4,200,100,300,122)+mk(5,150,100,60,124)+mk(6,132,122,60,164)+'</svg>';
+
+var B_DOM=[["Dominant",""],["Récessif",""],["Codominants",""]];
+var B_RG=[["Réticulum",""],["Golgi",""]];
+var B_FCT=[["Perte de fonction",""],["Gain de fonction",""]];
+var B_TT=[["Transition",""],["Transversion",""]];
+var B_MUT=[["Silencieuse",""],["Faux-sens",""],["Non-sens",""],["Décalage du cadre",""]];
+var B_PKU=[["Normal",""],["Hyperphé légère",""],["Forme modérée",""],["PKU classique",""]];
+var B_CAU=[["Cause interne",""],["Cause externe",""]];
+var B_VK=[["Dépend de la vitamine K",""],["Ne dépend pas de la vitamine K",""]];
+var B_EQ=[["Trop de coagulation",""],["Pas assez de coagulation",""]];
+var B_M=[["Macrophage M1",""],["Macrophage M2",""]];
+var B_RET=[["Diabète",""],["Vieillissement",""],["Infection, biofilm",""]];
+
+/* ---------- FICHE 5 · BIOSYNTHÈSE DES PROTÉINES ---------- */
+LV.cl5a={id:"cl5a",t:"Gènes, code et ribosome",s:"Biologie cellulaire · Fiche 5 (1-3)",ic:"📖",items:[
+"Gènes et allèles",
+N(Q("Un gène, c'est…",["Une portion d'ADN à un locus précis, qui porte l'information pour fabriquer une protéine (ou un ARN)","Une protéine du noyau","Un chromosome entier"],"Notre génome compte ≈ 20 000 gènes codant des protéines."),
+  S("Combien de gènes codant des protéines compte notre génome, environ ?",["20000","20 000","vingt mille"],"")),
+N(A("Relie chaque terme à sa définition.",[["Allèles","Versions d'un même gène, au même locus"],["Homozygote","2 allèles identiques"],["Hétérozygote","2 allèles différents"],["Génotype","Les allèles portés"],["Phénotype","Le caractère observé"]],"Le phénotype dépend du génotype et de l'environnement."),
+  F("Chaque cellule a {2} exemplaires de chaque chromosome (un du père, un de la mère), sauf pour les gènes du chromosome {X} chez l'homme : 1 seul.","")),
+N([T(B_DOM,"S'exprime même avec un seul exemplaire",0,""),T(B_DOM,"Ne s'exprime que chez l'homozygote",1,""),T(B_DOM,"Les deux s'expriment en même temps",2,""),T(B_DOM,"Allèle O du groupe ABO",1,""),T(B_DOM,"Allèles A et B chez un sujet A/B",2,"Phénotype AB, différent de chaque homozygote.")],
+  A("Quel groupe sanguin pour chaque génotype ?",[["A/O","Groupe A"],["B/O","Groupe B"],["A/B","Groupe AB"],["O/O","Groupe O"]],"A et B dominent O ; A et B sont codominants."),
+  CAS("Deux parents en bonne santé ont un enfant atteint de phénylcétonurie.",W("Comment est-ce possible ?","Comme beaucoup de maladies héréditaires du métabolisme (déficits du cycle de l'urée, galactosémie), la phénylcétonurie est récessive. Chaque parent est hétérozygote : porteur sain d'un allèle muté. L'enfant a reçu un allèle muté de chacun : la maladie s'exprime.",["Maladie récessive","Parents hétérozygotes, porteurs sains","Enfant avec 2 allèles mutés"]))),
+"Le code génétique",
+N(Q("Les codons stop sont…",["UAA, UAG, UGA","AUG, GUG, UUG","UUU, CCC, GGG"],"Aucun ARNt ne leur correspond."),
+  [C("Combien de codons « sens » codent les 20 acides aminés ?",61,"4³ = 64 codons = 61 sens + 3 stop."),S("Cite un codon stop.",["uaa","uag","uga"],"UAA, UAG, UGA.")],
+  CAS("La partie codante d'un ARNm s'écrit 5′-AUG GCU UAA-3′.",C("Combien d'acides aminés aura le peptide ?",2,"AUG (méthionine) puis GCU ; UAA est un codon stop, il ne code aucun AA."))),
+N(Q("Le code est « redondant mais non ambigu » : cela veut dire…",["Plusieurs codons pour un même AA, mais un codon = un seul AA","Un codon peut coder plusieurs AA","Chaque AA n'a qu'un seul codon"],"Il est aussi quasi universel."),
+  E(["Il existe bien plus d'ARNt que d'acides aminés,"," et autant d'ARNt que de codons :"," la 3ᵉ base s'apparie de façon souple (« wobble »)."],1,"Il y a moins d'ARNt que de codons : grâce au wobble, un même ARNt lit plusieurs codons.",""),
+  W("Comment un même ARNt peut-il lire plusieurs codons ?","Grâce au « wobble » : la 3ᵉ base du codon s'apparie de façon plus souple avec l'anticodon. C'est pourquoi il y a moins d'ARNt que de codons, mais plus que d'acides aminés.",["3ᵉ base souple (wobble)","Moins d'ARNt que de codons"])),
+N(Q("Le codon AUG sert…",["De codon de départ et de codon de la méthionine à l'intérieur de la protéine","Uniquement de codon stop","Uniquement de codon de départ, sans AA"],"Deux ARNt différents : initiateur et d'élongation."),
+  S("Quel AA porte l'ARNt initiateur chez les eucaryotes ?",["methionine","méthionine","met"],"Chez les bactéries : N-formylméthionine.")),
+N(Q("La sélénocystéine (21ᵉ AA)…",["N'a pas de codon propre : un codon stop (UGA) est relu dans un contexte particulier","A son propre codon","Est apportée telle quelle par l'alimentation"],"Lien avec les apports en sélénium : glutathion peroxydase."),
+  S("À partir de quel AA la sélénocystéine est-elle fabriquée sur son ARNt ?",["serine","sérine"],"Avec du sélénium.")),
+N(Q("Combien de dipeptides différents peut-on former avec les 20 AA ?",["400","40","20"],"20² = 400."),
+  C("Combien de tripeptides différents peut-on former avec les 20 AA ?",8000,"20³ = 8 000 ; une protéine de 500 AA a 20⁵⁰⁰ séquences possibles.")),
+"Activation des AA et ribosome",
+N(Q("Quelle enzyme charge un acide aminé sur son ARNt ?",["L'aminoacyl-ARNt synthétase","La peptidyltransférase","L'ARN polymérase"],"Une par AA (≈ 20)."),
+  [O("Remets l'aminoacylation dans l'ordre.",["L'AA est activé par l'ATP (aminoacyl-AMP + PPi)","L'AA est fixé sur l'extrémité 3′ de son ARNt, l'AMP est libéré","Un facteur d'élongation amène l'aminoacyl-ARNt au ribosome"],"Les 2 premières étapes sont faites par la même enzyme."),
+   F("L'AA est fixé par une liaison {ester} à l'extrémité {3′|3'} (…CCA) de son ARNt.","")],
+  W("Pourquoi dit-on que l'aminoacyl-ARNt synthétase « applique » le code ?","Elle reconnaît à la fois l'acide aminé et l'ARNt (porteur de l'anticodon) : c'est elle qui associe chaque AA au bon ARNt, avec une fonction de relecture. Si elle se trompait, un mauvais AA serait placé dans la protéine.",["Reconnaît l'AA ET l'ARNt","Relecture","Erreur = mauvais AA dans la protéine"])),
+N(Q("L'énergie de l'ATP utilisée pour charger l'AA…",["Est conservée dans la liaison ester et servira à former la liaison peptidique","Est perdue en chaleur","Sert à la translocation"],""),
+  C("Combien de liaisons riches en énergie coûte l'aminoacylation, par AA ?",2,"ATP → AMP + PPi, puis PPi → 2 Pi.")),
+N(A("Relie chaque ribosome à sa composition.",[["Ribosome eucaryote","80S = 40S + 60S"],["Ribosome bactérien","70S = 30S + 50S"]],"Le 70S est la cible de certains antibiotiques."),
+  L("Légende le ribosome en pleine traduction.",SVG_RIBO,["Petite sous-unité","Grande sous-unité","ARNm","Site E","Site P","Site A","Chaîne polypeptidique"],["Noyau","Facteur de libération"],"Le ribosome lit l'ARNm de 5′ vers 3′ : A (arrivée), P (peptide), E (exit).")),
+N(A("Relie chaque site du ribosome à son rôle.",[["Site A","Arrivée de l'ARNt chargé correspondant au codon"],["Site P","ARNt portant la chaîne en cours"],["Site E","ARNt vide, qui va sortir"]],"A = Arrivée, P = Peptide, E = Exit."),
+  A("Petite ou grande sous-unité ?",[["Petite sous-unité","Lit l'ARNm"],["Grande sous-unité","Catalyse la liaison peptidique"]],""))
+]};
+
+LV.cl5b={id:"cl5b",t:"La traduction pas à pas",s:"Biologie cellulaire · Fiche 5 (4-6)",ic:"🏗",items:[
+"Initiation",
+N(Q("Comment la petite sous-unité trouve-t-elle le codon de départ chez les eucaryotes ?",["Elle s'accroche à la coiffe, puis glisse jusqu'au premier AUG (scanning)","Elle se fixe au hasard sur l'ARNm","Elle lit l'ARNm de 3′ vers 5′"],""),
+  O("Remets l'initiation (eucaryotes) dans l'ordre.",["Complexe 43S : petite sous-unité + ARNt-Met initiateur (eIF2-GTP)","Complexe 48S : fixation sur la coiffe m⁷G (eIF4)","Scanning 5′ → 3′ jusqu'au premier AUG","Ajout de la grande sous-unité : ribosome 80S, ARNt-Met au site P"],"eIF = facteurs d'initiation.")),
+N(A("Eucaryotes ou bactéries ?",[["Eucaryotes","Fixation sur la coiffe puis scanning ; ARNt-Met initiateur"],["Bactéries","Séquence de Shine-Dalgarno près de l'AUG ; N-formylméthionine"]],"Chez les bactéries, codons de départ parfois GUG ou UUG."),
+  S("Quel est le premier AA d'une protéine bactérienne ?",["n-formylmethionine","formylmethionine","fmet","n-formylméthionine","formylméthionine"],"")),
+"Élongation et terminaison",
+N(Q("La liaison peptidique est catalysée par…",["La peptidyltransférase, un ARN de la grande sous-unité","Le facteur eEF2","L'aminoacyl-ARNt synthétase"],"Elle ne consomme pas de GTP : elle utilise l'énergie de la liaison ester."),
+  O("Remets le cycle d'élongation dans l'ordre.",["Arrivée de l'aminoacyl-ARNt au site A (eEF1α-GTP)","Liaison peptidique : la chaîne passe de l'ARNt du site P sur l'AA du site A","Translocation : le ribosome avance d'un codon (eEF2-GTP)","L'ARNt vide passe en E puis sort"],"On recommence jusqu'à un codon stop."),
+  CAS("Un aminoacyl-ARNt arrive au site A, mais son anticodon ne correspond pas au codon.",Q("Que se passe-t-il ?",["Il ne reste pas : seul un bon appariement codon-anticodon déclenche l'hydrolyse du GTP","La liaison peptidique se forme quand même","Le ribosome s'arrête définitivement"],"C'est un contrôle de fidélité."))),
+N(Q("Dans quel sens la chaîne d'acides aminés grandit-elle ?",["De l'extrémité N-terminale vers la C-terminale","De la C-terminale vers la N-terminale","Dans les deux sens"],""),
+  F("Le ribosome lit l'ARNm dans le sens {5′ → 3′|5'-3'|5' 3'}.","")),
+N(Q("Que se passe-t-il quand un codon stop arrive au site A ?",["Un facteur de libération (eRF1) s'y place et fait couper la liaison ester entre le dernier AA et l'ARNt du site P","Un ARNt « stop » apporte un dernier AA","Les liaisons peptidiques de la chaîne sont coupées"],"Le ribosome se sépare ensuite en 2 sous-unités, réutilisables."),
+  E(["Au codon stop, un facteur de libération imite la forme d'un ARNt"," et fait couper les liaisons peptidiques de la chaîne :"," la protéine est libérée."],1,"Il fait couper la liaison ester entre le dernier AA et l'ARNt du site P ; les liaisons peptidiques ne sont pas touchées.","")),
+"Le coût de la traduction",
+N(A("Relie chaque étape à son coût, par AA ajouté.",[["Aminoacylation","2 liaisons riches en énergie"],["Arrivée de l'ARNt au site A (eEF1α)","1 GTP"],["Liaison peptidique","0 : énergie de la liaison ester"]],"Translocation (eEF2) : 1 GTP aussi."),
+  C("Combien de liaisons riches en énergie faut-il, environ, par AA ajouté ?",4,"2 (aminoacylation) + 1 GTP (site A) + 1 GTP (translocation), plus l'ATP et le GTP de l'initiation."),
+  [C("Combien de liaisons riches en énergie faut-il, environ, pour une protéine de 300 AA (sans compter l'initiation) ?",1200,"300 × 4 = 1 200."),
+   CAS("Après une période de dénutrition, une patiente est en renutrition.",W("Pourquoi sa dépense énergétique augmente-t-elle ?","La synthèse des protéines est l'un des postes les plus coûteux de la cellule (≈ 4 liaisons riches en énergie par AA, plus l'initiation). En renutrition, comme pendant la croissance, la cellule fabrique beaucoup de protéines : la dépense augmente. Cela explique aussi en partie l'effet thermique élevé des protéines alimentaires.",["≈ 4 liaisons par AA","Synthèse protéique intense","Lien avec l'effet thermique des protéines"]))]),
+"Modifications post-traductionnelles",
+N(A("Relie chaque modification à son exemple.",[["Coupure (protéolyse)","Trypsinogène → trypsine"],["Ponts disulfure","Stabilisent l'insuline et les anticorps"],["Phosphorylation","Interrupteur de la glycogène synthase"],["Glycosylation","Mucines, groupes sanguins"],["Ubiquitination","Étiquette « à détruire » → protéasome"]],""),
+  [S("Quelle vitamine faut-il pour hydroxyler la proline et la lysine du collagène ?",["vitamine c","vit c","c","acide ascorbique"],"Sa carence donne le scorbut."),S("Quelle vitamine faut-il pour la γ-carboxylation (Glu → Gla) des facteurs de coagulation ?",["vitamine k","vit k","k"],"")]),
+N([T(B_RG,"Glycosylation N (sur l'asparagine)",0,""),T(B_RG,"Glycosylation O (sur la sérine ou la thréonine)",1,""),T(B_RG,"Ponts disulfure",0,"")],
+  F("La phosphorylation ajoute un phosphate sur Ser, Thr ou {Tyr|tyrosine} grâce à une {kinase} ; une {phosphatase} le retire.",""),
+  W("Pourquoi une carence en folates ou en B12 peut-elle dérégler l'expression des gènes ?","L'acétylation et la méthylation des histones règlent l'expression des gènes. Le donneur de méthyles est la SAM, qui dépend des folates et de la B12 : sans elles, la méthylation est perturbée.",["Méthylation des histones","SAM, donneur de méthyles","SAM dépend des folates et de la B12"])),
+"Exemple : les immunoglobulines",
+N(Q("Une immunoglobuline est formée de…",["4 chaînes, 2 lourdes et 2 légères, reliées par des ponts disulfure (forme en Y)","2 chaînes identiques","Une seule chaîne repliée"],"Les bras (régions variables) reconnaissent l'antigène ; le pied (région constante) recrute les défenses."),
+  [S("Quelle classe d'Ig, présente dans le lait maternel, protège l'intestin du nourrisson ?",["iga","ig a","immunoglobuline a"],""),S("Quelle classe d'Ig intervient dans l'allergie ?",["ige","ig e","immunoglobuline e"],"")],
+  W("Comment chaque lymphocyte B produit-il un anticorps unique ?","Pendant sa maturation, les segments de gènes V, D et J sont réarrangés au hasard dans son ADN (recombinaison programmée, normale) : des milliards de combinaisons existent avant tout contact avec un antigène. L'antigène active ensuite le lymphocyte dont l'anticorps lui correspond (sélection clonale) : il se multiplie en plasmocytes qui sécrètent cet anticorps, et en cellules mémoire.",["Réarrangement V, D, J","Milliards de combinaisons","Sélection clonale → plasmocytes"])),
+N(Q("Quelles cellules sécrètent les anticorps ?",["Les plasmocytes (lymphocytes B différenciés)","Les hématies","Les plaquettes"],"Dans les ganglions."),
+  E(["Les réarrangements V-D-J des lymphocytes B"," sont des mutations accidentelles,"," à l'origine de la diversité des anticorps."],1,"C'est une recombinaison programmée et normale ; à ne pas confondre avec les réarrangements chromosomiques accidentels.",""))
+]};
+
+/* ---------- FICHE 6 · MUTATIONS DE L'ADN ---------- */
+LV.cl6a={id:"cl6a",t:"Classer les mutations",s:"Biologie cellulaire · Fiche 6 (1-2)",ic:"🧩",items:[
+"Définitions",
+N(Q("Une mutation est…",["Une modification durable de la séquence de l'ADN, transmise aux cellules filles","Une erreur sur un ARNm","Un changement de phénotype dû à l'environnement"],"Moteur de l'évolution, mais aussi cause de maladies."),
+  A("Germinale ou somatique ?",[["Mutation germinale","Ovule ou spermatozoïde : transmise à la descendance"],["Mutation somatique","Autres cellules : cancers, vieillissement"]],""),
+  CAS("Une mutation apparaît dans une cellule de la peau après des coups de soleil.",Q("Sera-t-elle transmise aux enfants de cette personne ?",["Non : elle est somatique, transmise seulement aux cellules issues de la cellule mutée","Oui, toujours","Oui, si elle est dominante"],"Elle peut favoriser un cancer de la peau."))),
+N([T(B_FCT,"Protéine absente ou inactive",0,""),T(B_FCT,"Protéine trop active ou nouvelle activité",1,""),T(B_FCT,"Phénylcétonurie",0,"Souvent récessive."),T(B_FCT,"Oncogène",1,"")],
+  Q("Une mutation « dominant négatif »…",["Donne une protéine anormale qui perturbe aussi la protéine normale avec laquelle elle s'assemble","Est toujours silencieuse","Ne touche que les gamètes"],"Ex. collagène (ostéogenèse imparfaite), p53 : une seule copie mutée suffit à une forme grave.")),
+N(Q("Un polymorphisme est…",["Un variant fréquent (> 1 % de la population), souvent sans effet grave","Une mutation toujours mortelle","Une anomalie du nombre de chromosomes"],"Ex. persistance de la lactase."),
+  F("On parle de polymorphisme pour un variant présent chez plus de {1} % de la population.","")),
+"Les types de mutations",
+N(A("Relie chaque type à sa description.",[["Transition","Purine ↔ purine ou pyrimidine ↔ pyrimidine"],["Transversion","Purine ↔ pyrimidine"],["Translocation","Échange entre chromosomes non homologues"],["Expansion de répétitions","Un triplet répété s'allonge"]],"Les transitions font ≈ 2/3 des substitutions."),
+  [T(B_TT,"A ↔ G",0,""),T(B_TT,"C ↔ T",0,""),T(B_TT,"A ↔ T",1,""),T(B_TT,"G ↔ C",1,"")],
+  W("Pourquoi les grands remaniements sont-ils favorisés par les séquences répétées du génome ?","Les séquences répétées (Alu ≈ 11 %, LINE ≈ 17 % du génome) se ressemblent : des copies situées à des endroits différents s'apparient mal, ce qui provoque délétions, duplications, inversions ou translocations.",["Alu et LINE répétées","Mauvais appariement","Délétion, duplication, translocation"])),
+N(Q("La maladie de Huntington (CAG) et le X fragile (CGG) sont dues à…",["Une expansion de triplets répétés","Une transversion","Une trisomie"],"Par glissement de l'ADN polymérase."),
+  F("Plus il y a de répétitions, plus la maladie est {précoce|precoce} et {grave}.","")),
+N(Q("La trisomie 21 vient…",["D'une non-disjonction en méiose","D'une substitution","D'une expansion de triplets"],""),
+  [S("Comment appelle-t-on un gène présent en trop (effet de dose) ?",["duplication"],""),S("Une translocation peut créer un gène de… ? (ex. certaines leucémies)",["fusion","gene de fusion"],"")]),
+"Conséquences sur la protéine",
+N(A("Relie chaque mutation à sa conséquence.",[["Silencieuse","Même AA (code redondant)"],["Faux-sens","Un AA changé"],["Non-sens","Codon stop : protéine tronquée"],["Délétion d'1 nucléotide","Décalage du cadre de lecture"]],"La gravité dépend de ce que la mutation change dans la protéine, pas de sa taille."),
+  [T(B_MUT,"CUC → CUU (Leu reste Leu)",0,""),T(B_MUT,"GAA → GUA (Glu → Val)",1,""),T(B_MUT,"UGG → UAG",2,"UAG est un codon stop."),T(B_MUT,"Perte d'un nucléotide",3,""),T(B_MUT,"Insertion de 2 nucléotides",3,"Pas un multiple de 3.")],
+  [CAS("Séquence normale : AUG CUC GAA UGG… Après mutation : AUG CUC GAA UAG.",Q("Quelle est la conséquence ?",["Codon stop prématuré : protéine tronquée, l'ARNm est souvent détruit (NMD)","La même protéine","Un seul AA changé, protéine de même longueur"],"Mutation non-sens.")),
+   E(["Une insertion de 3 nucléotides dans la partie codante"," décale tout le cadre de lecture"," après la mutation."],1,"3 est un multiple de 3 : le cadre est conservé (un AA en plus).","")]),
+N(Q("La drépanocytose est due à une mutation…",["Faux-sens : Glu → Val dans l'hémoglobine","Non-sens","Silencieuse"],""),
+  A("Faux-sens conservatrice ou radicale ?",[["Leu → Ile, Glu → Asp","Conservatrice, souvent tolérée"],["Lys → Glu, Ser → Phe","Radicale"]],"Charge inversée, ou hydrophile → hydrophobe."),
+  W("Pourquoi deux mutations faux-sens peuvent-elles avoir des effets très différents ?","L'effet dépend de l'AA remplacé (conservatrice : propriétés voisines, souvent tolérée ; radicale : charge inversée, hydrophile → hydrophobe), de sa position (site actif ou zone flexible) et de l'effet sur la forme 3D.",["Conservatrice ou radicale","Position (site actif ?)","Forme 3D"])),
+N(A("Relie chaque mutation à son effet.",[["Site d'épissage (GU…AG)","Exon sauté ou intron gardé"],["Promoteur ou région régulatrice","Protéine normale, en quantité anormale"],["Codon stop prématuré","ARNm souvent détruit (surveillance NMD)"]],"Une protéine anormale peut aussi être instable (protéasome), mal repliée ou mal adressée.")),
+"La phénylcétonurie",
+N(Q("La phénylcétonurie est…",["Une maladie autosomique récessive du gène PAH (phénylalanine hydroxylase)","Une maladie dominante liée à l'X","Une intolérance au lactose"],"Chromosome 12 ; ≈ 1 naissance sur 16 000 en France, ≈ 1/4 500 en Irlande (effet fondateur)."),
+  [S("Quel est le sigle du gène muté dans la phénylcétonurie ?",["pah","phenylalanine hydroxylase"],""),F("On connaît plus de {1000|1 000} variants du gène PAH ; la plupart des malades sont hétérozygotes {composites}.","")],
+  W("Pourquoi la gravité de la phénylcétonurie varie-t-elle d'un patient à l'autre ?","Plus de 1 000 mutations de PAH existent. Les mutations nulles (non-sens, grosses délétions, épissage sévère) ou les faux-sens qui déstabilisent l'enzyme (R408W) donnent la forme classique sévère ; les faux-sens avec activité résiduelle (V388M) donnent des formes modérées ou légères.",["> 1 000 mutations","Mutation nulle → forme sévère","Activité résiduelle → forme modérée"])),
+N([T(B_PKU,"Phe sanguine sans traitement : 90 µmol/L",0,"< 120 µmol/L."),T(B_PKU,"Phe sanguine sans traitement : 240 µmol/L",1,"120 à 360 : pas de régime, surveillance."),T(B_PKU,"Phe sanguine sans traitement : 800 µmol/L",2,"360 à 1 200 : régime contrôlé."),T(B_PKU,"Phe sanguine sans traitement : 1 500 µmol/L",3,"> 1 200 : régime strict dès les premiers jours.")],
+  F("Régime contrôlé dès {360} µmol/L ; PKU classique au-delà de {1200|1 200} µmol/L.",""),
+  CAS("Un nouveau-né a une PKU classique (Phe > 1 200 µmol/L).",W("Quels sont les grands principes de son régime ?","Régime strict dès les premiers jours, à vie. Apports en Phe calculés individuellement selon la tolérance (dosages sanguins répétés) : très peu de protéines naturelles (pas de viande, poisson, œufs, laitages classiques ; féculents et légumineuses limités). Mélanges d'AA sans Phe, enrichis en tyrosine, vitamines et minéraux ; produits hypoprotidiques ; pas d'aspartame. Travail avec le centre de référence.",["Phe selon la tolérance","Peu de protéines naturelles","Mélanges d'AA sans Phe + tyrosine","Pas d'aspartame"]))),
+N(Q("La saproptérine (BH4 de synthèse)…",["Est efficace chez ≈ 20 à 50 % des patients, surtout les formes modérées, et permet d'élargir le régime","Guérit toutes les formes","Est surtout efficace avec la mutation R408W"],"Chez l'adulte : enzyme de remplacement possible (pegvaliase) par injection."),
+  S("Quel acide aminé devient indispensable dans la phénylcétonurie ?",["tyrosine","tyr"],""),
+  E(["Chez une femme atteinte de PKU,"," le régime peut être arrêté à l'âge adulte,"," mais il doit être strict avant et pendant la grossesse."],1,"Le régime est à vie.",""))
+]};
+
+LV.cl6b={id:"cl6b",t:"Causes, réparation et nutrition",s:"Biologie cellulaire · Fiche 6 (3-5)",ic:"🛠",items:[
+"D'où viennent les mutations",
+N([T(B_CAU,"Erreurs de réplication",0,""),T(B_CAU,"ROS de la chaîne respiratoire",0,""),T(B_CAU,"Pertes spontanées de bases",0,"≈ 10 000 par cellule et par jour."),T(B_CAU,"UV",1,""),T(B_CAU,"Aflatoxines",1,""),T(B_CAU,"Tabac",1,"")],
+  A("Relie chaque devenir d'une lésion de l'ADN.",[["Lésion réparée","Cycle arrêté le temps de réparer (p53) : le cas le plus fréquent"],["Lésion trop grave","Apoptose : la cellule est éliminée"],["Lésion non réparée","Mutation transmise aux cellules filles"]],"")),
+N(O("Classe du plus grand au plus petit taux d'erreur.",["ADN polymérase seule","Après sa relecture","Après la réparation des mésappariements"],""),
+  F("L'ADN polymérase se trompe ≈ 1 fois sur 10⁴ à 10⁵ ; la relecture ramène à 10⁻⁶-10⁻⁷ ; la réparation des {mésappariements|mesappariements} à ≈ 10⁻⁹-10⁻¹⁰.","")),
+N(Q("Avec le fer ou le cuivre, H₂O₂ donne…",["Le radical hydroxyle •OH (réaction de Fenton), le plus agressif","De l'eau","De l'oxygène"],""),
+  [O("Remets la neutralisation des ROS dans l'ordre.",["Anion superoxyde O₂•⁻","H₂O₂, grâce à la superoxyde dismutase","H₂O, grâce à la catalase ou la glutathion peroxydase"],""),S("Quel minéral la glutathion peroxydase contient-elle ?",["selenium","sélénium","se"],"")],
+  W("Comment l'oxydation de la guanine provoque-t-elle une mutation ?","Les ROS oxydent la guanine en 8-oxo-guanine, qui s'apparie avec A au lieu de C. Après réplication, la paire G:C devient T:A. La 8-oxo-guanine urinaire sert de marqueur du stress oxydatif.",["Guanine → 8-oxo-guanine","S'apparie avec A","G:C → T:A après réplication"])),
+N(A("Relie chaque rayonnement à son effet.",[["UVB","Dimères de thymine, coups de soleil"],["UVA","Pénètrent plus profondément, produisent des ROS"],["UVC","Arrêtés par l'atmosphère"],["Rayonnements ionisants","Cassures simple et double brin"]],"Les dimères de thymine bloquent réplication et transcription."),
+  Q("Quelles lésions dues aux rayonnements ionisants sont les plus dangereuses ?",["Les cassures double brin","Les cassures simple brin","Les dimères de thymine"],"≈ 40 par cellule pour 1 Gray."),
+  F("En France, l'exposition moyenne est ≈ {4,5|4.5} mSv/an, dont ≈ 1/3 d'origine {médicale|medicale} : il faut justifier chaque examen.","")),
+N(A("Relie chaque mutagène alimentaire à son origine.",[["Aflatoxines","Moisissures sur arachides, céréales, épices mal stockées"],["Amines hétérocycliques","Viandes et poissons cuits à plus de 200 °C"],["HAP (benzo[a]pyrène)","Barbecue (graisses sur les braises), fumage"],["Nitrosamines","Nitrites des charcuteries + amines"],["Alcool","Acétaldéhyde"]],""),
+  [S("Quel cancer les aflatoxines favorisent-elles ?",["foie","cancer du foie","hepatique","cancer hepatique"],"Activées dans le foie, elles se fixent à l'ADN."),S("Quel métabolite de l'alcool abîme l'ADN ?",["acetaldehyde","acétaldéhyde"],"")],
+  CAS("Un patient fait souvent des grillades au barbecue, mange de la charcuterie chaque jour et boit 2 verres de vin par jour.",W("Quels conseils pour limiter les mutagènes ?","Éviter de carboniser et le contact avec les flammes (cuissons plus douces, mariner, retourner souvent), ne pas manger les parties brûlées ; limiter les viandes transformées (cancérogènes pour l'homme selon le CIRC) ; pour l'alcool, pas de seuil sans risque : au maximum 10 verres par semaine et pas tous les jours.",["Ne pas carboniser, pas de flammes","Limiter les charcuteries","Alcool : max 10 verres/semaine, pas tous les jours"]))),
+N(Q("En cas de carence en folates, l'ADN…",["Incorpore de l'uracile à la place de la thymine ; en l'enlevant, la réparation crée des cassures","Ne se réplique plus du tout","Incorpore plus de guanine"],"Les folates fournissent les unités à 1 carbone (dUMP → dTMP)."),
+  [F("Grossesse : {400} µg/j d'acide folique au moins {4} semaines avant la conception et jusqu'à {12} semaines de grossesse.",""),C("De combien (en %) cette supplémentation réduit-elle les anomalies de fermeture du tube neural ?",70,"Spina bifida, anencéphalie ; le mécanisme exact reste discuté.","%",5)],
+  W("Pourquoi les folates sont-ils importants pour la stabilité de l'ADN ?","Ils fournissent les unités à 1 carbone pour fabriquer les purines et la thymine : sans eux, l'uracile remplace la thymine et la réparation crée des cassures. Ils servent aussi, avec la B12, à fabriquer la SAM, donneur de méthyles de la méthylation de l'ADN : leur carence perturbe l'expression des gènes.",["Purines et thymine","Uracile → cassures","SAM et méthylation (avec la B12)"])),
+"Réparer l'ADN",
+N(A("Relie chaque voie de réparation à ses lésions.",[["Réparation des mésappariements","Erreurs de réplication restées après la relecture"],["Excision de base (BER)","Une base abîmée : 8-oxo-guanine, uracile"],["Excision de nucléotides (NER)","Lésions volumineuses : dimères de thymine, adduits"],["Recombinaison homologue","Cassures double brin, copie de la chromatide sœur"]],"La NHEJ répare aussi les cassures double brin, de façon imprécise."),
+  A("Relie chaque déficit à sa maladie.",[["Réparation des mésappariements","Syndrome de Lynch (cancers du côlon)"],["NER","Xeroderma pigmentosum"],["Recombinaison homologue (BRCA1/2)","Cancers du sein et de l'ovaire"]],""),
+  W("Recombinaison homologue ou NHEJ : quelle différence ?","Les deux réparent les cassures double brin. La recombinaison homologue copie la chromatide sœur : fidèle, mais possible seulement en phases S et G2. La NHEJ recolle directement les deux bouts : possible à tout moment, mais imprécise (petites pertes).",["HR : fidèle, en S et G2","NHEJ : à tout moment, imprécise"])),
+N(Q("Quelles kinases détectent les dégâts de l'ADN ?",["ATM (cassures double brin) et ATR (fourches de réplication bloquées)","CDK4 et CDK6","La PARP"],"Elles activent p53, mutée dans ≈ 50 % des cancers."),
+  E(["ATM et ATR activent p53,"," qui arrête le cycle pour réparer ou déclenche l'apoptose ;"," cette surveillance ralentit le vieillissement des tissus."],2,"En éliminant des cellules, elle participe au contraire au vieillissement des tissus.","")),
+N(A("Relie chaque nutriment à son rôle dans la réparation.",[["Folates et B12","Nucléotides, méthylation"],["Sélénium","Glutathion peroxydases"],["Zinc","Structure des protéines de réplication et de réparation"],["Niacine","NAD⁺, utilisé par la PARP"]],"Vitamines C et E : réseau antioxydant. Une carence diminue les défenses ; un excès de supplément ne les renforce pas.")),
+"Mutations et nutrition",
+N(Q("La persistance de la lactase est due à…",["Un variant d'une région régulatrice (gène MCM6, C-13910T) : la lactase reste exprimée","Une mutation du gène LCT qui rend l'enzyme plus active","Une maladie récessive"],"Mutation du promoteur : protéine normale, quantité maintenue."),
+  F("Chez tous les mammifères, la lactase diminue après le {sevrage} : c'est l'état ancestral.",""),
+  W("Pourquoi la persistance de la lactase est-elle fréquente en Europe du Nord ?","C'est une sélection naturelle récente (≈ 5 000 à 10 000 ans) liée à l'élevage laitier : le lait apportait énergie, protéines, calcium et eau. Le variant dépasse 90 % en Europe du Nord, contre moins de 10 % en Asie de l'Est ; d'autres variants sont apparus indépendamment au Moyen-Orient et en Afrique de l'Est (évolution convergente).",["Sélection naturelle récente","Élevage laitier","Évolution convergente"])),
+N(Q("Non-persistance de la lactase et intolérance au lactose…",["Ne sont pas synonymes : on parle d'intolérance seulement s'il y a des symptômes","Sont la même chose","L'intolérance est une allergie au lait"],"Symptômes : ballonnements, gaz, diarrhée 30 min à 2 h après."),
+  C("Combien de grammes de lactose la plupart des personnes tolèrent-elles en une prise ?",12,"Un bol de lait (EFSA) ; davantage si réparti et pris pendant un repas.","g",0),
+  CAS("Une patiente ballonnée après le lait veut supprimer tous les laitages.",W("Que lui conseilles-tu ?","Ne pas supprimer tous les laitages (risque pour les apports en calcium). La plupart tolèrent ≈ 12 g de lactose en une prise, davantage si réparti et pris pendant un repas. Garder fromages affinés et yaourts ; produits délactosés, lactase en comprimés, boissons végétales enrichies en calcium.",["Ne pas tout supprimer (calcium)","≈ 12 g par prise, pendant le repas","Fromages affinés, yaourts, délactosés"]))),
+N(A("Relie chaque polymorphisme à son effet.",[["CYP1A2","Métaboliseur lent ou rapide de la caféine"],["SLCO1B1","Entrée des statines dans le foie, douleurs musculaires"],["MTHFR","Besoins en folates légèrement différents"]],"Nutrigénétique : s'interprète avec le généticien, ne remplace pas le suivi biologique.")),
+N(Q("Les compléments antioxydants en prévention des cancers…",["Ne sont pas recommandés : résultats décevants ou inquiétants","Sont recommandés à tous","Remplacent les fruits et légumes"],"Ce sont les antioxydants des aliments qui sont associés à moins de cancers (INCa, WCRF)."),
+  A("Relie chaque étude à son résultat.",[["SU.VI.MAX","− 31 % de cancers chez les hommes seulement"],["ATBC, CARET (β-carotène)","Plus de cancers du poumon chez les fumeurs"],["SELECT (vitamine E)","Un peu plus de cancers de la prostate"]],""))
+]};
+
+/* ---------- FICHE 7 · L'HÉMOSTASE ---------- */
+LV.cl7a={id:"cl7a",t:"Plaquettes et clou plaquettaire",s:"Biologie cellulaire · Fiche 7 (1-2)",ic:"🩸",items:[
+"Les plaquettes",
+N(Q("Les plaquettes sont…",["Des fragments cellulaires anucléés, en disque, d'environ 2 µm","Des cellules à noyau lobé","Des globules blancs"],"= thrombocytes ; elles contiennent des vésicules (ADP, sérotonine, calcium, fibrinogène…)."),
+  F("Plaquettes : {150000|150 000} à {400000|400 000} par mm³ ; durée de vie de {7} à 10 jours.","")),
+N(Q("Où les plaquettes âgées sont-elles éliminées ?",["Par les macrophages, surtout dans la rate et le foie","Par les reins","Dans la moelle osseuse"],""),
+  W("Pourquoi les plaquettes vivent-elles si peu de temps ?","Elles sont sans cesse activées et désactivées et subissent les forces du flux sanguin (cisaillement, pression) : elles s'usent vite. Celles qui participent à un caillot sont consommées. La moelle doit donc en produire en continu.",["Activées et désactivées sans cesse","Forces du flux sanguin","Consommées dans les caillots"])),
+N(Q("Le mégacaryocyte est…",["Une cellule géante à un seul noyau énorme, lobé et polyploïde","Une cellule à plusieurs noyaux","Une petite cellule sans noyau"],"Il copie son ADN sans se diviser (endomitoses)."),
+  O("Remets la thrombopoïèse dans l'ordre.",["Cellule souche hématopoïétique","Mégacaryoblaste","Mégacaryocyte","Bras proplaquettaires dans les capillaires sinusoïdes","Plaquettes dans la circulation"],"Un mégacaryocyte donne des milliers de plaquettes.")),
+N(Q("La thrombopoïétine (TPO) est produite surtout par…",["Le foie (un peu les reins)","La moelle osseuse","La rate"],"Même logique que l'EPO pour les hématies."),
+  F("La TPO fonctionne en rétrocontrôle {négatif|negatif} : quand les plaquettes baissent, la TPO {augmente|monte|hausse}.",""),
+  CAS("Après une hémorragie, le nombre de plaquettes chute.",W("Comment l'organisme réagit-il ?","Le foie sécrète plus de thrombopoïétine (rétrocontrôle négatif). La TPO stimule la croissance, la maturation, la différenciation et la fragmentation des mégacaryocytes de la moelle : la production de plaquettes augmente jusqu'au retour à la normale.",["Foie : TPO ↑","Mégacaryocytes stimulés","Plaquettes ↑ → retour à la normale"]))),
+"Les étapes de l'hémostase",
+N(Q("L'hémostase primaire correspond…",["À la vasoconstriction et au clou plaquettaire","À la coagulation","À la fibrinolyse"],"L'hémostase secondaire est la coagulation."),
+  [O("Remets les étapes de l'hémostase dans l'ordre.",["Vasoconstriction","Clou plaquettaire","Coagulation","Rétraction du caillot","Fibrinolyse"],""),
+   A("Relie chaque étape à sa durée.",[["Vasoconstriction","Quelques secondes"],["Clou plaquettaire","Quelques minutes"],["Coagulation","5 à 10 minutes"],["Rétraction","30 à 60 minutes"],["Fibrinolyse","Quelques jours"]],"")]),
+N(Q("La vasoconstriction est déclenchée par…",["Des réflexes nerveux, la sérotonine et le thromboxane A2","La fibrine","La plasmine"],"C'est la première réaction : rapide et temporaire."),
+  S("Cite une substance plaquettaire qui provoque la vasoconstriction.",["serotonine","sérotonine","thromboxane a2","thromboxane","txa2"],"Sérotonine, thromboxane A2.")),
+N(A("Relie chaque temps du clou à ce qui s'y passe.",[["Adhésion","Fixation au collagène mis à nu, via le facteur de Willebrand"],["Activation","Forme étoilée, libération d'ADP, sérotonine, thromboxane A2"],["Agrégation","Le fibrinogène relie les plaquettes par la GP IIb/IIIa"]],""),
+  L("Légende la formation du clou plaquettaire.",SVG_CLOU,["Endothélium","Collagène sous-endothélial","Facteur de Willebrand","Plaquette au repos","Plaquette activée","Fibrinogène (pont GP IIb/IIIa)"],["Fibrine","Plasmine"],"Pas encore de fibrine dans le clou."),
+  E(["Le clou plaquettaire est fait de plaquettes"," reliées par un réseau de fibrine insoluble,"," puis il est consolidé par la coagulation."],1,"Elles sont reliées par du fibrinogène, encore soluble : le clou est fragile. La fibrine n'apparaît qu'à la coagulation.","")),
+N(Q("Pourquoi les plaquettes adhèrent-elles à la brèche ?",["La lésion met à nu le collagène de la lame basale, sous l'endothélium","L'endothélium sain les attire","À cause de la fibrine déjà formée"],""),
+  [S("Quelle protéine fait le pont entre le collagène et les plaquettes ?",["facteur de willebrand","willebrand","vwf","facteur willebrand"],""),S("Quel récepteur plaquettaire se lie au fibrinogène ?",["gp iib/iiia","gpiibiiia","glycoproteine iib/iiia","iib/iiia"],"")],
+  CAS("Un patient prend de l'aspirine à faible dose.",W("Pourquoi saigne-t-il plus facilement ?","L'aspirine à faible dose est un anti-agrégant plaquettaire : elle bloque la fabrication du thromboxane A2, qui active et recrute les plaquettes. Le clou plaquettaire se forme moins bien. Les oméga-3 ont un effet anti-agrégant plus léger.",["Anti-agrégant","Bloque le thromboxane A2","Clou moins efficace"]))),
+N(Q("Lors de la rétraction, le caillot expulse…",["Le sérum : du plasma sans fibrinogène","Du plasma complet","Des globules rouges"],"Les plaquettes se contractent grâce à leur cytosquelette et rapprochent les bords."),
+  F("Le sérum, c'est du plasma sans {fibrinogène|fibrinogene}.",""))
+]};
+
+LV.cl7b={id:"cl7b",t:"Coagulation et fibrinolyse",s:"Biologie cellulaire · Fiche 7 (3-5)",ic:"🕸",items:[
+"La cascade de coagulation",
+N(A("Relie chaque facteur à son nom.",[["I","Fibrinogène"],["II","Prothrombine"],["III","Facteur tissulaire"],["IV","Calcium"],["XIII","Stabilisant de la fibrine"]],"VIII et IX : antihémophiliques A et B. Activé, un facteur prend un « a »."),
+  [S("Quel facteur s'appelle la prothrombine ? (chiffre romain)",["ii","2","facteur ii"],""),S("Où la plupart des facteurs de coagulation sont-ils fabriqués ?",["foie"],"Ils circulent sous forme inactive.")]),
+N(Q("La voie extrinsèque est déclenchée par…",["Le contact du sang avec le facteur tissulaire, exposé par la lésion","Le contact avec une surface anormale (facteur XII)","La plasmine"],"C'est la première activée dans le corps : FT + VII → complexe FT–VIIa."),
+  L("Légende la cascade de coagulation.",SVG_CASC,["Facteur tissulaire (III)","Complexe FT–VIIa","XIIa","IXa (+ VIIIa, Ca²⁺)","Xa","Thrombine (IIa)","Fibrine stabilisée"],["Plasmine","Antithrombine"],"Les deux voies convergent sur le facteur X. K = dépendant de la vitamine K."),
+  W("Pourquoi le sang ne coagule-t-il pas dans un vaisseau intact ?","Le facteur tissulaire est porté par les cellules sous l'endothélium (fibroblastes, cellules musculaires du vaisseau) : un endothélium sain n'en présente pas et empêche la coagulation. Le FT ne touche le sang que si le vaisseau est lésé. Des freins circulent aussi : antithrombine, protéines C et S.",["FT sous l'endothélium","Endothélium sain anticoagulant","Freins : antithrombine, C, S"])),
+N(Q("Dans le corps, la voie intrinsèque sert surtout à…",["Amplifier la coagulation lancée par la voie extrinsèque","Dissoudre le caillot","Déclencher la vasoconstriction"],"Elle démarre au contact d'une surface anormale."),
+  O("Remets la voie intrinsèque dans l'ordre.",["XII → XIIa","XI → XIa","IX → IXa, aidé du VIIIa et du Ca²⁺","X → Xa"],"")),
+N(Q("Les deux voies convergent sur…",["Le facteur X","Le facteur VII","Le fibrinogène"],""),
+  O("Remets la voie commune dans l'ordre.",["Xa + Va + Ca²⁺ + phospholipides = prothrombinase","Prothrombine → thrombine","Fibrinogène soluble → fibrine insoluble","XIIIa : fibrine stabilisée, caillot solide"],"La fibrine emprisonne plaquettes et globules rouges : caillot rouge."),
+  W("Pourquoi dit-on que la thrombine s'amplifie elle-même ?","La thrombine active les facteurs V, VIII, XI, XIII et les plaquettes. Ces facteurs activés accélèrent sa propre production (le Va entre dans la prothrombinase) : c'est une rétroaction positive.",["Active V, VIII, XI, XIII, plaquettes","Encore plus de thrombine","Rétroaction positive"])),
+N(A("Relie chaque frein à son action.",[["Antithrombine","Inhibe la thrombine et le Xa (renforcée par l'héparine)"],["Protéine C + protéine S","Inactivent les facteurs Va et VIIIa"],["Endothélium sain","Empêche la coagulation dans un vaisseau intact"]],""),
+  A("Relie chaque analyse à la voie qu'elle explore.",[["TP (exprimé en INR sous AVK)","Voie extrinsèque"],["TCA","Voie intrinsèque"]],"")),
+"La vitamine K",
+N([T(B_VK,"Facteur II",0,""),T(B_VK,"Facteur VII",0,""),T(B_VK,"Facteur IX",0,""),T(B_VK,"Facteur X",0,""),T(B_VK,"Protéine C",0,""),T(B_VK,"Facteur I (fibrinogène)",1,""),T(B_VK,"Facteur VIII",1,""),T(B_VK,"Facteur XIII",1,"")],
+  F("Les facteurs dépendants de la vitamine K sont II, {VII|7}, {IX|9} et {X|10}, ainsi que les protéines C et S.",""),
+  W("Comment la vitamine K active-t-elle les facteurs de coagulation ?","Le foie fabrique les facteurs II, VII, IX, X et les protéines C et S sous forme inactive. Ils doivent subir une γ-carboxylation (ajout de COOH sur des acides glutamiques), dont la vitamine K est le cofacteur. Carboxylés, ils fixent le Ca²⁺ et s'accrochent aux surfaces chargées négativement, comme celle des plaquettes.",["Fabriqués inactifs par le foie","γ-carboxylation, cofacteur vitamine K","Fixent Ca²⁺ et plaquettes"])),
+N(Q("Les AVK (warfarine, fluindione)…",["Bloquent la γ-carboxylation : facteurs inactifs, sang moins coagulable ; suivi par l'INR","Dissolvent le caillot","Bloquent le thromboxane A2"],""),
+  E(["Sous AVK,"," il faut supprimer les légumes verts"," pour que le traitement reste efficace."],1,"On ne les supprime pas : il faut des apports en vitamine K réguliers et stables d'un jour à l'autre.",""),
+  [CAS("Une patiente sous AVK mange une très grosse portion de chou frisé et d'épinards après 2 semaines sans légumes verts.",Q("Quel est le risque ?",["L'effet de l'AVK diminue : risque de thrombose","L'effet de l'AVK augmente : risque d'hémorragie","Aucun risque"],"Un brusque excès diminue l'effet ; une brusque suppression l'augmente.")),
+   CAS("Un patient prend un AOD (anticoagulant oral direct).",Q("Quelle consigne alimentaire sur la vitamine K ?",["Aucune consigne particulière : les AOD n'agissent pas sur la vitamine K","Supprimer les légumes verts","Apports de vitamine K stables obligatoires"],""))]),
+"La fibrinolyse et l'équilibre",
+N(Q("L'enzyme qui découpe la fibrine est…",["La plasmine","La thrombine","Le t-PA"],"Le t-PA active le plasminogène en plasmine."),
+  O("Remets la fibrinolyse dans l'ordre.",["L'endothélium libère le t-PA","Plasminogène → plasmine","La plasmine coupe la fibrine","Fragments solubles, dont les D-dimères"],""),
+  W("Pourquoi la fibrinolyse est-elle indispensable, et pourquoi est-elle freinée ?","Elle dissout le caillot une fois la lésion guérie : sans elle, des caillots resteraient dans les vaisseaux et les boucheraient (AVC, infarctus). Elle garantit un flux continu et l'oxygénation des tissus. Elle est freinée (PAI-1 contre le t-PA, antiplasmine) pour éviter une dissolution trop rapide et un nouveau saignement.",["Évite les caillots qui bouchent","Flux continu, oxygénation","Freins : PAI-1, antiplasmine"])),
+N([T(B_EQ,"Phlébite",0,""),T(B_EQ,"Embolie pulmonaire",0,""),T(B_EQ,"Infarctus du myocarde",0,""),T(B_EQ,"Hémophilie",1,""),T(B_EQ,"Carence en vitamine K",1,""),T(B_EQ,"Surdosage en anticoagulant",1,"")],
+  [A("Relie chaque frein de la fibrinolyse à sa cible.",[["PAI-1","Inhibe le t-PA"],["Antiplasmine","Inhibe la plasmine"]],""),S("Quel facteur manque dans l'hémophilie A ?",["viii","8","facteur viii"],"Hémophilie B : facteur IX.")]),
+"Hémostase et diététique",
+N(Q("Qui risque le plus une carence en vitamine K ?",["Le nouveau-né : on lui en donne systématiquement à la naissance","L'adulte en bonne santé","Le sportif"],"Aussi : malabsorption des graisses, antibiotiques au long cours."),
+  W("Pourquoi le nouveau-né manque-t-il de vitamine K ?","Il a peu de réserves, son intestin n'a pas encore de bactéries (qui fabriquent la K2) et le lait maternel en est pauvre.",["Peu de réserves","Intestin sans bactéries","Lait maternel pauvre"])),
+N(A("Relie chaque forme de vitamine K à sa source.",[["K1","Légumes verts à feuilles, choux, huiles"],["K2","Bactéries intestinales, aliments fermentés"]],"Liposoluble : absorbée avec les lipides et la bile."),
+  S("Cite une maladie de malabsorption des graisses qui expose à une carence en vitamine K.",["cholestase","crohn","maladie de crohn","mucoviscidose"],""),
+  CAS("Julie, 40 ans, saigne facilement, a des ecchymoses fréquentes et des plaies lentes à cicatriser ; ses apports en vitamine K semblent insuffisants.",W("Quels conseils lui donner ?","Intégrer régulièrement des aliments riches en vitamine K : légumes à feuilles vertes (épinards, chou frisé, laitue), brocoli, chou-fleur, choux de Bruxelles, huiles végétales. Vérifier aussi ses apports en vitamine C, en fer et en oméga-3 (poissons gras).",["Légumes verts, choux, huiles","Vérifier vitamine C, fer, oméga-3"]))),
+N(A("Relie chaque nutriment à son lien avec l'hémostase.",[["Oméga-3","Limitent l'agrégation plaquettaire"],["Vitamine C","Collagène des vaisseaux (scorbut : gencives qui saignent)"],["Fer","Pas de rôle dans la coagulation ; anémie si saignements répétés"],["Graisses saturées en excès","Plaques d'athérome, thrombose"]],"Une bonne hydratation maintient une viscosité normale du sang."),
+  null,
+  E(["Les oméga-3 sont anti-agrégants :"," on peut donner des compléments à forte dose"," à un patient sous anticoagulant."],1,"Prudence avec les compléments d'oméga-3 à forte dose sous anticoagulant.",""))
+]};
+
+/* ---------- FICHE 8 · LA CICATRISATION ---------- */
+LV.cl8a={id:"cl8a",t:"Les 4 phases de la cicatrisation",s:"Biologie cellulaire · Fiche 8 (1-3)",ic:"🩹",items:[
+"Les 4 phases",
+N(A("Relie chaque phase à sa fonction.",[["Hémostase","Arrêter l'hémorragie"],["Inflammation","Éliminer microbes et débris (détersion)"],["Prolifération","Reconstruire vaisseaux, matrice, épiderme"],["Remodelage","Collagène III → I, maturation de la cicatrice"]],"Elles se chevauchent."),
+  [O("Remets les phases de la cicatrisation dans l'ordre.",["Hémostase","Inflammation","Prolifération","Remodelage"],""),
+   A("Relie chaque phase à sa durée.",[["Hémostase","Quelques heures"],["Inflammation","Les premiers jours"],["Prolifération","De quelques jours à 3 semaines"],["Remodelage","Jusqu'à 1 à 2 ans"]],"")]),
+N(A("Première ou seconde intention ?",[["Première intention","Bords rapprochés (suture) : rapide, cicatrice fine"],["Seconde intention","Plaie ouverte : granulation, plus long, cicatrice plus large"]],""),
+  null,
+  CAS("Une plaie ouverte avec perte de substance au talon.",Q("Comment va-t-elle cicatriser ?",["En seconde intention : comblement par du tissu de granulation puis contraction","En première intention, en quelques jours","Sans phase inflammatoire"],"Plus long, cicatrice plus large."))),
+N(Q("Comme sur un chantier, chaque phase a besoin…",["D'ouvriers (cellules), de messagers (facteurs de croissance, cytokines) et de matériaux (nutriments)","Uniquement d'antibiotiques","Uniquement d'oxygène"],"Matériaux : protéines, vitamine C, zinc…")),
+"Hémostase et inflammation",
+N(Q("Quels facteurs de croissance les plaquettes libèrent-elles dès l'hémostase ?",["PDGF et TGF-β","VEGF seul","EGF et insuline"],"Ils attirent les cellules de l'inflammation puis les fibroblastes."),
+  W("Quel est le double rôle du caillot dans la cicatrisation ?","Le réseau de fibrine stabilise le clou plaquettaire et arrête l'hémorragie ; le caillot sert aussi d'échafaudage provisoire aux cellules qui vont arriver. Les plaquettes libèrent déjà PDGF et TGF-β.",["Arrête l'hémorragie","Échafaudage provisoire","PDGF, TGF-β"]),
+  E(["Chez un patient à risque d'escarre,"," des AVK en excès freinent la formation de fibrine"," et accélèrent la cicatrisation."],2,"Ils peuvent retarder la cicatrisation.","")),
+N(A("Relie chaque signe de l'inflammation à sa cause.",[["Rougeur, chaleur","Vasodilatation"],["Gonflement","Sortie de liquide (perméabilité ↑)"],["Douleur","Médiateurs qui stimulent les nerfs"]],"Ce n'est pas une complication : la défense fonctionne."),
+  F("La vasodilatation est due à l'{histamine} et aux {prostaglandines} ; les cellules sortent des vaisseaux par {diapédèse|diapedese}.","")),
+N(Q("Quelles cellules arrivent en premier dans la plaie ?",["Les polynucléaires neutrophiles (6-24 h)","Les macrophages","Les fibroblastes"],"Attirés par IL-8, LTB4, C5a (chimiotactisme) ; ils phagocytent puis meurent par apoptose."),
+  O("Remets les acteurs dans l'ordre d'intervention.",["Neutrophiles","Macrophages M1","Efferocytose des neutrophiles morts","Macrophages M2","Fibroblastes"],"Les monocytes deviennent macrophages dans la plaie (24-48 h).")),
+N([T(B_M,"TNF-α, IL-1β, IL-6",0,""),T(B_M,"Espèces réactives de l'oxygène",0,""),T(B_M,"IL-10, TGF-β",1,""),T(B_M,"PDGF, VEGF, arginase",1,""),T(B_M,"Nettoie bactéries et débris",0,""),T(B_M,"Lance la reconstruction",1,"")],
+  [Q("Qu'est-ce qui fait basculer les macrophages de M1 en M2 ?",["L'efferocytose des neutrophiles morts et les cytokines IL-4, IL-13, IL-10","L'arrivée des plaquettes","Le collagène I"],""),S("Quel signal « mange-moi » exposent les neutrophiles morts ?",["phosphatidylserine","phosphatidylsérine"],"")],
+  CAS("Un patient diabétique a une plaie infectée qui stagne depuis des semaines.",W("Pourquoi la plaie ne progresse-t-elle pas ?","L'infection (comme le diabète ou la dénutrition) maintient les macrophages en M1 pro-inflammatoires : l'inflammation ne s'arrête pas, la plaie reste bloquée en phase inflammatoire et devient chronique. Le passage aux M2 pro-réparateurs, qui lancent la reconstruction, ne se fait pas.",["Macrophages bloqués en M1","Inflammation qui ne s'arrête pas","Pas de passage aux M2"]))),
+N(A("Relie chaque signal de danger à son origine.",[["PAMPs","Molécules des microbes"],["DAMPs","Molécules des cellules abîmées"]],"Ils activent les macrophages M1.")),
+"Prolifération et remodelage",
+N(Q("Le tissu de granulation, rouge-rosé et grenu, est formé…",["De néo-vaisseaux et de fibroblastes : signe d'une plaie qui évolue bien","De pus","De collagène I mature"],""),
+  L("Légende la plaie en phase de prolifération.",SVG_PLAIE,["Croûte","Kératinocytes qui migrent","Tissu de granulation","Néo-capillaires","Fibroblastes","Myofibroblastes"],["Neutrophile","Chéloïde"],"Les myofibroblastes contractent la plaie et rapprochent les berges.")),
+N(Q("Quel facteur déclenche l'angiogenèse ?",["Le VEGF","Le TNF-α","La thrombine"],""),
+  O("Remets l'angiogenèse dans l'ordre.",["Hypoxie du tissu lésé","Activation de HIF-1α","Sécrétion de VEGF","Bourgeonnement de nouveaux capillaires"],"Ils apportent O₂ et nutriments aux cellules qui se multiplient.")),
+N(Q("Activés par le PDGF et le TGF-β, les fibroblastes fabriquent…",["Une matrice provisoire : collagène III, fibronectine, acide hyaluronique","Du collagène I uniquement","De la fibrine"],"La cicatrice est un tissu conjonctif de réparation."),
+  [S("Comment s'appellent les fibroblastes riches en fibres contractiles, qui rapprochent les berges ?",["myofibroblastes","myofibroblaste"],""),F("La matrice provisoire est riche en collagène de type {III|3}.","")]),
+N(Q("Pour migrer sous la croûte, les kératinocytes des berges…",["Perdent leurs desmosomes et deviennent mobiles (EGF, KGF)","Se transforment en fibroblastes","Fabriquent de la fibrine"],"Puis ils se multiplient jusqu'à recouvrir la plaie."),
+  E(["Une plaie sèche et à l'air libre"," favorise la migration des kératinocytes."],0,"C'est une plaie humide et propre qui favorise leur migration.","")),
+N(Q("Pendant le remodelage…",["Le collagène III est remplacé par du collagène I, plus résistant","Le collagène I est remplacé par du collagène III","Les vaisseaux se multiplient"],"Les vaisseaux en excès régressent : la cicatrice passe du rouge au blanc."),
+  [C("Quel pourcentage de la résistance de la peau d'origine une cicatrice mûre retrouve-t-elle ?",80,"Sans poils ni glandes.","%",5),S("Quelles enzymes à zinc dégradent l'ancienne matrice ? (sigle)",["mmp","metalloproteinases","métalloprotéinases","metalloproteinases matricielles"],"")],
+  A("Cicatrice hypertrophique ou chéloïde ?",[["Cicatrice hypertrophique","Excès de collagène, reste dans les limites de la plaie"],["Chéloïde","Excès de collagène, dépasse les limites de la plaie"]],"Un excès de TGF-β favorise cette fibrose.")),
+N(A("Relie chaque facteur de croissance à son rôle principal.",[["PDGF","Attire et fait proliférer les fibroblastes"],["TGF-β","Anti-inflammatoire et pro-fibrosant"],["VEGF","Angiogenèse"],["EGF, KGF","Ré-épithélialisation"]],""),
+  S("Quel facteur, en excès, favorise la fibrose ?",["tgf-beta","tgf-β","tgf beta","tgfb","tgf"],""))
+]};
+
+LV.cl8b={id:"cl8b",t:"Nutrition et plaies chroniques",s:"Biologie cellulaire · Fiche 8 (4-5)",ic:"🥩",items:[
+"La dénutrition",
+N(Q("Pourquoi l'œdème ralentit-il la cicatrisation ?",["Il éloigne les cellules des capillaires : l'O₂ et les nutriments diffusent mal","Il apporte trop d'oxygène","Il dilue les bactéries"],""),
+  O("Remets la cascade dans l'ordre.",["Dénutrition protéique","Albumine ↓","Pression oncotique ↓","Œdème dans les tissus","O₂ et nutriments arrivent mal"],""),
+  W("Comment la dénutrition protéino-énergétique freine-t-elle la cicatrisation ?","Le manque de protéines prive les fibroblastes des matériaux du collagène, de l'élastine et des protéoglycanes, et affaiblit l'immunité. L'albumine baisse : la pression oncotique diminue, l'eau sort vers les tissus (œdème), qui éloigne les cellules des capillaires : O₂ et nutriments arrivent mal.",["Moins de matériaux pour le collagène","Immunité affaiblie","Albumine ↓ → œdème → O₂ ↓"])),
+N(Q("Pourquoi interpréter l'albumine avec la CRP ?",["Elle baisse aussi lors d'une inflammation, pas seulement dans la dénutrition","La CRP fabrique l'albumine","Elles mesurent la même chose"],""),
+  [F("Albumine < {35} g/L = basse ; ≤ {30} g/L = dénutrition sévère (critère HAS).",""),S("Quelle protéine, à demi-vie d'environ 2 jours, suit plus vite l'effet d'une renutrition ?",["prealbumine","préalbumine","transthyretine","transthyrétine"],"Albumine : demi-vie ≈ 20 jours.")],
+  CAS("Un patient a une plaie infectée, une CRP élevée et une albumine à 32 g/L.",Q("Que conclure ?",["L'albumine est basse, mais l'inflammation y contribue : on ne conclut pas sur l'albumine seule","Dénutrition sévère certaine","Tout est normal"],"Repère HAS : ≤ 30 g/L = dénutrition sévère."))),
+"Acides aminés et micronutriments",
+N(A("Relie chaque AA à son rôle dans la cicatrisation.",[["Arginine","Substrat de la NO synthase : perfusion, collagène, immunité"],["Glutamine","Carburant des cellules qui se multiplient vite"],["Glycine, proline","Constituants majeurs du collagène"]],""),
+  [S("Quel AA devient conditionnellement essentiel pendant la cicatrisation ?",["glutamine"],""),C("Quelle part (en %) des AA du collagène la glycine représente-t-elle, environ ?",33,"Un tiers ; proline et hydroxyproline ≈ 20 %.","%",2)]),
+N(Q("La vitamine C est le cofacteur…",["Des prolyl et lysyl hydroxylases du procollagène","De la γ-carboxylation","De la NO synthase"],"Avec le fer (Fe²⁺)."),
+  [O("Remets la fabrication du collagène dans l'ordre.",["Acides aminés : glycine, proline, lysine","Chaînes de procollagène (ribosomes, REG)","Hydroxylation de la proline et de la lysine","Triple hélice stable","Fibres de collagène, liaisons croisées"],""),
+   A("Relie chaque micronutriment à son rôle.",[["Vitamine C + Fe²⁺","Hydroxylation : triple hélice stable"],["Cuivre","Liaisons croisées des fibres"],["Zinc","MMP, ADN et ARN polymérases, superoxyde dismutase"],["Vitamine A","Différenciation des cellules de l'épiderme"]],"")],
+  W("Pourquoi le scorbut empêche-t-il les plaies de cicatriser ?","Sans vitamine C, les prolyl et lysyl hydroxylases n'hydroxylent plus la proline et la lysine du procollagène : la triple hélice est instable et les liaisons entre molécules ne se font pas. Le collagène est fragile : saignements, fragilité des capillaires, plaies qui ne cicatrisent pas.",["Pas d'hydroxylation","Triple hélice instable","Collagène fragile"])),
+N(Q("Le zinc intervient dans…",["Plus de 300 enzymes : polymérases, MMP, superoxyde dismutase","Uniquement l'hémoglobine","La γ-carboxylation"],"Carence fréquente chez la personne âgée et le patient hospitalisé."),
+  E(["Le zinc à forte dose"," améliore l'absorption du cuivre et du fer."],1,"Il gêne l'absorption du cuivre et du fer.",""),
+  W("Pourquoi faut-il supplémenter avec prudence ?","Doser d'abord (vitamine C plasmatique, zincémie, rétinolémie) et supplémenter surtout les patients carencés. Le zinc à forte dose gêne l'absorption du cuivre et du fer. La vitamine A aux doses du cours atteint ou dépasse la limite de sécurité (3 000 µg/j) : sur prescription, durée courte, contre-indiquée pendant la grossesse.",["Doser d'abord","Zinc : gêne cuivre et fer","Vitamine A : limite 3 000 µg/j, pas pendant la grossesse"])),
+"Les apports conseillés",
+N(A("Relie chaque nutriment à la dose proposée en cicatrisation.",[["Protéines","1,2 à 1,5 g/kg/j"],["Vitamine C","500 à 1 000 mg/j"],["Zinc","15 à 30 mg/j"],["Arginine","9 à 12 g/j"],["Glutamine","0,3 à 0,5 g/kg/j"]],"Après bilan, en surveillant."),
+  [F("Protéines : {1,2|1.2} à {1,5|1.5} g/kg/j en cicatrisation, contre {0,8|0.8} g/kg/j habituellement.",""),F("Vitamine C : 500 à 1 000 mg/j en cicatrisation, contre {110} mg/j habituellement.","")],
+  [C("Patient de 78 kg : quel apport en protéines à 1,5 g/kg/j ?",117,"78 × 1,5 = 117 g/j.","g/j",1),C("Patiente de 60 kg : quel apport en glutamine à 0,4 g/kg/j ?",24,"60 × 0,4 = 24 g/j.","g/j",0.5)]),
+N(Q("En péri-opératoire, la supplémentation commence…",["10 à 14 jours avant l'opération","Le jour de l'opération","1 mois après"],"Formules enrichies en arginine, glutamine, oméga-3.")),
+"Les plaies chroniques",
+N(Q("L'escarre est due à…",["Une pression prolongée qui écrase les vaisseaux entre l'os et le support : ischémie puis nécrose","Une brûlure","Une infection seule"],"Points d'appui : sacrum, talons, hanches."),
+  A("Relie chaque stade de l'escarre à sa description.",[["Stade I","Rougeur qui ne blanchit pas à la pression, peau intacte"],["Stade II","Perte de l'épiderme et d'une partie du derme"],["Stade III","Nécrose de tout le derme, hypoderme visible"],["Stade IV","Atteinte du muscle, des tendons ou de l'os"]],"")),
+N(Q("Quels patients sont les plus touchés par les escarres ?",["Les patients âgés, dénutris et alités","Les sportifs","Les enfants"],""),
+  F("Prévention : changements de {position}, surfaces qui répartissent la pression, protéines {1,2|1.2} à 1,5 g/kg/j.",""),
+  W("Pourquoi la dénutrition favorise-t-elle les escarres ?","C'est un cercle vicieux : pression + temps + dénutrition. La fonte musculaire supprime le « coussin » sur les os ; la synthèse de protéines diminue, les tissus résistent moins ; l'hypoalbuminémie (< 35 g/L) donne un œdème qui réduit l'O₂. Elle est liée à la fréquence et à la gravité des escarres.",["Fonte musculaire","Tissus moins résistants","Albumine ↓ → œdème → O₂ ↓"])),
+N([T(B_RET,"Microangiopathie, membranes basales épaissies",0,""),T(B_RET,"Glycation du collagène",0,""),T(B_RET,"Voie des polyols (sorbitol)",0,""),T(B_RET,"Cellules sénescentes (SASP)",1,""),T(B_RET,"Moins de fibroblastes actifs",1,""),T(B_RET,"Bactéries protégées par une matrice",2,""),T(B_RET,"Toxines et protéases qui détruisent les tissus neufs",2,"")],
+  Q("La voie des polyols, c'est…",["Glucose → sorbitol (aldose réductase), qui perturbe l'équilibre osmotique des cellules","Glucose → glycogène","Sorbitol → glucose dans le muscle"],"→ inflammation et stress oxydatif."),
+  W("Pourquoi un biofilm entretient-il une plaie chronique ?","Les bactéries du biofilm sont protégées par une matrice qu'elles sécrètent : elles résistent aux antibiotiques et aux défenses. Elles consomment l'O₂ et les nutriments, libèrent toxines et protéases qui détruisent les tissus neufs, et entretiennent l'inflammation.",["Matrice protectrice","Résiste aux antibiotiques et défenses","Consomme O₂, détruit les tissus neufs"])),
+N(CAS("M. Bernard, 65 ans, diabétique de type 2, 78 kg : ulcère plantaire infecté depuis 3 mois ; HbA1c 9,5 %, albumine 28 g/L, zinc et vitamine C bas, perte de 6 kg en 6 mois.",Q("Son albumine à 28 g/L indique…",["Une dénutrition sévère (≤ 30 g/L)","Un état normal","Une dénutrition légère seulement"],"")),
+  CAS("M. Bernard, 65 ans, diabétique de type 2, 78 kg : ulcère plantaire infecté, albumine 28 g/L.",C("Quel apport en protéines viser, à 1,5 g/kg/j ?",117,"78 × 1,5 = 117 g/j, avec un apport énergétique suffisant.","g/j",1)),
+  [CAS("M. Bernard, 65 ans, diabétique de type 2 : ulcère plantaire infecté depuis 3 mois ; HbA1c 9,5 %, albumine 28 g/L, zinc et vitamine C bas, neuropathie et artériopathie.",W("Qu'est-ce qui bloque la cicatrisation ?","L'hyperglycémie (glycation, voie des polyols, endothélium abîmé), la dénutrition sévère (albumine ≤ 30 g/L), les carences en vitamine C et en zinc, la mauvaise perfusion et l'infection, qui maintient les macrophages en M1.",["Hyperglycémie","Dénutrition sévère","Carences vitamine C et zinc","Perfusion, infection (M1)"])),
+   CAS("M. Bernard, 65 ans, 78 kg, diabétique : ulcère plantaire infecté, albumine 28 g/L, carences en vitamine C et en zinc.",W("Quelle stratégie et quel suivi proposes-tu ?","Protéines 1,5 g/kg/j = 117 g/j avec un apport énergétique suffisant ; vitamine C 1 000 mg/j, zinc 30 mg/j ; arginine 12 g/j, glutamine 0,4 g/kg/j ; contrôle glycémique (HbA1c < 7 %) avec le diabétologue ; traitement de l'infection. Suivi : préalbumine à 1 semaine, vitamine C et zinc à 2 semaines, albumine > 35 g/L à 3 semaines, poids et surface de la plaie chaque semaine, tissu de granulation, CRP, HbA1c à 6 semaines.",["117 g/j de protéines","Vitamine C, zinc, arginine, glutamine","Glycémie, infection","Suivi biologique et de la plaie"]))]),
+N(Q("La prise en charge d'une plaie chronique est…",["Pluridisciplinaire : diététicien, médecin, infirmier, diabétologue, podologue","L'affaire du seul médecin","Uniquement diététique"],""))
+]};
+
+CEL_STATIONS.splice(CEL_STATIONS.length-1,0,
+ {id:"cprot",icon:"chain",name:"L'Usine à protéines",sub:"Fiche 5",desc:"Gènes et allèles, code génétique, ARNt, ribosome, traduction pas à pas et son coût, modifications post-traductionnelles, anticorps.",levels:[LV.cl5a,LV.cl5b]},
+ {id:"cmut",icon:"sun",name:"L'Atelier des mutations",sub:"Fiche 6",desc:"Types et conséquences des mutations, phénylcétonurie, causes (dont l'alimentation), réparation de l'ADN, lactase et nutrigénétique.",levels:[LV.cl6a,LV.cl6b]},
+ {id:"chem",icon:"drop",name:"La Digue du sang",sub:"Fiche 7",desc:"Plaquettes et TPO, clou plaquettaire, cascade de coagulation, vitamine K et AVK, fibrinolyse, diététique.",levels:[LV.cl7a,LV.cl7b]},
+ {id:"ccic",icon:"bond",name:"Le Chantier de la plaie",sub:"Fiche 8",desc:"Les 4 phases, macrophages M1 et M2, granulation, collagène, nutrition, escarre et plaies chroniques.",levels:[LV.cl8a,LV.cl8b]}
+);
 (function(){Object.keys(LV).forEach(function(k){if(!/^cl/.test(k))return;LV[k].items.forEach(function(it){
   var fs=[];if(!it||typeof it!=="object")return;if(it.nt){it.f.forEach(function(t){if(t)t.forEach(function(x){fs.push(x)})})}else fs.push(it);
   fs.forEach(function(f){if(f&&f.k==="erreur"&&Array.isArray(f.bad)){var a=f.bad[0],b=f.bad[f.bad.length-1];
@@ -2707,7 +3066,7 @@ WORLDS.lip={name:"Lipides",eyebrow:"Famille 2 · Lipides",title:"Le monde des gr
 WORLDS.pro={name:"Protéines",eyebrow:"Famille 3 · Protéines",title:"La fabrique des protéines",sub:"Acides aminés, peptides, structures, hémoglobine et acides nucléiques.",stations:PRO_STATIONS};
 WORLDS.enz={name:"Enzymes et vitamines",eyebrow:"Famille 4 · Enzymes et vitamines",title:"L'atelier des catalyseurs",sub:"Catalyse, cinétique, allostérie, coenzymes et vitamines.",stations:ENZ_STATIONS};
 WORLDS.meta={name:"Métabolisme intégré",eyebrow:"Famille 5 · Métabolisme intégré",title:"Le grand carrefour",sub:"Azote et urée, glycogène, néoglucogenèse, carrefours, eau et minéraux.",stations:META_STATIONS};
-WORLDS.cel={name:"Biologie cellulaire",eyebrow:"Famille 7 · Biologie cellulaire",title:"La cité cellulaire",sub:"Organites, membrane et échanges, cycle cellulaire, réplication et transcription.",stations:CEL_STATIONS};
+WORLDS.cel={name:"Biologie cellulaire",eyebrow:"Famille 7 · Biologie cellulaire",title:"La cité cellulaire",sub:"Organites, membrane et échanges, cycle cellulaire, réplication et transcription, synthèse des protéines, mutations, hémostase, cicatrisation.",stations:CEL_STATIONS};
 
 /* ===== PALIERS 2 ET 3 DES GLUCIDES (ajoutés aux notions existantes, par numéro) ===== */
 var UP={};
@@ -3233,7 +3592,7 @@ var FAM=[
  {r:"bio",id:"pro",name:"Protéines",sub:"Acides aminés, peptides, holo- et hétéroprotéines, acides nucléiques",c:"var(--sky)",on:true,tag:"Paliers 1 à 3",g:"beads"},
  {r:"bio",id:"enz",name:"Enzymes et vitamines",sub:"Réaction enzymatique, allostérie, coenzymes",c:"var(--teal)",on:true,tag:"Paliers 1 à 3",g:"key"},
  {r:"bio",id:"meta",name:"Métabolisme intégré",sub:"Acides aminés, urée, glycogène, néoglucogenèse, carrefours, eau et minéraux",c:"var(--ok)",on:true,tag:"Paliers 1 à 3",g:"drop"},
- {r:"cel",id:"cel",name:"Biologie cellulaire",sub:"Cellule, membranes, cycle, ADN, protéines, hémostase, cicatrisation",c:"var(--sky)",on:true,tag:"Nouveau · suite en vague 7",g:"cellg"},
+ {r:"cel",id:"cel",name:"Biologie cellulaire",sub:"Cellule, membranes, cycle, ADN, protéines, hémostase, cicatrisation",c:"var(--sky)",on:true,tag:"Nouveau · fiches 1 à 8",g:"cellg"},
  {r:"cel",id:"his",name:"Histologie",sub:"Épithéliums, conjonctifs, nerveux, muscles, liquides, sang",c:"var(--lilac)",tag:"Vagues 8-9",g:"grid"},
  {r:"sys",id:"end",name:"Système endocrinien",sub:"Hormones, pancréas, surrénales, thyroïde, hypophyse",c:"var(--amber)",tag:"Vagues 10-11",g:"gland"},
  {r:"sys",id:"neu",name:"Système neuro-musculaire",sub:"Neurones, influx, synapse, réflexe, contraction",c:"var(--violet)",tag:"Vague 12",g:"neuron"},
