@@ -1,9 +1,4 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Métabolia</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Métabolia</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +60,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
 .hero-line h2{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.02em}
 .hero-line p{color:var(--muted);margin:6px 0 0;max-width:60ch}
 .families{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.region-h{grid-column:1/-1;margin-top:10px;display:flex;flex-direction:column;gap:2px}.region-h h2{font-size:20px;font-weight:700;margin:0}.region-h p{margin:0;color:var(--muted);font-size:14px}
 .fam{position:relative;text-align:left;border:1px solid var(--line);background:var(--ink-2);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;min-height:210px;overflow:hidden;transition:transform .15s,border-color .15s}
 .fam:hover:not(.locked){transform:translateY(-3px);border-color:var(--c)}
 .fam .glyph{width:64px;height:64px}
@@ -269,10 +265,7 @@ textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(
 .exrow input{padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--ink)}.exrow .jj{color:var(--ok);font-size:13px;font-weight:600}
 @media (max-width:560px){.memrow{grid-template-columns:minmax(0,1fr) 44px;}.memrow .membar{grid-column:1/-1;grid-row:2}.memrow small{grid-column:1/-1}
  .calrow{grid-template-columns:72px minmax(0,1fr) 44px}.calrow small{grid-column:1/-1}.slots{grid-template-columns:minmax(0,1fr)}.confb{gap:6px}.cb{font-size:13.5px}}
-</style>
-</head>
-<body>
-
+</style></head><body>
 <!-- TITLE -->
 <section id="title">
   <canvas id="bgfx" aria-hidden="true"></canvas>
@@ -288,7 +281,7 @@ textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(
 <!-- HUB -->
 <section id="hub" hidden><div class="wrap"><div class="bar"><button class="brand" data-go="title" aria-label="Retour à l'écran titre"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><polygon points="13,2 23,7.5 23,18.5 13,24 3,18.5 3,7.5" fill="none" stroke="#ffb547" stroke-width="2.4"/><circle cx="13" cy="13" r="3" fill="#ae8dff"/></svg>Métabolia</button><div class="spacer"></div><span class="chip"><b class="xpN">0</b> XP</span><button class="chip due-btn" data-due>À réviser <b class="dueN">0</b></button><button class="chip" data-brain>Mon cerveau</button><button class="chip" data-carnet>Carnet</button></div>
 <div class="duecard" id="dueCard"></div>
-<div class="hero-line"><div><h2>Choisis ton chapitre</h2><p>Commence par le Prologue de chimie, puis attaque les familles de nutriments. Le pourcentage indique ce qui est en mémoire aujourd'hui.</p></div></div>
+<div class="hero-line"><div><h2>Choisis ton chapitre</h2><p>Commence par le Prologue de chimie, puis avance chapitre par chapitre, région par région. Le pourcentage indique ce qui est en mémoire aujourd'hui.</p></div></div>
 <div class="families" id="families"></div>
 <div class="note"><b>Les paliers :</b> chaque notion se travaille d'abord en la reconnaissant, puis en la rappelant de mémoire, puis en l'appliquant. Le jeu choisit le palier selon ce qui est ancré.</div>
 </div></section>
@@ -1325,6 +1318,354 @@ var WORLDS={
  chi:{name:"Prologue · Bases de chimie",eyebrow:"Prologue",title:"Les briques de la matière",sub:"Cinq fiches de chimie à maîtriser avant d'attaquer les nutriments.",stations:CHI_STATIONS},
  glu:{name:"Glucides",eyebrow:"Famille 1 · Glucides",title:"Le voyage du glucose",sub:"De la molécule à l'assiette : structure, digestion, métabolisme, énergie et besoins.",stations:GLU_STATIONS}
 };
+/* ================= LIPIDES · BIOCHIMIE STRUCTURALE (fiches 1 à 5) ================= */
+var SVG_LINO='<svg viewBox="0 0 340 210" role="img" aria-label="Acide linoléique en écriture topologique">'+
+ '<polyline points="30,120 52,104 74,120 96,104 118,120 140,104 162,120 184,104 206,120 228,104 250,120 272,104 294,120" fill="none" stroke="#f4effd" stroke-width="3" stroke-linejoin="round"/>'+
+ '<line x1="122" y1="114" x2="140" y2="100" stroke="#ff8a70" stroke-width="3"/><line x1="188" y1="114" x2="206" y2="100" stroke="#ff8a70" stroke-width="3" transform="translate(-22 0)"/>'+
+ '<text x="16" y="138" font-size="12" font-family="JetBrains Mono, monospace" fill="#72c6ff">CH₃</text>'+
+ '<text x="296" y="138" font-size="12" font-family="JetBrains Mono, monospace" fill="#ffb547">COOH</text>'+
+ mk(1,30,120,30,40)+mk(2,300,122,300,40)+mk(3,140,104,120,182)+mk(4,184,104,200,182)+mk(5,96,104,70,182)+mk(6,230,108,260,182)+'</svg>';
+var SVG_PL='<svg viewBox="0 0 340 230" role="img" aria-label="Membrane en bicouche et micelle">'+
+ (function(){var s="";for(var i=0;i<7;i++){var x=24+i*24;s+='<circle cx="'+x+'" cy="40" r="8" fill="#72c6ff"/><path d="M'+(x-3)+' 48 v34 M'+(x+3)+' 48 v34" stroke="#ffb547" stroke-width="2.5"/><circle cx="'+x+'" cy="134" r="8" fill="#72c6ff"/><path d="M'+(x-3)+' 126 v-34 M'+(x+3)+' 126 v-34" stroke="#ffb547" stroke-width="2.5"/>';}return s})()+
+ '<g transform="translate(262 92)">'+(function(){var s="";for(var i=0;i<10;i++){var a=i*Math.PI/5,cx=Math.cos(a)*40,cy=Math.sin(a)*40;s+='<line x1="'+(Math.cos(a)*32).toFixed(1)+'" y1="'+(Math.sin(a)*32).toFixed(1)+'" x2="'+(Math.cos(a)*8).toFixed(1)+'" y2="'+(Math.sin(a)*8).toFixed(1)+'" stroke="#ffb547" stroke-width="2.5"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="7" fill="#72c6ff"/>';}return s})()+'</g>'+
+ '<text x="16" y="170" font-size="11" fill="#b4a9d2">milieu aqueux</text>'+
+ mk(1,48,40,40,206)+mk(2,96,70,110,206)+mk(3,170,90,180,206)+mk(4,262,92,262,206)+'</svg>';
+var SVG_CHOL='<svg viewBox="0 0 340 220" role="img" aria-label="Le cholestérol">'+
+ '<polygon points="50,120 72,107 94,120 94,146 72,159 50,146" fill="none" stroke="#d6a8ff" stroke-width="3"/>'+
+ '<polygon points="94,120 116,107 138,120 138,146 116,159 94,146" fill="none" stroke="#d6a8ff" stroke-width="3"/>'+
+ '<line x1="98" y1="146" x2="114" y2="155" stroke="#ff8a70" stroke-width="3"/>'+
+ '<polygon points="116,107 138,94 160,107 160,120 138,120 116,107" fill="none" stroke="#d6a8ff" stroke-width="3" transform="translate(0 -13)"/>'+
+ '<polygon points="138,94 160,81 182,94 182,120 160,107" fill="none" stroke="#d6a8ff" stroke-width="0"/>'+
+ '<polygon points="138,107 160,94 182,107 182,133 160,146 138,133" fill="none" stroke="#d6a8ff" stroke-width="3" transform="translate(0 -26)"/>'+
+ '<polygon points="182,81 204,74 210,96 192,108 182,107" fill="none" stroke="#d6a8ff" stroke-width="3"/>'+
+ '<polyline points="204,74 222,60 242,70 262,56 282,66 300,54" fill="none" stroke="#d6a8ff" stroke-width="3"/>'+
+ '<text x="26" y="168" font-size="13" font-weight="700" fill="#72c6ff">HO</text><line x1="44" y1="160" x2="50" y2="146" stroke="#72c6ff" stroke-width="3"/>'+
+ mk(1,36,162,24,40)+mk(2,72,133,60,200)+mk(3,106,150,130,200)+mk(4,165,95,180,200)+mk(5,262,60,300,140)+'</svg>';
+var SVG_VITD='<svg viewBox="0 0 340 230" role="img" aria-label="Métabolisme de la vitamine D">'+
+ '<rect x="10" y="20" width="96" height="44" rx="10" fill="#221a3d" stroke="#5a4d8f" stroke-width="2"/><text x="58" y="47" text-anchor="middle" font-size="12" fill="#f4effd">Peau + UVB</text>'+
+ '<rect x="122" y="20" width="96" height="44" rx="10" fill="#221a3d" stroke="#5a4d8f" stroke-width="2"/><text x="170" y="47" text-anchor="middle" font-size="12" fill="#f4effd">Foie</text>'+
+ '<rect x="234" y="20" width="96" height="44" rx="10" fill="#221a3d" stroke="#5a4d8f" stroke-width="2"/><text x="282" y="47" text-anchor="middle" font-size="12" fill="#f4effd">Rein</text>'+
+ '<path d="M106 42 h16 M218 42 h16" stroke="#ffb547" stroke-width="3"/>'+
+ '<text x="170" y="96" text-anchor="middle" font-size="11" fill="#b4a9d2">transport sanguin</text>'+
+ '<path d="M282 64 v60" stroke="#ffb547" stroke-width="3"/><text x="282" y="140" text-anchor="middle" font-size="11" fill="#b4a9d2">forme active</text>'+
+ mk(1,58,64,58,190)+mk(2,170,64,140,190)+mk(3,200,90,200,190)+mk(4,282,124,260,190)+mk(5,312,62,316,190)+'</svg>';
+
+var B_SAPO=[["Saponifiable","contient un AG lié (ester / amide)"],["Insaponifiable","pas d'AG"]];
+var B_CLASS=[["Lipide simple","C, H, O"],["Lipide complexe","+ P, N (S)"],["Caractère lipidique","sans AG"]];
+var B_SAT=[["Saturé","0 double liaison"],["Mono-insaturé","1 double liaison"],["Polyinsaturé","≥ 2 doubles liaisons"]];
+var B_OMEGA=[["ω3",""],["ω6",""],["ω9",""]];
+var B_SOL=[["Veine porte","AG courts / moyens"],["Chylomicrons → lymphe","AG longs"]];
+var B_PLASE=[["Coupe un ou des acides gras","PLA1, PLA2, PLB"],["Coupe autour du phosphate","PLC, PLD"]];
+var B_PPJ=[["Post-prandial","insuline ↑"],["Jeûne","glucagon, catécholamines, cortisol"]];
+var B_VIT=[["Vitamine A",""],["Vitamine D",""],["Vitamine E",""],["Vitamine K",""]];
+var B_HST=[["Corticosurrénale",""],["Gonades / placenta",""]];
+
+/* ---------- FICHE 1 ---------- */
+LV.lp1={id:"lp1",t:"Définition, rôles, classification",s:"Lipides · Fiche 1",ic:"🧈",items:[
+"1 Définition",
+N(Q("Qu'est-ce qui définit les lipides ?",["Leur comportement hydrophobe : insolubles dans l'eau, solubles dans les solvants organiques","Une formule chimique unique","La présence d'azote"],"Famille très hétérogène chimiquement ; la plupart contiennent au moins un acide gras."),
+  C("1 g de lipides apporte combien de kcal ?",9,"Contre 4 kcal pour les glucides et les protéines.","kcal"),
+  E(["Les lipides forment une famille chimiquement homogène,"," définie par leur solubilité dans l'eau"," et ils apportent 9 kcal/g."],[0,1],"Famille hétérogène, définie par l'INsolubilité dans l'eau (solubles dans les solvants organiques).","")),
+N(Q("Cite un solvant organique des lipides.",["Le chloroforme (ou l'éther, l'acétone)","L'eau","Le sang"],""),
+  S("Quel est l'élément de base de la plupart des lipides ?",["acide gras","l'acide gras","acides gras","un acide gras","ag"],"")),
+"2 Les rôles des lipides",
+N(A("Relie chaque rôle aux lipides concernés.",[["Réserve d'énergie","Triglycérides du tissu adipeux"],["Structure","Phospholipides, sphingolipides, cholestérol des membranes"],["Activité biologique","Hormones stéroïdes, eicosanoïdes"]],""),
+  F("Rôles : {réserve|reserve} (triglycérides), {structure} (phospholipides), activité {biologique} (stéroïdes, eicosanoïdes).",""),
+  W("Pourquoi les triglycérides sont-ils une excellente réserve d'énergie ?","Stockés dans les adipocytes, ils libèrent par lipolyse des acides gras qui, par β-oxydation, fournissent beaucoup d'ATP (9 kcal/g). Le tissu adipeux sert aussi d'isolant thermique et protège les organes.",["Lipolyse → AG → β-oxydation → beaucoup d'ATP","9 kcal/g","Isolant, protection"])),
+N(A("Relie chaque eicosanoïde ou lipide actif à un rôle.",[["Eicosanoïdes (prostaglandines, thromboxanes, leucotriènes)","Inflammation, coagulation, pression artérielle, immunité"],["Céramides","Barrière de la peau"],["Hormones stéroïdes","Cortisol, œstrogènes, testostérone"]],"")),
+N(Q("Quels sont les deux rôles nutritionnels des lipides alimentaires ?",["Absorption des vitamines A, D, E, K et apport des AG indispensables","Apport de glucose et de fibres","Apport d'azote et de calcium"],""),
+  S("Cite un acide gras indispensable.",["acide linoleique","linoleique","linoléique","acide linoléique","alpha-linolenique","α-linolénique","alpha linolenique","acide alpha-linolenique","acide α-linolénique","dha","linolenique"],"Linoléique (ω6), α-linolénique (ω3), et DHA (ω3, fabriqué en trop faible quantité)."),
+  E(["Les AG indispensables sont l'acide oléique (ω9),"," le linoléique (ω6)"," et l'α-linolénique (ω3)."],0,"L'oléique (ω9) est fabriqué par l'organisme : il n'est pas indispensable. Le DHA est ajouté par l'Anses.","")),
+"3 Les classifications",
+N([T(B_CLASS,"Glycérides",0,""),T(B_CLASS,"Cérides",0,""),T(B_CLASS,"Glycérophospholipides",1,""),T(B_CLASS,"Sphingolipides",1,""),T(B_CLASS,"Stéroïdes",2,""),T(B_CLASS,"Vitamines liposolubles",2,""),T(B_CLASS,"Terpènes (caroténoïdes)",2,"")],
+  F("Lipides simples : C, H, O · complexes : C, H, O + {P}, {N}, parfois S · composés à caractère lipidique : pas d'{acide gras|ag}.","")),
+N(A("Relie chaque lipide simple à sa composition.",[["Glycéride","Glycérol + AG"],["Stéride","Stérol + AG"],["Céride","Alcool gras + AG"]],""),
+  null,
+  E(["Dans tous les lipides,"," les acides gras sont reliés"," par une liaison ester."],2,"Ester… sauf dans les sphingolipides : liaison amide.","")),
+N(Q("La saponification, c'est…",["L'hydrolyse d'une liaison ester en milieu basique : ester + base → savon + alcool","La neutralisation d'un AG libre","L'oxydation d'un AG"],"Base = soude ou potasse."),
+  [T(B_SAPO,"Triglycéride",0,""),T(B_SAPO,"Cholestérol libre",1,"C'est un stéroïde."),T(B_SAPO,"Cholestérol estérifié",0,"C'est un stéride."),T(B_SAPO,"Sphingolipide",0,""),T(B_SAPO,"Prostaglandine",1,"")],
+  E(["Un acide gras libre + une base"," subit une saponification"," et donne un savon."],1,"C'est une simple neutralisation, pas une saponification (il n'y a pas d'ester à hydrolyser).","")),
+N(Q("Cholestérol libre et cholestérol estérifié :",["Libre = stéroïde (insaponifiable) ; estérifié = stéride (saponifiable)","Les deux sont des stérides","Libre = stéride ; estérifié = stéroïde"],"Ne pas confondre stéride et stéroïde."),
+  S("Cholestérol + acide gras = … ?",["steride","stéride","un steride","un stéride","cholesterol esterifie","cholestérol estérifié"],"Forme de stockage et de transport.")),
+"4 Les grandes familles",
+N(A("Relie chaque famille à sa structure.",[["Triglycéride","Glycérol + 3 AG (liaisons ester)"],["Phospholipide","Tête polaire (phosphate + alcool) + 2 AG"],["Stéroïde","Noyau stérane : 3 cycles à 6 C + 1 à 5 C"],["Céramide","Sphingosine + AG (liaison amide)"],["Eicosanoïde","Dérivé d'AG polyinsaturé à 20 C"]],""),
+  F("Le noyau stérane compte {4} cycles : A, B, C à {6} carbones et D à {5}.","")),
+N(Q("Quel est le phospholipide le plus abondant ?",["La phosphatidylcholine (lécithine)","La phosphatidylsérine","Le phosphatidylinositol"],""),
+  S("De quel AG à 20 C dérivent les eicosanoïdes ω6 ?",["arachidonique","acide arachidonique","l'acide arachidonique"],"Côté ω3 : l'EPA. Enzymes COX et LOX.")),
+N(Q("Les céramides représentent environ quelle part des lipides de la couche superficielle de la peau ?",["≈ 50 %","≈ 5 %","≈ 95 %"],"Barrière cutanée (hydratation).")),
+"5 Les lipides dans l'eau",
+N(Q("Dans l'eau, les phospholipides forment…",["Des bicouches (et des liposomes), pas des micelles","Des micelles","Des cristaux"],"Les micelles : molécules à 1 chaîne (savons, sels biliaires)."),
+  L("Légende ce schéma des lipides amphiphiles dans l'eau.",SVG_PL,["Tête hydrophile","Queues hydrophobes (chaînes d'AG)","Bicouche (membrane)","Micelle"],["Liposome","Noyau stérane"],"Têtes tournées vers l'eau, queues cachées au centre."),
+  CAS("Un étudiant affirme que les phospholipides forment des micelles comme les savons.",W("Corrige-le en expliquant la différence.","Les phospholipides ont 2 chaînes d'AG : ils s'organisent en bicouche (membranes, liposomes). Les micelles sont formées par des molécules à 1 chaîne, comme les savons ou les sels biliaires.",["2 chaînes → bicouche","1 chaîne → micelle (savons, sels biliaires)"])))
+]};
+
+/* ---------- FICHE 2 ---------- */
+LV.lp2a={id:"lp2a",t:"Structure et notations des AG",s:"Lipides · Fiche 2 (parties 1-2)",ic:"🔗",items:[
+"1 Structure",
+N(Q("Un acide gras, c'est…",["Une fonction carboxylique (COOH) + une chaîne carbonée","Un glycérol + 3 chaînes","Un alcool à longue chaîne"],"Famille des acides carboxyliques."),
+  F("Un AG a en général un nombre {pair} de carbones et une chaîne {linéaire|lineaire} (non ramifiée).",""),
+  E(["Les acides gras naturels ont"," une chaîne ramifiée"," et un nombre pair de carbones."],1,"La chaîne est linéaire (non ramifiée).","")),
+N(Q("Quelle partie de l'AG est hydrophile ?",["La fonction carboxylique (C1)","La chaîne carbonée","Le CH₃ terminal"],"La chaîne aliphatique est hydrophobe.")),
+"2 Les notations",
+N(Q("Que signifie (16:0) ?",["16 carbones, 0 double liaison","16 doubles liaisons","Une double liaison en position 16"],"C'est l'acide palmitique."),
+  S("Quel AG est noté 16:0 ?",["palmitique","acide palmitique"],""),
+  null),
+N(Q("La notation Δ compte la position de la double liaison…",["Depuis le COOH (C1)","Depuis le CH₃","Depuis le milieu de la chaîne"],"(16:1 Δ9) : double liaison entre C9 et C10."),
+  F("Δ : on compte depuis le {COOH|cooh} · n ou ω : depuis le {CH3|ch3|CH₃}.",""),
+  E(["La notation n-6"," se compte depuis le COOH,"," comme la notation Δ."],1,"n (ou ω) se compte depuis le CH₃.","")),
+N(C("(16:1 n-7) : en quelle position Δ est la double liaison ?",9,"16 − 7 = 9."),
+  C("Linoléique (18:2 n-6) : quelle est la position Δ de la double liaison la plus proche du COOH ?",9,"18 − 6 = 12, puis 12 − 3 = 9 : Δ9,12."),
+  CAS("Tu lis « 18:3 n-3 » sur un document.",W("Retrouve les positions Δ et explique ton calcul.","18 − 3 = 15 : première double liaison côté CH₃ en Δ15. Les doubles liaisons sont espacées de 3 carbones : 15 − 3 = 12, 12 − 3 = 9. Donc Δ9,12,15 : c'est l'acide α-linolénique.",["n − x = 15","Espacées de 3 C → 12 et 9","Δ9,12,15 = α-linolénique"]))),
+N(Q("Plusieurs doubles liaisons : comment sont-elles espacées ?",["De 3 carbones","De 2 carbones","D'un seul carbone"],""),
+  L("Légende l'acide linoléique (18:2 n-6).",SVG_LINO,["ω1 (CH₃)","C1 (COOH)","Double liaison ω6 (Δ12)","Double liaison Δ9","Chaîne hydrophobe","Pôle hydrophile"],["ω3","Liaison ester"],"Depuis le CH₃ : 1re double liaison en ω6 ; depuis le COOH : Δ9 et Δ12.")),
+"3 Classification selon la chaîne",
+N(A("Relie chaque longueur à sa propriété.",[["Courte (< 6 C) et moyenne (6 à 10 C)","Plutôt solubles dans l'eau"],["Longue (≥ 12 C)","Totalement insoluble"]],""),
+  S("Quel AG volatil (4:0) trouve-t-on dans le beurre ?",["butyrique","acide butyrique","butanoique","butanoïque"],"Acétique 2:0 (vinaigre), propionique 3:0 (fromages affinés).")),
+N(A("Relie chaque AG volatil à sa source.",[["Acétique (2:0)","Vinaigre"],["Propionique (3:0)","Fromages affinés"],["Butyrique (4:0)","Beurre"]],"Aussi produits par le microbiote du côlon."),
+  null,
+  W("Pourquoi parle-t-on d'AG volatils, et d'où viennent-ils dans l'organisme ?","Ce sont des AG à 2-4 C qui passent facilement à l'état gazeux et sont hydrosolubles. Le microbiote du côlon en produit par fermentation ; ils sont absorbés et fournissent de l'énergie.",["2 à 4 C, gazeux, hydrosolubles","Produits par le microbiote du côlon → énergie"])),
+"4 Saturés et insaturés",
+N([T(B_SAT,"Palmitique 16:0",0,""),T(B_SAT,"Stéarique 18:0",0,""),T(B_SAT,"Oléique 18:1",1,""),T(B_SAT,"Palmitoléique 16:1",1,""),T(B_SAT,"Linoléique 18:2",2,""),T(B_SAT,"DHA 22:6",2,"")],
+  F("Formule brute d'un AG saturé : C{n}H{2n}O{2}.",""),
+  null),
+N(A("Relie chaque AG saturé à sa notation.",[["Laurique","12:0"],["Myristique","14:0"],["Palmitique","16:0"],["Stéarique","18:0"],["Arachidique","20:0"]],""),
+  S("Sous quelle forme l'organisme fabrique-t-il ses AG ? (nom)",["palmitique","acide palmitique","palmitate"],"Le palmitique 16:0.")),
+N(A("Relie chaque AG insaturé à sa notation.",[["Oléique","18:1 n-9"],["Linoléique","18:2 n-6"],["α-linolénique","18:3 n-3"],["Arachidonique","20:4 n-6"],["EPA","20:5 n-3"],["DHA","22:6 n-3"]],""),
+  [S("Notation n de l'acide oléique ? (ex. 18:1 n-9)",["18:1 n-9","18:1n-9","18 1 n9","18:1 n9"],""),S("Notation de l'EPA ? (ex. 20:5 n-3)",["20:5 n-3","20:5n-3","20 5 n3","20:5 n3"],"")],
+  CAS("Une patiente veut augmenter ses oméga 3.",Q("Quelle huile lui conseilles-tu ?",["Colza (ou noix, lin)","Tournesol","Palme"],"Tournesol, maïs, soja : surtout linoléique (ω6)."))),
+N(A("Relie chaque AG à sa source principale.",[["Oléique","Huile d'olive"],["Linoléique","Tournesol, maïs, soja"],["α-linolénique","Colza, lin, noix"],["Arachidonique","Viandes"],["DHA","Poissons gras"]],""),
+  null,
+  E(["L'acide linoléique porte le nom du lin"," car l'huile de lin"," en est très riche."],[1,2],"Piège : l'huile de lin est surtout riche en α-linolénique (ω3).","")),
+N([T(B_OMEGA,"α-linolénique",0,""),T(B_OMEGA,"EPA",0,""),T(B_OMEGA,"DHA",0,""),T(B_OMEGA,"Linoléique",1,""),T(B_OMEGA,"Arachidonique",1,""),T(B_OMEGA,"Oléique",2,"")],
+  [O("Remets dans l'ordre la filière ω3.",["α-linolénique","EPA","DHA"],""),O("Remets dans l'ordre la filière ω6.",["Linoléique","Arachidonique"],"")],
+  W("Pourquoi le linoléique et l'α-linolénique sont-ils dits indispensables ?","L'organisme ne sait pas fabriquer de doubles liaisons en position ω6 et ω3 : seuls les végétaux en sont capables. Ces AG doivent donc être apportés par l'alimentation. L'Anses y ajoute le DHA, fabriqué en trop faible quantité.",["Pas de synthèse par l'organisme (seuls les végétaux)","Apport alimentaire obligatoire","+ DHA (Anses)"]))
+]};
+
+LV.lp2b={id:"lp2b",t:"Cis, trans et propriétés physiques",s:"Lipides · Fiche 2 (parties 2-3)",ic:"🌡",items:[
+"Isomérie cis / trans",
+N(Q("Dans un AG cis…",["Les deux morceaux de chaîne sont du même côté de la double liaison : chaîne coudée","Les chaînes sont de part et d'autre : chaîne droite","Il n'y a pas de double liaison"],"La plupart des AG naturels sont cis."),
+  F("Cis : chaîne {coudée|coudee} · trans : chaîne {droite}, comme un saturé.",""),
+  E(["L'isomérie cis/trans"," est une isomérie de position :"," la double liaison change de place."],[1,2],"C'est une isomérie géométrique : la double liaison est au même endroit. L'isomérie de position, c'est Δ9 / Δ11.","")),
+N(S("Quel est l'isomère trans de l'acide oléique ?",["elaidique","élaïdique","acide elaidique","acide élaïdique"],""),
+  null),
+N(A("Relie chaque origine des AG trans à sa source.",[["Naturelle","Rumen des ruminants → lait, produits laitiers, un peu de viande"],["Technologique (principale)","Hydrogénation partielle des huiles → margarines, biscuiterie, viennoiserie"]],""),
+  C("Dans l'UE, quelle est la limite d'AGT (en g pour 100 g de matières grasses) ?",2,"Depuis 2021.","g"),
+  CAS("Un client te demande si les AG trans du beurre sont aussi dangereux que ceux des biscuits industriels.",W("Que réponds-tu ?","Les AGT sont associés à un risque cardiovasculaire, surtout les AGT industriels (hydrogénation partielle des huiles) car les apports sont plus importants. Ceux du beurre sont d'origine naturelle (rumen) et en petite quantité. L'UE limite les AGT à 2 g/100 g de matières grasses depuis 2021.",["Risque surtout avec les AGT industriels (apports plus élevés)","Naturels : rumen, petites quantités","Limite UE 2 g/100 g"]))),
+"Molécule amphiphile et solubilité",
+N(Q("Au pH du corps (≈ 7,4), la fonction carboxylique est sous forme…",["R–COO⁻ (anion), ce qui renforce l'attraction pour l'eau","R–COOH non dissociée","R–COOH₂⁺"],""),
+  Q("La densité des lipides est…",["Inférieure à celle de l'eau : l'huile remonte","Supérieure : l'huile coule","Égale à celle de l'eau"],"Vinaigrette non émulsionnée.")),
+N([T(B_SOL,"Acide butyrique (4:0)",0,""),T(B_SOL,"AG à 8 carbones",0,""),T(B_SOL,"Acide palmitique",1,""),T(B_SOL,"Acide oléique",1,"")],
+  F("Les AG longs ont besoin des sels {biliaires} pour être émulsionnés, puis des {chylomicrons} pour passer dans la lymphe.",""),
+  W("Explique le trajet différent des AG courts et des AG longs après absorption.","AG courts/moyens : solubles, ils entrent par simple diffusion dans les entérocytes puis passent libres dans le sang (veine porte). AG longs : insolubles ; il faut les sels biliaires (émulsion, action des lipases pancréatiques), puis ils sont emballés dans les chylomicrons qui passent dans la lymphe. Dans le sang, transport par les lipoprotéines ou l'albumine.",["Courts : diffusion → veine porte","Longs : sels biliaires + chylomicrons → lymphe","Lipoprotéines / albumine"])),
+"Point de fusion",
+N(Q("Le point de fusion d'un AG augmente…",["Avec la longueur de la chaîne","Avec le nombre de doubles liaisons","Quand la chaîne raccourcit"],"Plus de contacts (Van der Waals) entre chaînes alignées."),
+  Q("Le point de fusion diminue avec…",["Le nombre de doubles liaisons cis","La longueur de chaîne","Le nombre de carbones pairs"],"Chaque double liaison cis coude la chaîne."),
+  W("Pourquoi les graisses animales sont-elles solides et les huiles végétales liquides à température ambiante ?","Les graisses animales sont riches en AG saturés : chaînes droites qui s'empilent bien, nombreux contacts (Van der Waals), point de fusion élevé. Les huiles végétales sont riches en AG insaturés cis : chaînes coudées, moins de contacts, point de fusion bas.",["Saturés : chaînes droites, contacts ++, fusion élevée","Insaturés cis : coudées, fusion basse"])),
+N(O("Classe ces AG du point de fusion le plus bas au plus haut.",["Linoléique","Oléique","Palmitique","Stéarique"],"Linoléique −5 °C · oléique +13,5 °C · palmitique +63 °C · stéarique +70 °C."),
+  null),
+N(Q("Une micelle, c'est…",["Un agrégat sphérique : têtes hydrophiles vers l'eau, chaînes au centre","Une bicouche fermée autour d'eau","Un triglycéride cristallisé"],""),
+  F("L'action {détergente|detergente} des savons stabilise une émulsion huile dans eau (H/E) ou eau dans huile (E/H).",""))
+]};
+
+LV.lp2c={id:"lp2c",t:"Réactions, indices et analyse",s:"Lipides · Fiche 2 (parties 4-5)",ic:"⚗",items:[
+"La fonction carboxylique",
+N(Q("Un AG est un acide…",["Faible : il cède un proton (dissociation partielle)","Fort : totalement dissocié","Neutre"],"R–COOH ⇌ R–COO⁻ + H⁺."),
+  F("Neutralisation : R–COOH + KOH → {savon} + {eau}.","")),
+N(Q("L'estérification d'un AG avec un alcool donne…",["Un ester + de l'eau (réaction réversible : hydrolyse)","Un savon","Un thioester"],"Elle permet le stockage des AG avec le glycérol (TG)."),
+  S("Avec le coenzyme A, un AG forme un… ? (ex. acyl-…)",["acyl-coa","acyl coa","acylcoa","un acyl-coa"],"Liaison thioester riche en énergie : activation avant la β-oxydation."),
+  E(["L'acyl-CoA contient une liaison ester"," pauvre en énergie,"," formée avant la β-oxydation."],[0,1],"C'est une liaison thioester, riche en énergie.","")),
+"La chaîne carbonée",
+N(Q("Une chaîne saturée est…",["Très peu réactive","Très réactive","Toujours oxydée"],"Seules les doubles liaisons sont réactives."),
+  A("Relie chaque réaction de la chaîne à sa définition.",[["Addition","La double liaison s'ouvre et fixe un atome (iode, hydrogène)"],["Peroxydation","Oxydation des AG insaturés par les radicaux libres"],["Rancissement","Altération des lipides alimentaires au contact de l'oxygène"]],"")),
+N(Q("Un radical libre, c'est…",["Une molécule à nombre impair d'électrons, très réactive","Un ion positif","Un AG libre"],"Produits en permanence (respiration mitochondriale, défense)."),
+  null,
+  W("Qu'est-ce que le stress oxydatif et quels facteurs le favorisent ?","Les radicaux libres débordent les défenses antioxydantes et abîment lipides (AG insaturés des membranes), protéines et ADN. Il est favorisé par la maladie, le vieillissement, le tabac, la pollution et une alimentation déséquilibrée (viande rouge, graisses saturées, sucres raffinés).",["Radicaux > défenses antioxydantes","Lipides, protéines, ADN abîmés","Tabac, pollution, âge, alimentation"])),
+"Les indices",
+N(A("Relie chaque indice à sa définition.",[["Indice d'acide","mg de KOH pour neutraliser les AG libres de 1 g de corps gras"],["Indice de saponification","mg de KOH pour saponifier 1 g de corps gras"],["Indice d'iode","g d'iode fixés par 100 g de lipides"]],""),
+  Q("Un corps gras a un indice d'acide élevé : cela signifie…",["Beaucoup d'AG libres : il est dégradé (hydrolysé)","Il est très insaturé","Ses AG sont très longs"],""),
+  CAS("Comparaison d'huiles : olive Ii ≈ 95, tournesol Ii ≈ 132.",W("Que t'apprend cette différence ?","L'indice d'iode augmente avec le nombre d'insaturations (l'iode se fixe sur les doubles liaisons) : l'huile de tournesol est plus riche en AG polyinsaturés (linoléique) que l'huile d'olive (surtout mono-insaturée, oléique).",["Ii ↑ avec le nombre de doubles liaisons","Tournesol plus polyinsaturé"]))),
+N(Q("Plus les AG sont longs, l'indice de saponification est…",["Plus faible (moins de molécules par gramme)","Plus élevé","Inchangé"],"Beurre 226, saindoux 196, huile d'olive 186."),
+  null),
+"Séparer et analyser",
+N(Q("Quelle chromatographie est idéale pour analyser les AG ?",["En phase gazeuse (CPG), sur les AG transformés en esters volatils","Par affinité","Par exclusion"],"Molécules petites, volatiles, non ionisées, résistant à 150-250 °C."),
+  A("Relie chaque chromatographie à ce qui sépare les molécules.",[["Adsorption","Fixation à la surface d'un support solide"],["Partage","Solubilité dans le liquide qui imprègne le support"],["Échange d'ions","Charge (résine chargée + ou −)"],["Exclusion","Taille : les grosses molécules sortent en premier"],["Affinité","Liaison spécifique à un ligand greffé"]],"")),
+N(Q("En chromatographie, les molécules peu retenues…",["Sortent (sont éluées) vite","Sortent lentement","Ne sortent jamais"],""),
+  E(["En filtration sur gel,"," les petites molécules sortent en premier"," car elles traversent les pores."],1,"Les grosses sortent en premier : exclues des pores, elles ne sont pas ralenties.","")),
+N(A("Relie chaque technique à son principe.",[["Décantation","Gravité : le précipité tombe au fond"],["Centrifugation","Force centrifuge → surnageant + culot"],["Filtration","Filtre de porosité connue"],["Ultrafiltration","Filtration accélérée (pression ou centrifugation) pour concentrer"]],"")),
+"Lipides et santé",
+N(Q("Quelle part de l'apport énergétique les lipides représentent-ils en France, et quelle est la recommandation ?",["≈ 37 % ; recommandation Anses 35 à 40 %","≈ 20 % ; recommandation 10 %","≈ 60 % ; recommandation 50 %"],"≈ 43 % des adultes dépassent 40 %."),
+  F("Recommandation Anses : {35} à {40} % de l'apport énergétique en lipides.",""))
+]};
+
+/* ---------- FICHE 3 ---------- */
+LV.lp3a={id:"lp3a",t:"Glycérides et cholestérol",s:"Lipides · Fiche 3 (parties 1-2)",ic:"🧪",items:[
+"1 Les glycérides",
+N(Q("Un glycéride, c'est…",["Un ester d'acide(s) gras et de glycérol","Un éther de glycérol","Un AG lié à un ose"],"Acylglycérol."),
+  O("Range du moins au plus estérifié.",["Glycérol","Monoglycéride","Diglycéride","Triglycéride"],"Glycérol : 3 fonctions alcool, 3 sites d'estérification."),
+  E(["Chaque AG est relié au glycérol par une liaison ester,"," avec gain d'une molécule d'eau."],1,"Avec perte (libération) d'une molécule d'eau.","")),
+N(Q("Pourquoi les triglycérides sont-ils totalement hydrophobes ?",["Toutes les fonctions alcool du glycérol sont estérifiées","Ils contiennent du phosphate","Ils sont chargés"],"Apolaires, insolubles dans l'eau."),
+  F("C'est surtout sous forme de {triglycérides|triglycerides|TG} que les AG sont présents dans l'alimentation, stockés et transportés.","")),
+N(Q("« Palmitine », c'est…",["Un TG homogène : tripalmitylglycérol","Un monoglycéride","Un TG hétérogène"],"Suffixe -ine si les 3 AG sont identiques."),
+  S("Quel est le terme générique pour un AG estérifié ?",["acyl","acyle","un acyl"],"Terminaison -yl (cours) ou -oyl (officiel).")),
+N(A("Relie chaque tissu adipeux à son rôle.",[["Blanc","Réserve d'énergie et isolant thermique"],["Brun","Thermogenèse (production de chaleur)"]],""),
+  A("Relie chaque lipase à son lieu d'action.",[["Lipase pancréatique","Intestin (TG alimentaires)"],["Lipase hormono-sensible","Tissu adipeux"]],""),
+  CAS("Bilan : triglycérides à 11 g/L.",Q("Quel risque immédiat ?",["Pancréatite aiguë","Hypoglycémie","Rachitisme"],"Hypertriglycéridémie : athérosclérose, cardiopathie ischémique, AVC ; > 10 g/L : pancréatite aiguë."))),
+"2 Cholestérol et stérides",
+N(Q("Le cholestérol est…",["Un alcool de la famille des stérols","Un acide gras","Un glycéride"],"C₂₇H₄₅OH."),
+  L("Légende le cholestérol.",SVG_CHOL,["Fonction alcool (OH)","Cycle A","Double liaison (cycle B)","Cycles C et D","Chaîne latérale"],["Liaison ester","Fonction COOH"],"OH sur le cycle A, double liaison sur le cycle B, chaîne latérale sur le cycle D."),
+  null),
+N(Q("Dans la membrane, le cholestérol se place…",["Squelette enfoui parmi les queues des phospholipides, OH vers le milieu aqueux","À l'extérieur de la membrane","Dans le cytoplasme"],"Molécule faiblement amphiphile."),
+  A("Relie chaque rôle au cholestérol.",[["Membranes","Constituant indispensable, fluidité"],["Précurseur","Hormones stéroïdes, vitamine D, sels biliaires"],["Bile","Constituant essentiel"]],""),
+  E(["Le cholestérol est une source d'énergie"," car il est transformé en acétyl-CoA."],[0,1],"Il ne fournit pas d'énergie : l'organisme ne sait pas le transformer en acétyl-CoA (sauf éventuellement sa chaîne latérale).","")),
+N(Q("Dans l'alimentation, le cholestérol est…",["Surtout libre (10 à 15 % estérifié), uniquement dans les produits animaux","Surtout estérifié, dans les végétaux","Absent des œufs"],"Jaune d'œuf, abats, beurre, crème."),
+  S("Sous quelle forme le cholestérol est-il stocké et transporté ?",["esterifie","estérifié","cholesterol esterifie","cholestérol estérifié","steride","stéride","forme esterifiee","forme estérifiée"],"Au cœur des lipoprotéines (LDL, HDL).")),
+"Les hormones stéroïdes",
+N(O("Remets la filiation dans l'ordre.",["Cholestérol","Prégnénolone","Progestagènes","Androgènes","Œstrogènes"],"Branches parallèles : glucocorticoïdes, minéralocorticoïdes."),
+  A("Relie chaque hormone à son rôle principal.",[["Cortisol","Néoglucogenèse (hyperglycémiant), lipolyse"],["Aldostérone","Réabsorption de Na⁺, excrétion de K⁺"],["Progestérone","Maintien de la grossesse"],["Testostérone","Spermatogenèse"],["Œstradiol","Ovogenèse"]],"")),
+N([T(B_HST,"Cortisol",0,""),T(B_HST,"Aldostérone",0,""),T(B_HST,"Progestérone",1,""),T(B_HST,"Œstradiol",1,"")],
+  null)
+]};
+
+LV.lp3b={id:"lp3b",t:"Devenir du cholestérol et cérides",s:"Lipides · Fiche 3 (parties 3-4)",ic:"🚚",items:[
+"3 Transport",
+N(O("Remets le trajet du cholestérol alimentaire dans l'ordre.",["Intestin (surtout libre)","Entérocyte : estérification","Chylomicrons","Lymphe puis sang","Restes captés par le foie"],""),
+  O("Remets dans l'ordre la transformation des VLDL.",["VLDL","IDL","LDL"],"Grâce à la LPL, puis à la lipase hépatique.")),
+N(Q("Les HDL…",["Récupèrent le cholestérol en excès des cellules et le ramènent au foie","Apportent le cholestérol aux tissus","Transportent les TG alimentaires"],"Transport inverse."),
+  S("Quelle enzyme plasmatique estérifie le cholestérol récupéré par les HDL ? (sigle)",["lcat"],"Lécithine-cholestérol acyltransférase."),
+  null),
+N(Q("Composition approximative des VLDL :",["60 % TG, 15 % phospholipides, 15 % cholestérol, 10 % apoprotéines","10 % TG, 60 % cholestérol","Que des protéines"],"Apo B100 et apo C."),
+  F("La lipoprotéine {lipase|LPL} fait perdre AG et apo C aux VLDL → IDL → LDL. Demi-vie des VLDL ≈ {4} h.","")),
+"Catabolisme : les sels biliaires",
+N(Q("Qui peut éliminer le cholestérol ?",["Seul le foie, par la bile","Le rein","Le muscle"],""),
+  S("Quel produit le cholestérol libre devient-il dans le côlon ?",["coprostanol","le coprostanol"],"Par la flore, éliminé dans les fèces.")),
+N(Q("Quelle est l'enzyme clé de la synthèse des acides biliaires ?",["La cholestérol 7α-hydroxylase","La LCAT","La HMG-CoA réductase"],"Inhibée quand les acides biliaires s'accumulent (rétro-inhibition)."),
+  S("Cite un acide biliaire primaire.",["cholique","acide cholique","chenodesoxycholique","chénodésoxycholique","acide chenodesoxycholique","acide chénodésoxycholique"],""),
+  null),
+N(A("Avec quoi les acides biliaires sont-ils conjugués ?",[["Glycine (≈ 2/3)","Acide glycocholique"],["Taurine (≈ 1/3)","Acide taurocholique"]],"Liaison amide ; dans la bile : glycocholate et taurocholate de sodium."),
+  null),
+N(Q("Quelle part des sels biliaires est réabsorbée (cycle entéro-hépatique) ?",["≈ 95 %","≈ 50 %","≈ 5 %"],"≈ 5 % (≈ 500 mg/j) éliminés dans les fèces."),
+  C("Quel pourcentage des sels biliaires est perdu dans les fèces ?",5,"","%"),
+  W("Le cycle entéro-hépatique : avantage et limite ?","Il recycle les sels biliaires (≈ 95 % réabsorbés dans l'iléon) : économie pour le foie. Mais il limite l'élimination du cholestérol, puisque la fabrication de sels biliaires est sa principale voie d'élimination.",["Recyclage ≈ 95 % (iléon)","Limite l'élimination du cholestérol"])),
+N(Q("Rôle des sels biliaires dans l'intestin grêle :",["Émulsionner les lipides pour les lipases pancréatiques et faciliter l'absorption","Digérer l'amidon","Neutraliser les protéines"],"Leur fabrication est aussi une voie d'élimination du cholestérol.")),
+"4 Les cérides",
+N(Q("Un céride, c'est…",["Un monoester d'AG et d'alcool gras à longue chaîne","Un ester de glycérol","Un phospholipide"],"Cires : cuticule des feuilles, cire d'abeille, blanc de baleine."),
+  null,
+  E(["Les cérides sont facilement hydrolysés"," par les lipases intestinales humaines."],[0,1],"Difficilement hydrolysables : chez l'homme, quasiment seulement dans les peroxysomes du foie.",""))
+]};
+
+/* ---------- FICHE 4 ---------- */
+LV.lp4a={id:"lp4a",t:"Phospholipides et sphingolipides",s:"Lipides · Fiche 4 (parties 1-2)",ic:"🫧",items:[
+"1 Les glycérophospholipides",
+N(Q("L'acide phosphatidique, c'est…",["Glycérol + 2 AG + acide phosphorique","Glycérol + 3 AG","Sphingosine + AG"],"Molécule commune à tous les glycérophospholipides."),
+  F("Un glycérophospholipide = acide {phosphatidique} + une molécule portant une fonction {alcool}.","")),
+N(A("Relie chaque substituant au glycérophospholipide.",[["Choline","Phosphatidylcholine (lécithine)"],["Éthanolamine","Phosphatidyléthanolamine (céphaline)"],["Sérine","Phosphatidylsérine"],["Inositol","Phosphatidylinositol"]],""),
+  S("Quel est l'autre nom de la phosphatidylcholine ?",["lecithine","lécithine","la lecithine","la lécithine"],"Alimentation : jaune d'œuf.")),
+N(Q("Charge nette de la phosphatidylcholine :",["Nulle (une charge + et une −)","Négative","Positive"],"Phosphatidylsérine et -inositol : charge nette négative.")),
+N(O("Remets dans l'ordre la voie de l'IP3.",["Phosphatidylinositol phosphorylé (PIP2)","Phospholipase C activée via un récepteur","Libération d'IP3","Fixation sur le réticulum endoplasmique","Libération de Ca²⁺ → contraction"],""),
+  null,
+  W("Explique le rôle de second messager de l'IP3.","Une hormone active un récepteur qui active la phospholipase C ; elle coupe le PIP2 et libère l'IP3. L'IP3 se fixe sur des récepteurs du réticulum endoplasmique couplés à des canaux calciques : le Ca²⁺ est libéré dans le cytosol (ex. contraction des muscles lisses).",["Récepteur → phospholipase C","PIP2 → IP3","RE → Ca²⁺ cytosolique"])),
+N(Q("Pourquoi la membrane est-elle une bicouche ?",["Pour être stable : queues hydrophobes face à face, têtes au contact de l'eau des deux côtés","Pour stocker des TG","Pour être imperméable à tout"],"Milieux intra- et extracellulaires aqueux."),
+  E(["Dans la membrane, les lipides passent souvent"," d'une couche à l'autre"," : c'est la fluidité."],[0,1],"La fluidité = déplacement latéral dans la couche ; le passage d'une couche à l'autre est rare.","")),
+N([T(B_PLASE,"PLA1",0,""),T(B_PLASE,"PLA2",0,""),T(B_PLASE,"PLB",0,""),T(B_PLASE,"PLC",1,""),T(B_PLASE,"PLD",1,"")],
+  A("Relie chaque phospholipase à ce qu'elle libère.",[["PLC","Tête phosphorylée (ex. IP3) + diacylglycérol"],["PLD","Tête seule (ex. choline) + acide phosphatidique"],["PLB","Les 2 acides gras"]],"")),
+"2 Les sphingolipides",
+N(Q("Le céramide, c'est…",["Sphingosine + AG par une liaison amide","Glycérol + AG par une liaison ester","Cholestérol + AG"],"La sphingosine est un alcool aminé."),
+  A("Relie chaque dérivé du céramide à sa composition.",[["Sphingomyéline","Céramide + phosphate + choline"],["Galactocérébroside","Céramide + galactose"],["Ganglioside","Céramide + plusieurs oses dont l'acide sialique"]],"")),
+N(Q("Où trouve-t-on surtout la sphingomyéline ?",["Dans la gaine de myéline","Dans le tissu adipeux","Dans la bile"],"Cellules de Schwann (nerfs), oligodendrocytes (cerveau)."),
+  null),
+N(Q("Les marqueurs des groupes sanguins A, B, O sont…",["Des sphingoglycolipides : partie glucidique immunogène, partie lipidique d'ancrage","Des triglycérides","Des stéroïdes"],"Rôle de reconnaissance cellulaire."),
+  A("Relie chaque maladie à ce qui s'accumule.",[["Niemann-Pick","Sphingomyéline"],["Tay-Sachs","Gangliosides"]],"Dyslipoïdoses : déficit d'une enzyme de dégradation."))
+]};
+
+LV.lp4b={id:"lp4b",t:"Synthèse des TG, repas et jeûne",s:"Lipides · Fiche 4 (parties 3-4)",ic:"⏳",items:[
+"3 Biosynthèse des triglycérides",
+N(Q("De quoi a-t-on besoin pour fabriquer des TG ?",["D'AG activés (acyl-CoA) et d'un glycérol phosphorylé","De glucose et d'urée","De cholestérol"],"Surtout dans le foie, le tissu adipeux et les entérocytes."),
+  O("Remets la synthèse des TG dans l'ordre.",["DHAP (glycolyse)","Glycérol 3-phosphate","+ 2 acyl-CoA : acide phosphatidique","Phosphatase","+ 1 acyl-CoA : triglycéride"],"")),
+N(Q("Pourquoi l'adipocyte ne peut-il pas utiliser le glycérol plasmatique ?",["Il n'a pas de glycérol kinase","Il n'a pas de mitochondries","Il manque d'insuline"],"Seul le foie a la glycérol kinase."),
+  E(["L'adipocyte fabrique son glycérol 3-phosphate"," à partir du glycérol plasmatique"," grâce à la glycérol kinase."],[1,2],"Sans glycérol kinase, il le fabrique à partir de la DHAP de la glycolyse (donc du glucose).","")),
+N(Q("L'acide phosphatidique est un carrefour entre…",["Triglycérides et glycérophospholipides","Glucose et acides aminés","Cholestérol et vitamine D"],""),
+  W("Comment l'insuline favorise-t-elle le stockage des TG dans l'adipocyte ?","Elle stimule la synthèse de la lipoprotéine lipase (plus d'AG disponibles pour les adipocytes) et fait migrer les GLUT4 vers la membrane : plus de glucose entre, donc plus de glycérol 3-phosphate (via la DHAP).",["↑ LPL → plus d'AG","GLUT4 → glucose → glycérol 3-P"])),
+"4 Post-prandial et jeûne",
+N([T(B_PPJ,"Rapport insuline/glucagon élevé",0,""),T(B_PPJ,"Lipolyse adipocytaire",1,""),T(B_PPJ,"Synthèse de TG et VLDL par le foie",0,""),T(B_PPJ,"Cétogenèse",1,""),T(B_PPJ,"Protéolyse musculaire",1,""),T(B_PPJ,"Mise en réserve des TG dans l'adipocyte",0,"")],
+  null),
+N(Q("Au jeûne, que deviennent les AG libérés par la lipolyse ?",["Transportés par l'albumine, brûlés par les muscles (β-oxydation)","Transformés en glucose","Stockés dans le foie en glycogène"],"Pas de glucose formé à partir des AG : le glucose est épargné pour les cellules gluco-dépendantes."),
+  E(["Au jeûne, les acides gras"," sont transformés en glucose"," par la néoglucogenèse."],1,"Les AG ne donnent pas de glucose. C'est le glycérol qui sert à la néoglucogenèse.",""),
+  null),
+N(Q("Quels substrats servent à la néoglucogenèse au jeûne ?",["Lactate (hématies), glycérol, acides aminés","Acides gras et acétyl-CoA","Cholestérol"],""),
+  W("Pourquoi la cétogenèse augmente-t-elle au jeûne ?","L'oxaloacétate est détourné vers la néoglucogenèse et se raréfie : l'acétyl-CoA issu de la β-oxydation ne peut pas entrer dans le cycle de Krebs et s'accumule. Comme il ne peut pas servir à la néoglucogenèse, le foie le transforme en corps cétoniques.",["Oxaloacétate → néoglucogenèse","Acétyl-CoA s'accumule","→ corps cétoniques"])),
+N(Q("Qui utilise les corps cétoniques ?",["Muscles, cœur, et surtout le cerveau en jeûne prolongé, jamais le foie lui-même","Uniquement le foie","Les hématies"],""),
+  Q("Pourquoi la protéolyse musculaire diminue-t-elle après quelques jours de jeûne ?",["Les corps cétoniques prennent le relais : épargne musculaire","Les muscles sont vides","L'insuline augmente"],""))
+]};
+
+/* ---------- FICHE 5 ---------- */
+LV.lp5a={id:"lp5a",t:"Stéroïdes et vitamine A",s:"Lipides · Fiche 5 (parties 1-3)",ic:"🥕",items:[
+"1 Les stéroïdes",
+N(Q("Pourquoi les stéroïdes sont-ils classés avec les lipides ?",["Ils sont hydrophobes, mais sans acide gras","Ils contiennent des AG","Ils contiennent du glycérol"],"Composés à caractère lipidique."),
+  A("Relie chaque stéroïde à son origine.",[["Hormones stéroïdes","Cholestérol"],["Sels biliaires","Cholestérol (foie)"],["Vitamine D3","7-déhydrocholestérol + UVB"]],""),
+  E(["La vitamine D3 est fabriquée"," à partir du cholestérol"," dans la peau."],1,"À partir du 7-déhydrocholestérol, le dernier précurseur du cholestérol.","")),
+N(Q("Pourquoi la vitamine D est-elle un « sécostéroïde » ?",["Son cycle B est ouvert","Elle n'a que 2 cycles","Elle contient du phosphate"],"Les UVB ouvrent le cycle B du 7-déhydrocholestérol."),
+  S("Quel est le dernier précurseur du cholestérol ? (nom)",["7-dehydrocholesterol","7-déhydrocholestérol","7 dehydrocholesterol","7-dhc","dehydrocholesterol"],"")),
+N(Q("Rôle du cholestérol sur la fluidité membranaire :",["Il rigidifie la membrane quand il fait chaud et l'empêche de se figer quand il fait froid","Il la rend toujours plus fluide","Aucun"],"")),
+"2 Les hormones stéroïdes",
+N(Q("Dans quel organite se trouvent les enzymes de la stéroïdogenèse ?",["Mitochondrie et réticulum endoplasmique lisse","Ribosomes","Lysosomes"],""),
+  S("Quelle enzyme transforme les androgènes en œstrogènes ?",["aromatase","l'aromatase"],"")),
+N(Q("Comment agissent les hormones stéroïdes ?",["Elles traversent la membrane, se lient à un récepteur intracellulaire, puis le complexe agit sur l'ADN (transcription)","Elles se fixent sur un récepteur membranaire et activent l'AMPc","Elles ouvrent des canaux ioniques"],"Hydrophobes : transportées dans le sang par des protéines."),
+  null,
+  W("Pourquoi chaque glande produit-elle une hormone stéroïde différente à partir du même cholestérol ?","Toutes partent du cholestérol (prégnénolone puis progestérone) ; ce sont les enzymes présentes dans chaque glande qui orientent la synthèse : glucocorticoïdes et minéralocorticoïdes dans la corticosurrénale, androgènes dans le testicule, œstrogènes (aromatase) dans l'ovaire et le placenta.",["Précurseur commun","Enzymes propres à chaque glande décident"])),
+"3 Vitamines liposolubles et vitamine A",
+N(Q("Une vitamine, c'est…",["Une molécule organique indispensable, sans valeur énergétique, que l'organisme ne sait pas (assez) fabriquer","Une source d'énergie","Un minéral"],"0 kcal, apport alimentaire obligatoire en très petites quantités."),
+  W("Pourquoi les vitamines liposolubles exposent-elles à un risque de surdosage ?","Insolubles dans l'eau, elles sont absorbées comme les lipides (sels biliaires, chylomicrons), transportées par les lipoprotéines et peuvent être stockées (foie, tissu adipeux) : elles s'accumulent en cas d'excès.",["Absorbées comme les lipides","Stockables → accumulation"])),
+N(A("Relie chaque forme de la vitamine A à son rôle.",[["Rétinol","Forme alcool, transport et stockage (esters)"],["Rétinal","Vision : + opsine = rhodopsine"],["Acide rétinoïque","Croissance, différenciation cellulaire"],["β-carotène","Provitamine A végétale, antioxydant"]],""),
+  F("Rétinol ⇄ {rétinal|retinal} (réversible) → acide {rétinoïque|retinoique} (irréversible).","")),
+N(Q("Sources de vitamine A :",["Animales : esters de rétinol (foie, beurre, œuf) ; végétales : β-carotène (carotte, épinard, melon)","Uniquement végétales","Uniquement le soleil"],""),
+  S("Quelle protéine transporte le rétinol vers les tissus ? (sigle)",["rbp","retinol binding protein"],"Fabriquée par le foie et le tissu adipeux.")),
+N(Q("Le premier signe d'une carence en vitamine A :",["Une baisse de la vision nocturne (héméralopie)","Le rachitisme","Des saignements"],""),
+  null,
+  CAS("Une femme enceinte prend des compléments de rétinol et mange du foie souvent.",W("Quel risque, et pourquoi le β-carotène pose-t-il moins de problème ?","Le rétinol préformé en excès est toxique (hypervitaminose : troubles digestifs, neurologiques, hépatiques) et tératogène : risque de malformations fœtales. Le β-carotène n'est converti en rétinol qu'en fonction des besoins : peu de risque d'excès.",["Rétinol en excès = tératogène","β-carotène converti selon les besoins"]))),
+N(C("Absorption du rétinol : jusqu'à quel pourcentage ?",90,"70 à 90 % (β-carotène : 5 à 65 %, selon l'aliment, la cuisson et les graisses du repas).","%",0))
+]};
+
+LV.lp5b={id:"lp5b",t:"Vitamines D, E et K",s:"Lipides · Fiche 5 (parties 4-5)",ic:"☀",items:[
+"4 La vitamine D",
+N(A("Relie chaque forme de la vitamine D à sa source.",[["D3 (cholécalciférol)","Peau (UVB) ; poissons gras, foie, jaune d'œuf"],["D2 (ergocalciférol)","Champignons et levures (ergostérol)"]],"La source principale est endogène (peau)."),
+  O("Remets l'activation de la vitamine D dans l'ordre.",["Peau : 7-DHC + UVB → vitamine D3","Foie : 25-hydroxylation → calcidiol","Transport par la DBP","Rein : 1α-hydroxylation → calcitriol"],""),
+  L("Légende le métabolisme de la vitamine D.",SVG_VITD,["Synthèse de la vitamine D3","25(OH)D = calcidiol","Protéine de transport DBP","1,25(OH)₂D = calcitriol","Stimulée par la PTH"],["Rétinol","Calcitonine"],"Peau → foie → rein ; la PTH stimule l'hydroxylation rénale.")),
+N(Q("Quelle forme dose-t-on pour connaître le statut en vitamine D ?",["La 25(OH)D (calcidiol), forme de réserve circulante","Le calcitriol","Le 7-DHC"],""),
+  S("Quelle est la forme active (hormone) de la vitamine D ? (nom)",["calcitriol","le calcitriol","1,25(oh)2d","1,25 dihydroxyvitamine d"],"")),
+N(A("Relie chaque cible du calcitriol à son effet.",[["Intestin","↑ absorption du calcium et du phosphore"],["Os","Remaniement, minéralisation"],["Rein","↑ réabsorption du calcium et du phosphore"]],"Rôle global : ↑ calcémie et phosphatémie."),
+  E(["Les hydroxylations de la vitamine D"," sont réalisées par la vitamine C."],1,"Par des enzymes à cytochrome P450. La vitamine C intervient dans le collagène de l'os.",""),
+  CAS("Patient insuffisant rénal chronique, carencé en vitamine D active.",W("Pourquoi lui donne-t-on directement la forme active ?","Le rein réalise la 1α-hydroxylation qui produit le calcitriol (forme active). En insuffisance rénale, cette activation ne se fait plus : donner de la vitamine D native ne suffit pas, on donne la forme déjà active.",["Rein = 1α-hydroxylation","Insuffisance rénale → pas d'activation"]))),
+N(A("Carence ou surdosage en vitamine D ?",[["Rachitisme (enfant)","Carence"],["Ostéomalacie (adulte)","Carence"],["Hypercalcémie, dépôts calciques dans le rein","Surdosage"]],""),
+  Q("Qui est exposé à la carence en vitamine D ?",["Peu de soleil (hiver, peau couverte, personne âgée) et peu de poissons gras","Les gros mangeurs de viande","Les sportifs uniquement"],"")),
+"5 Vitamines E et K",
+N(Q("La forme la plus active de la vitamine E :",["L'α-tocophérol","Le γ-tocotriénol","Le rétinol"],"Le foie la sélectionne grâce à l'α-TTP."),
+  S("Cite une source de vitamine E.",["germe de cereales","germe de céréales","huile de tournesol","huiles","huile","huile d'arachide","germes de cereales"],""),
+  W("Comment la vitamine E protège-t-elle les membranes, et quel est le lien avec la vitamine C ?","Antioxydante, elle neutralise les radicaux libres qui attaquent les AG insaturés des membranes (peroxydation) : elle stabilise les membranes (hématies, plaquettes) et limite l'oxydation des LDL. La vitamine C la régénère après qu'elle a neutralisé un radical.",["Neutralise les radicaux libres","Protège AG insaturés, LDL","Régénérée par la vitamine C"])),
+N(A("Relie chaque forme de vitamine K à sa source.",[["K1 (phylloquinone)","Végétaux verts (chou, épinard, persil)"],["K2 (ménaquinones)","Foie, viande, jaune d'œuf, fromages, flore intestinale"]],""),
+  F("La vitamine K permet la carboxylation Glu → {Gla} : les facteurs de coagulation fixent mieux le {calcium|ca2+|Ca²⁺}.","")),
+N(Q("Quels facteurs de coagulation dépendent de la vitamine K ?",["II (prothrombine), VII, IX et X","I, V et VIII","Aucun"],"Elle active aussi l'ostéocalcine (os)."),
+  null,
+  CAS("Une sage-femme donne de la vitamine K à un nouveau-né.",Q("Pourquoi ?",["Prévenir les saignements : la carence en vitamine K expose aux hémorragies","Prévenir le rachitisme","Améliorer sa vision"],"Rôle antihémorragique."))),
+N([T(B_VIT,"Vision crépusculaire",0,""),T(B_VIT,"Minéralisation osseuse",1,""),T(B_VIT,"Antioxydant des membranes",2,""),T(B_VIT,"Coagulation",3,""),T(B_VIT,"Tératogène en excès",0,""),T(B_VIT,"Hypercalcémie en excès",1,"")],
+  null)
+]};
+
+var LIP_STATIONS=[
+ {id:"lintro",icon:"drop",name:"Le Laboratoire des graisses",sub:"Fiche 1",desc:"Définition, rôles, classifications, saponification et grandes familles.",levels:[LV.lp1]},
+ {id:"lag",icon:"chain",name:"La Chaîne des acides gras",sub:"Fiche 2",desc:"Notations, saturés et insaturés, oméga, cis/trans, propriétés et analyse.",levels:[LV.lp2a,LV.lp2b,LV.lp2c]},
+ {id:"lchol",icon:"ring",name:"Le Cholestérol",sub:"Fiche 3",desc:"Glycérides, stérides, hormones stéroïdes, transport, sels biliaires, cérides.",levels:[LV.lp3a,LV.lp3b]},
+ {id:"lmemb",icon:"memb",name:"La Membrane",sub:"Fiche 4",desc:"Phospholipides, sphingolipides, synthèse des TG, repas et jeûne.",levels:[LV.lp4a,LV.lp4b]},
+ {id:"lvit",icon:"sun",name:"Le Soleil des vitamines",sub:"Fiche 5",desc:"Stéroïdes et vitamines liposolubles A, D, E, K.",levels:[LV.lp5a,LV.lp5b]},
+ {id:"ldefi",icon:"star",name:"Défi des lipides",sub:"Révision express",desc:"20 notions tirées de toutes les fiches lipides.",levels:[{id:"lx",t:"Révision express",s:"Toutes les fiches lipides",ic:"⏱",defi:"lip",n:20}]}
+];
+
+/* trouve l'erreur : plusieurs segments fautifs contigus → fusionnés en un seul */
+(function(){Object.keys(LV).forEach(function(k){if(!/^lp/.test(k))return;LV[k].items.forEach(function(it){
+  var fs=[];if(!it||typeof it!=="object")return;if(it.nt){it.f.forEach(function(t){if(t)t.forEach(function(x){fs.push(x)})})}else fs.push(it);
+  fs.forEach(function(f){if(f&&f.k==="erreur"&&Array.isArray(f.bad)){var a=f.bad[0],b=f.bad[f.bad.length-1];
+    var seg=f.segs.slice(a,b+1).join("");f.segs=f.segs.slice(0,a).concat([seg],f.segs.slice(b+1));f.bad=a;}});});});})();
+
+WORLDS.lip={name:"Lipides",eyebrow:"Famille 2 · Lipides",title:"Le monde des graisses",sub:"Structure des lipides : acides gras, glycérides, cholestérol, membranes et vitamines liposolubles.",stations:LIP_STATIONS};
 
 /* ===== PALIERS 2 ET 3 DES GLUCIDES (ajoutés aux notions existantes, par numéro) ===== */
 var UP={};
@@ -1842,12 +2183,20 @@ window.addEventListener("resize",function(){if(!$("#title").hidden){sizeFx();see
 
 
 /* =============== HUB =============== */
+var REGIONS=[["bio","Biochimie","Les molécules du vivant et leur métabolisme"],["cel","La cellule et les tissus","Biologie cellulaire et histologie"],["sys","Les systèmes","Système endocrinien et neuro-musculaire"],["reg","Régulations et adaptations","Comment l'organisme garde son équilibre"]];
 var FAM=[
- {id:"chi",name:"Prologue · Chimie",sub:"5 fiches : atome, liaisons, molécules, réactions, pH",c:"var(--lilac)",on:true,tag:"Commence ici",g:"atom"},
- {id:"glu",name:"Glucides",sub:"15 fiches : oses, digestion, glycolyse, Krebs, besoins",c:"var(--amber)",on:true,tag:"Paliers 1 à 3",g:"hex"},
- {id:"lip",name:"Lipides",sub:"Acides gras, triglycérides, lipoprotéines",c:"var(--coral)",tag:"Ajoute tes fiches",g:"chain"},
- {id:"pro",name:"Protéines",sub:"Acides aminés, liaison peptidique, enzymes",c:"var(--sky)",tag:"Ajoute tes fiches",g:"beads"},
- {id:"eau",name:"Eau & minéraux",sub:"Compartiments hydriques, électrolytes",c:"var(--teal)",tag:"1 fiche prête",g:"drop"}
+ {r:"bio",id:"chi",name:"Prologue · Chimie",sub:"Atome, liaisons, molécules, réactions, pH",c:"var(--lilac)",on:true,tag:"Commence ici",g:"atom"},
+ {r:"bio",id:"glu",name:"Glucides",sub:"Oses, digestion, glycolyse, Krebs, besoins",c:"var(--amber)",on:true,tag:"Paliers 1 à 3",g:"hex"},
+ {r:"bio",id:"lip",name:"Lipides",sub:"Acides gras, glycérides, cholestérol, membranes, vitamines A D E K",c:"var(--coral)",on:true,tag:"Nouveau",g:"chain"},
+ {r:"bio",id:"pro",name:"Protéines",sub:"Acides aminés, peptides, holo- et hétéroprotéines, acides nucléiques",c:"var(--sky)",tag:"Vague 3",g:"beads"},
+ {r:"bio",id:"enz",name:"Enzymes et vitamines",sub:"Réaction enzymatique, allostérie, coenzymes",c:"var(--teal)",tag:"Vague 4",g:"key"},
+ {r:"bio",id:"meta",name:"Métabolisme intégré",sub:"Acides aminés, urée, glycogène, néoglucogenèse, carrefours, eau et minéraux",c:"var(--ok)",tag:"Vague 5",g:"drop"},
+ {r:"cel",id:"cel",name:"Biologie cellulaire",sub:"Cellule, membranes, cycle, ADN, protéines, hémostase, cicatrisation",c:"var(--sky)",tag:"Vagues 6-7",g:"cellg"},
+ {r:"cel",id:"his",name:"Histologie",sub:"Épithéliums, conjonctifs, nerveux, muscles, liquides, sang",c:"var(--lilac)",tag:"Vagues 8-9",g:"grid"},
+ {r:"sys",id:"end",name:"Système endocrinien",sub:"Hormones, pancréas, surrénales, thyroïde, hypophyse",c:"var(--amber)",tag:"Vagues 10-11",g:"gland"},
+ {r:"sys",id:"neu",name:"Système neuro-musculaire",sub:"Neurones, influx, synapse, réflexe, contraction",c:"var(--violet)",tag:"Vague 12",g:"neuron"},
+ {r:"reg",id:"ada",name:"Adaptations",sub:"Glycémie, exercice physique, stress",c:"var(--coral)",tag:"Vague 13",g:"wave"},
+ {r:"reg",id:"equ",name:"Équilibres",sub:"Phosphocalcique, hydrominéral, faim et soif, grossesse et lactation",c:"var(--teal)",tag:"Vague 14",g:"balance"}
 ];
 function glyph(t,c){
   var s='<svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">';
@@ -1856,20 +2205,27 @@ function glyph(t,c){
   if(t==="beads")s+='<circle cx="14" cy="38" r="7" fill="none" stroke="'+c+'" stroke-width="4"/><circle cx="30" cy="26" r="7" fill="none" stroke="'+c+'" stroke-width="4"/><circle cx="46" cy="38" r="7" fill="none" stroke="'+c+'" stroke-width="4"/><path d="M19 33 L25 30 M35 30 L41 33" stroke="'+c+'" stroke-width="4"/>';
   if(t==="drop")s+='<path d="M32 8 C42 22 50 32 50 41 a18 18 0 0 1 -36 0 C14 32 22 22 32 8Z" fill="none" stroke="'+c+'" stroke-width="4"/><text x="32" y="46" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="'+c+'">Na⁺</text>';
   if(t==="atom")s+='<ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="'+c+'" stroke-width="3"/><ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="'+c+'" stroke-width="3" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="'+c+'" stroke-width="3" transform="rotate(-60 32 32)"/><circle cx="32" cy="32" r="4" fill="'+c+'"/>';
+  if(t==="key")s+='<circle cx="22" cy="32" r="11" fill="none" stroke="'+c+'" stroke-width="4"/><path d="M33 32 H56 M48 32 v8 M54 32 v6" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>';
+  if(t==="cellg")s+='<ellipse cx="32" cy="32" rx="24" ry="20" fill="none" stroke="'+c+'" stroke-width="4"/><circle cx="36" cy="30" r="8" fill="'+c+'"/>';
+  if(t==="grid")s+='<path d="M10 18 h44 M10 32 h44 M10 46 h44 M22 18 v14 M40 18 v14 M16 32 v14 M32 32 v14 M48 32 v14" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round" fill="none"/>';
+  if(t==="gland")s+='<path d="M14 26 C14 14 30 14 32 24 C34 14 50 14 50 26 C50 40 38 50 32 50 C26 50 14 40 14 26Z" fill="none" stroke="'+c+'" stroke-width="4"/>';
+  if(t==="neuron")s+='<circle cx="20" cy="32" r="8" fill="'+c+'"/><path d="M28 32 H56 M12 24 l-6 -6 M12 40 l-6 6 M20 22 v-12 M50 32 l6 -6 M50 32 l6 6" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/>';
+  if(t==="wave")s+='<path d="M6 36 Q14 18 22 36 T38 36 T54 36" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><path d="M6 46 h52" stroke="'+c+'" stroke-width="2" opacity=".5"/>';
+  if(t==="balance")s+='<path d="M32 10 V52 M14 52 H50 M12 20 H52 M12 20 L6 36 H18 Z M52 20 L46 36 H58 Z" fill="none" stroke="'+c+'" stroke-width="3.5" stroke-linejoin="round"/>';
   return s+'</svg>';
 }
 function worldLevels(w){var a=[];WORLDS[w].stations.forEach(function(st){(st.levels||[]).forEach(function(l){a.push(l)})});return a}
 function renderHub(){
   var due=dueList().length;
   $("#dueCard").innerHTML='<div><div class="eyebrow">Révisions du jour</div><h3>'+(due?due+" notion"+(due>1?"s":"")+" à consolider":"Rien à réviser pour l'instant")+'</h3><p>'+(due?"Elles sont sur le point de t'échapper : c'est le meilleur moment pour les revoir.":"Joue des niveaux : le jeu te dira quand revenir sur chaque notion.")+'</p></div><div class="row"><button class="btn" data-due'+(due?"":" disabled")+'>Réviser maintenant</button><button class="btn ghost" data-brain>Mon cerveau</button></div>';
-  $("#families").innerHTML=FAM.map(function(f){
+  $("#families").innerHTML=REGIONS.map(function(rg){return '<div class="region-h"><h2>'+rg[1]+'</h2><p>'+rg[2]+'</p></div>'+FAM.filter(function(f){return f.r===rg[0]}).map(function(f){
     var p=f.on?pct(avgR(WORLD_NOTIONS[f.id])):0;
     return '<button class="fam '+(f.on?"active":"locked")+'" style="--c:'+f.c+'" '+(f.on?'data-world="'+f.id+'"':'aria-disabled="true"')+'><span class="tag">'+f.tag+'</span>'+glyph(f.g,f.c)+'<h3>'+f.name+'</h3><p class="sub">'+f.sub+'</p><div class="meta">'+(f.on?'<div class="meter"><i style="width:'+p+'%"></i></div><span>'+p+' % en mémoire</span>':'<span>Bientôt</span>')+'</div></button>';
-  }).join("");
+  }).join("")}).join("");
 }
 
 /* =============== CARTE =============== */
-var ICOL={atom:"var(--lilac)",bond:"var(--lilac)",mol:"var(--lilac)",react:"var(--lilac)",ph:"var(--teal)",hex:"var(--amber)",tube:"var(--coral)",cell:"var(--sky)",mito:"var(--ok)",plate:"var(--teal)",star:"var(--amber)"};
+var ICOL={atom:"var(--lilac)",bond:"var(--lilac)",mol:"var(--lilac)",react:"var(--lilac)",ph:"var(--teal)",hex:"var(--amber)",tube:"var(--coral)",cell:"var(--sky)",mito:"var(--ok)",plate:"var(--teal)",star:"var(--amber)",drop:"var(--coral)",chain:"var(--coral)",ring:"var(--lilac)",memb:"var(--sky)",sun:"var(--amber)"};
 function nodeIcon(t){var c=ICOL[t]||"var(--dim)";
   if(t==="hex")return '<polygon points="0,-14 12,-7 12,7 0,14 -12,7 -12,-7" fill="none" stroke="'+c+'" stroke-width="3"/>';
   if(t==="tube")return '<path d="M-8,-12 C-8,-2 10,-6 8,4 S-6,8 -4,14" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>';
@@ -1882,6 +2238,11 @@ function nodeIcon(t){var c=ICOL[t]||"var(--dim)";
   if(t==="react")return '<path d="M-5,-13 h10 M-3,-13 v8 l-9,15 a2,2 0 0 0 2,3 h20 a2,2 0 0 0 2,-3 l-9,-15 v-8" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-linejoin="round"/><path d="M-8,6 h16" stroke="'+c+'" stroke-width="2.4"/>';
   if(t==="ph")return '<path d="M0,-14 C6,-5 10,0 10,5 a10,10 0 0 1 -20,0 C-10,0 -6,-5 0,-14Z" fill="none" stroke="'+c+'" stroke-width="3"/><text y="9" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="'+c+'">pH</text>';
   if(t==="plate")return '<circle r="13" fill="none" stroke="'+c+'" stroke-width="3"/><circle r="6.5" fill="none" stroke="'+c+'" stroke-width="2"/>';
+  if(t==="drop")return '<path d="M0,-14 C7,-5 10,0 10,5 a10,10 0 0 1 -20,0 C-10,0 -7,-5 0,-14Z" fill="none" stroke="'+c+'" stroke-width="3"/>';
+  if(t==="chain")return '<path d="M-14,6 L-7,-6 L0,6 L7,-6 L14,6" fill="none" stroke="'+c+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="6" r="3.5" fill="'+c+'"/>';
+  if(t==="ring")return '<polygon points="-12,0 -6,-10 6,-10 12,0 6,10 -6,10" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="-12" cy="0" r="3" fill="'+c+'"/>';
+  if(t==="memb")return '<circle cx="-8" cy="-9" r="4" fill="'+c+'"/><circle cx="8" cy="-9" r="4" fill="'+c+'"/><circle cx="-8" cy="9" r="4" fill="'+c+'"/><circle cx="8" cy="9" r="4" fill="'+c+'"/><path d="M-8,-5 V5 M8,-5 V5" stroke="'+c+'" stroke-width="2.4"/>';
+  if(t==="sun")return '<circle r="7" fill="'+c+'"/><path d="M0,-14 v4 M0,10 v4 M-14,0 h4 M10,0 h4 M-10,-10 l3,3 M7,7 l3,3 M10,-10 l-3,3 M-7,7 l-3,3" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/>';
   return '<rect x="-9" y="-3" width="18" height="14" rx="3" fill="var(--dim)"/><path d="M-5,-3 v-4 a5,5 0 0 1 10,0 v4" fill="none" stroke="var(--dim)" stroke-width="3"/>';
 }
 
@@ -2238,6 +2599,4 @@ function Voyage(){
 refreshHUD();startFx();
 })();
 </script>
-
-</body>
-</html>
+</body></html>
