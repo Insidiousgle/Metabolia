@@ -2366,9 +2366,181 @@ var ENZ_STATIONS=[
   fs.forEach(function(f){if(f&&f.k==="erreur"&&Array.isArray(f.bad)){var a=f.bad[0],b=f.bad[f.bad.length-1];
     var seg=f.segs.slice(a,b+1).join("");f.segs=f.segs.slice(0,a).concat([seg],f.segs.slice(b+1));f.bad=a;}});});});})();
 
+/* ================= MÉTABOLISME INTÉGRÉ ================= */
+var SVG_UREE='<svg viewBox="0 0 340 230" role="img" aria-label="Cycle de l\'urée">'+
+ '<rect x="10" y="10" width="140" height="210" rx="14" fill="#221a3d" stroke="#ffb547" stroke-width="2" stroke-dasharray="6 4"/>'+
+ '<text x="80" y="214" text-anchor="middle" font-size="10" fill="#ffb547">matrice mitochondriale</text><text x="250" y="214" text-anchor="middle" font-size="10" fill="#b4a9d2">cytosol</text>'+
+ '<circle cx="80" cy="50" r="10" fill="#72c6ff"/><circle cx="80" cy="130" r="10" fill="#d6a8ff"/><circle cx="240" cy="70" r="10" fill="#d6a8ff"/><circle cx="290" cy="130" r="10" fill="#d6a8ff"/><circle cx="240" cy="180" r="10" fill="#55d6cf"/>'+
+ '<path d="M80 62 V118 M92 130 Q170 70 228 70 M246 80 L284 120 M286 142 L250 172 M228 180 Q150 200 90 140" fill="none" stroke="#ffb547" stroke-width="2.5"/>'+
+ '<text x="30" y="36" font-size="10" fill="#f4effd">NH₃ + CO₂</text><text x="300" y="70" font-size="10" fill="#f4effd">+ Asp</text><text x="282" y="100" font-size="10" fill="#f4effd">→ Fumarate</text><text x="282" y="172" font-size="10" fill="#f4effd">→ Urée</text>'+
+ mk(1,80,90,30,100)+mk(2,80,130,30,170)+mk(3,150,86,150,30)+mk(4,240,70,320,30)+mk(5,290,130,326,140)+mk(6,240,180,180,170)+'</svg>';
+var SVG_COMP='<svg viewBox="0 0 340 200" role="img" aria-label="Compartiments liquidiens">'+
+ '<rect x="10" y="40" width="210" height="110" rx="10" fill="#72c6ff" opacity=".55"/>'+
+ '<rect x="225" y="40" width="26" height="110" rx="6" fill="#ff8a70" opacity=".8"/><rect x="255" y="40" width="75" height="110" rx="10" fill="#55d6cf" opacity=".6"/>'+
+ mk(1,115,95,115,180)+mk(2,238,95,238,180)+mk(3,292,95,300,180)+mk(4,290,40,290,16)+'</svg>';
+
+var B_N=[["Bilan azoté positif",""],["Bilan azoté négatif",""]];
+var B_GC=[["Glucoformateur",""],["Cétoformateur seul",""],["Mixte",""]];
+var B_GLY=[["Glycogénogenèse",""],["Glycogénolyse",""]];
+var B_FM=[["Foie",""],["Muscle",""]];
+var B_NEO=[["Glycolyse seule",""],["Néoglucogenèse seule",""],["Commune aux deux",""]];
+var B_INT=[["Possible",""],["Impossible",""]];
+var B_MIN=[["Macroélément",""],["Oligoélément",""]];
+
+/* ---------- MÉTABOLISME DES AA (fiche 12) ---------- */
+LV.mt1a={id:"mt1a",t:"Pool d'AA et sort de l'azote",s:"Protéines · Fiche 12 (1-3)",ic:"♻",items:[
+"1 Le pool et le renouvellement",
+N(Q("Combien de protéines l'organisme renouvelle-t-il par jour ?",["≈ 300 g (dont ≈ 80 g alimentaires et ≈ 220 g d'AA recyclés)","≈ 80 g","≈ 3 kg"],"Protéolyse ≈ protéogenèse chez l'adulte."),
+  W("Pourquoi faut-il un apport quotidien de protéines alors que les AA sont recyclés ?","Les AA en excès ne sont pas stockés : ils sont utilisés ou dégradés. Chaque jour, une partie est perdue (oxydation, fabrication de composés azotés, azote éliminé en urée). Il faut donc les remplacer, avec les 9 AA indispensables.",["Pas de stockage","Pertes quotidiennes","9 AA indispensables"])),
+N(F("Azote ingéré ≈ protéines (g) / {6,25|6.25} (les protéines contiennent ≈ {16} % d'azote).",""),
+  C("Un patient mange 100 g de protéines par jour : combien de g d'azote ?",16,"100 / 6,25 = 16 g.","g",0.1)),
+N([T(B_N,"Croissance",0,""),T(B_N,"Grossesse",0,""),T(B_N,"Renutrition",0,""),T(B_N,"Brûlures, infection",1,""),T(B_N,"Jeûne",1,""),T(B_N,"Alitement prolongé",1,"")],
+  A("Urée sanguine : relie.",[["Urémie ↑","Apports protéiques élevés, catabolisme, déshydratation, insuffisance rénale"],["Urémie ↓","Faibles apports, insuffisance hépatique"]],"")),
+"2 Séparer l'azote du squelette",
+N(Q("La transamination transfère…",["Le –NH₂ d'un AA sur un α-cétoacide (le plus souvent l'α-cétoglutarate)","Le CO₂ d'un AA","Un phosphate"],"Réversible ; coenzyme PLP (B6)."),
+  S("Quel AA collecte l'azote de la plupart des AA ?",["glutamate","le glutamate","acide glutamique","glu"],""),
+  E(["La transamination libère l'azote"," sous forme de NH₃."],1,"Elle le transfère sur l'α-cétoglutarate (→ glutamate) ; c'est la désamination oxydative du glutamate qui libère NH₃.","")),
+N(O("Remets la transdésamination dans l'ordre.",["AA + α-cétoglutarate","Transaminase (B6) : α-cétoacide + glutamate","Glutamate déshydrogénase (mitochondrie)","NH₃ + α-cétoglutarate régénéré"],""),
+  null),
+N(A("ALAT, ASAT ou γ-GT ?",[["ALAT","Marqueur le plus spécifique de cytolyse hépatique"],["ASAT","Foie, mais aussi cœur, muscles, hématies"],["γ-GT","Cholestase, consommation d'alcool"]],""),
+  null),
+"3 Transport de l'ammoniac",
+N(Q("Pourquoi l'ammoniac ne circule-t-il pas libre ?",["Il est toxique pour le cerveau dès ≈ 50 µmol/L","Il est trop gros","Il est insoluble"],"Encéphalopathie hépatique."),
+  A("Relie chaque transporteur d'azote à son origine.",[["Glutamine","Glutamine synthétase (muscle, cerveau) : Glu + NH₃ + ATP"],["Alanine","Muscle : pyruvate transaminé (cycle glucose-alanine)"]],""),
+  CAS("Patient cirrhotique, confus, ammoniémie élevée.",W("Explique le lien.","Le foie malade ne transforme plus l'ammoniac en urée : NH₃ s'accumule dans le sang et atteint le cerveau (encéphalopathie hépatique). On ne restreint pas systématiquement les protéines (risque de dénutrition) : apports répartis, collation du soir, action sur l'intestin (lactulose).",["Foie : plus d'urée","NH₃ → cerveau","Pas de restriction systématique"]))),
+N(Q("Qui utilise la glutamine comme carburant principal ?",["Les entérocytes et les cellules immunitaires","Les hématies","Le tissu adipeux"],""))
+]};
+
+LV.mt1b={id:"mt1b",t:"Devenir du squelette carboné",s:"Protéines · Fiche 12 (5-6)",ic:"🦴",items:[
+"5 Le squelette carboné",
+N([T(B_GC,"Alanine",0,""),T(B_GC,"Glutamine",0,""),T(B_GC,"Leucine",1,""),T(B_GC,"Lysine",1,""),T(B_GC,"Phénylalanine",2,""),T(B_GC,"Tryptophane",2,"")],
+  W("Pourquoi la leucine et la lysine ne peuvent-elles pas donner de glucose ?","Elles donnent de l'acétyl-CoA ou de l'acétoacétate. L'acétyl-CoA ne peut pas redevenir du pyruvate : en entrant dans Krebs, ses 2 C sont perdus sous forme de CO₂. Il ne sert donc qu'aux corps cétoniques ou aux AG.",["Acétyl-CoA / acétoacétate","2 C perdus dans Krebs","Corps cétoniques, AG"])),
+N(A("Relie chaque produit de dégradation à des AA qui le donnent.",[["Pyruvate","Ala, Ser, Gly, Cys"],["Oxaloacétate","Asp, Asn"],["α-cétoglutarate","Glu, Gln, Pro, Arg, His"],["Succinyl-CoA","Met, Val, Ile"],["Fumarate","Phe, Tyr"]],""),
+  null),
+N(Q("Après un repas riche en protéines, les AA en excès…",["Sont désaminés : l'azote part en urée, le squelette donne de l'énergie, du glycogène ou des lipides","Sont stockés dans le muscle","Sont éliminés tels quels dans les urines"],""),
+  Q("Au jeûne, quels AA servent surtout à la néoglucogenèse ?",["Alanine et glutamine (protéolyse musculaire)","Leucine et lysine","Tryptophane seul"],"")),
+"6 Phénylalanine et leucine",
+N(Q("La phénylalanine hydroxylase transforme…",["Phe → Tyr (foie, irréversible, cofacteur BH4)","Tyr → Phe","Phe → leucine"],""),
+  CAS("Nouveau-né dépisté pour une phénylcétonurie.",W("Mécanisme et prise en charge ?","La phénylalanine hydroxylase est déficiente : la Phe s'accumule (toxique pour le cerveau) et la Tyr devient indispensable. Régime contrôlé en phénylalanine (pas d'aspartame) à vie, avec apport de tyrosine : développement quasi normal.",["Enzyme déficiente → Phe ↑","Toxique pour le cerveau","Régime pauvre en Phe, Tyr apportée"]))),
+N(Q("Où commence surtout la dégradation des AA ramifiés (leucine, valine, isoleucine) ?",["Dans le muscle","Dans le foie","Dans le cerveau"],"Complexe proche de la pyruvate déshydrogénase (TPP, lipoate, CoA, FAD, NAD⁺)."))
+]};
+
+/* ---------- URÉOGENÈSE ET AMMONIOGENÈSE ---------- */
+LV.mt2={id:"mt2",t:"Uréogenèse et ammoniogenèse",s:"Protéines · Fiches 13-14",ic:"🚽",items:[
+"Le cycle de l'urée",
+N(Q("Où se déroule l'uréogenèse ?",["Dans le foie (hépatocytes) : 2 étapes dans la mitochondrie, 3 dans le cytosol","Dans le rein","Dans le muscle"],""),
+  O("Remets le cycle de l'urée dans l'ordre.",["CPS I : NH₃ + CO₂ → carbamyl-phosphate","OCT : + ornithine → citrulline","Argininosuccinate synthétase : + aspartate","Argininosuccinate lyase : arginine + fumarate","Arginase : urée + ornithine"],""),
+  L("Légende le cycle de l'urée.",SVG_UREE,["Carbamyl-phosphate (CPS I)","Citrulline (OCT)","Citrulline sort de la mitochondrie","Argininosuccinate","Arginine","Ornithine recyclée"],["Glutamine","Lactate"],"Les 2 N de l'urée : l'un du NH₃, l'autre de l'aspartate.")),
+N(Q("D'où viennent les 2 atomes d'azote de l'urée ?",["L'un du NH₃ (carbamyl-phosphate), l'autre de l'aspartate","Les deux du glutamate","Les deux de l'arginine"],"Le carbone vient du CO₂."),
+  C("Combien d'équivalents ATP coûte une molécule d'urée ?",4,"3 ATP dont un coupé en AMP + PPi."),
+  null),
+N(Q("Quel activateur allostérique stimule la CPS I ?",["Le N-acétylglutamate (NAG)","Le citrate","L'AMP"],"Plus il y a de glutamate, plus le cycle tourne."),
+  A("Relie chaque situation à son effet sur le cycle de l'urée.",[["Repas riche en protéines","↑ (AA désaminés)"],["Jeûne, effort intense","↑ (protéolyse, néoglucogenèse)"],["Acidose","↓ (glutamine laissée au rein)"]],"")),
+N(Q("Lien avec Krebs : le fumarate libéré…",["Redonne malate → oxaloacétate → aspartate (transamination)","Devient de l'urée","Est éliminé dans les urines"],""),
+  CAS("Nourrisson avec un déficit en OCT.",Q("Quelle prise en charge ?",["Régime pauvre en protéines, contrôlé, à vie, avec des mélanges d'AA indispensables","Régime hyperprotéiné","Aucune"],"Hyperammoniémies graves dès la naissance."))),
+"L'ammoniogenèse rénale",
+N(Q("L'ammoniogenèse rénale part de…",["La glutamine (glutaminase puis GDH : 2 NH₃)","L'urée","L'alanine"],""),
+  F("Dans le tubule, NH₃ capte un {H+|H⁺|h+|proton} → NH₄⁺, piégé dans les urines.",""),
+  W("Quel est le rôle principal de l'ammoniogenèse ?","L'équilibre acido-basique : elle élimine des H⁺ (sous forme de NH₄⁺) et régénère des bicarbonates. Pour l'azote, c'est une voie mineure (NH₄⁺ ≈ quelques %, contre 80 à 90 % pour l'urée).",["Élimine H⁺, régénère HCO₃⁻","Voie mineure pour l'azote"])),
+N(A("Acidose ou alcalose ?",[["Acidose","Ammoniogenèse ↑, uréogenèse ↓"],["Alcalose","Ammoniogenèse ↓, uréogenèse ↑"]],""),
+  E(["En cas d'insuffisance rénale,"," l'urée n'est plus fabriquée."],1,"Elle est fabriquée (foie) mais mal éliminée : l'urémie monte.",""))
+]};
+
+/* ---------- GLYCOGÈNE ---------- */
+LV.mt3={id:"mt3",t:"Métabolisme du glycogène",s:"Oses · Fiche 6",ic:"🌾",items:[
+"Glycogénogenèse",
+N(O("Remets la synthèse du glycogène dans l'ordre.",["Glucose → glucose 6-P (gluco/hexokinase)","G6P → glucose 1-P","+ UTP → UDP-glucose","Glycogène synthase (α1-4)","Enzyme branchante (α1-6)"],""),
+  S("Quelle est l'enzyme clé de la glycogénogenèse ?",["glycogene synthase","glycogène synthase","la glycogene synthase","la glycogène synthase"],""),
+  null),
+N(C("Coût de stockage d'un glucose en glycogène (ATP) ?",2,"1 ATP (phosphorylation) + 1 UTP."),
+  null),
+"Glycogénolyse",
+N(Q("La glycogène phosphorylase coupe…",["Les liaisons α1-4 par phosphorolyse (+ Pi) → glucose 1-P","Les liaisons α1-6 par hydrolyse","Toutes les liaisons par hydrolyse"],"Coenzyme : PLP (B6). Elle s'arrête à 4 résidus d'une branche."),
+  E(["La glycogène phosphorylase"," coupe les liaisons par hydrolyse"," et libère du glucose libre."],[1,2],"Phosphorolyse (avec un Pi) : elle libère du glucose 1-P, déjà phosphorylé (économie d'ATP).","")),
+N(Q("L'enzyme débranchante…",["A deux activités : transfère 3 résidus (α1-4) puis hydrolyse la liaison α1-6 → glucose libre","Ajoute des branches","Coupe l'UDP-glucose"],"≈ 10 % des glucoses sortent libres."),
+  null),
+N([T(B_FM,"Glucose-6-phosphatase présente",0,""),T(B_FM,"Glycogène pour sa propre contraction",1,""),T(B_FM,"Maintient la glycémie",0,""),T(B_FM,"Phosphorylase activée par l'AMP",1,"")],
+  W("Pourquoi dit-on que le foie est « altruiste » et le muscle « égoïste » ?","Le foie possède la glucose-6-phosphatase : il retire le phosphate et libère du glucose dans le sang pour tout l'organisme. Le muscle n'a pas cette enzyme : son glucose 6-P reste piégé et sert à sa propre glycolyse.",["Foie : G6Pase → glucose sanguin","Muscle : pas de G6Pase → usage propre"])),
+"Régulation",
+N([T(B_GLY,"Insuline",0,""),T(B_GLY,"Glucagon (foie)",1,""),T(B_GLY,"Adrénaline",1,""),T(B_GLY,"Glucose 6-P (activateur allostérique)",0,""),T(B_GLY,"AMP dans le muscle",1,"")],
+  Q("La phosphorylation des enzymes du glycogène…",["Active la phosphorylase et inactive la synthase","Active les deux","Inactive les deux"],"Même signal, effets opposés : pas de cycle inutile."),
+  null),
+N(O("Remets la cascade du glucagon dans l'ordre.",["Glucagon sur son récepteur","Protéine G → adénylate cyclase","AMPc","Protéine kinase A","Phosphorylase kinase","Glycogène phosphorylase a (active)"],""),
+  CAS("Effort intense de 10 minutes.",Q("D'où vient surtout le glucose du muscle ?",["De son propre glycogène (adrénaline, Ca²⁺, AMP)","Du glycogène hépatique uniquement","Des acides gras"],"")))
+]};
+
+/* ---------- NÉOGLUCOGENÈSE ---------- */
+LV.mt4={id:"mt4",t:"La néoglucogenèse",s:"Oses · Fiche 7",ic:"🏗",items:[
+"Les substrats",
+N(Q("La néoglucogenèse, c'est…",["La synthèse de glucose à partir de précurseurs non glucidiques","La dégradation du glycogène","La glycolyse"],"Surtout le foie (et le rein)."),
+  A("Relie chaque substrat à son origine.",[["Lactate","Muscle en anaérobie, hématies (cycle de Cori)"],["Alanine","Protéolyse musculaire (cycle glucose-alanine)"],["Glycérol","Lipolyse"]],""),
+  E(["Au jeûne, les acides gras"," sont un substrat majeur de la néoglucogenèse."],1,"Les AG ne donnent pas de glucose (acétyl-CoA). Seul le glycérol des TG est glucoformateur.","")),
+N([T(B_INT,"Glucose → acides gras",0,""),T(B_INT,"Acides gras → glucose",1,""),T(B_INT,"Glycérol → glucose",0,""),T(B_INT,"Alanine → glucose",0,""),T(B_INT,"Leucine → glucose",1,"")],
+  null),
+"Les étapes",
+N(Q("Pourquoi la néoglucogenèse n'est-elle pas la glycolyse inversée ?",["Les 3 étapes irréversibles de la glycolyse doivent être contournées par des enzymes propres","Elle a lieu dans un autre organite entier","Elle n'utilise aucune enzyme de la glycolyse"],"7 étapes communes."),
+  A("Relie chaque étape de la glycolyse à son contournement.",[["Pyruvate kinase","Pyruvate carboxylase + PEPCK"],["PFK-1","Fructose 1,6-bisphosphatase"],["Hexokinase / glucokinase","Glucose 6-phosphatase"]],""),
+  [T(B_NEO,"PEPCK",1,""),T(B_NEO,"PFK-1",0,""),T(B_NEO,"Aldolase",2,""),T(B_NEO,"Glucose 6-phosphatase",1,""),T(B_NEO,"Énolase",2,"")]),
+N(Q("La pyruvate carboxylase…",["Mitochondriale, biotine (B8), activée par l'acétyl-CoA : pyruvate → oxaloacétate","Cytosolique, produit du lactate","Coupe le glucose"],""),
+  W("Pourquoi l'oxaloacétate voyage-t-il sous forme de malate ?","Il ne traverse pas la membrane mitochondriale interne : il est réduit en malate, qui sort par un transporteur, puis réoxydé en oxaloacétate dans le cytosol. Bonus : ce NADH sert plus loin (glycéraldéhyde-3-P DH).",["Membrane imperméable à l'OAA","Malate sort","NADH cytosolique"])),
+N(C("Combien de liaisons riches en énergie coûte un glucose par néoglucogenèse ?",6,"2 ATP + 2 GTP + 2 ATP, contre 2 ATP gagnés par la glycolyse."),
+  null),
+"Régulation",
+N(A("Activateur ou frein de la néoglucogenèse ?",[["Acétyl-CoA","Active la pyruvate carboxylase"],["Fructose 2,6-bisP","Freine la fructose 1,6-bisphosphatase"],["Glucagon, cortisol","Activent (enzymes ↑)"],["Insuline","Freine"]],""),
+  CAS("Diabète de type 2 avec insulinorésistance.",Q("Pourquoi la glycémie à jeun est-elle élevée ?",["La néoglucogenèse hépatique n'est plus freinée par l'insuline","Le muscle libère du glucose","Les AG deviennent du glucose"],"")))
+]};
+
+/* ---------- CARREFOURS ---------- */
+LV.mt5={id:"mt5",t:"Carrefours et interconversions",s:"Métabolisme · Carrefours",ic:"🔁",items:[
+"Les 4 carrefours",
+N(A("Relie chaque carrefour à ses voies.",[["Glucose 6-P","Glycolyse, pentoses, glycogène, glucose libre"],["Pyruvate","Acétyl-CoA, lactate, alanine, oxaloacétate"],["Acétyl-CoA","Krebs, acides gras, cholestérol, corps cétoniques"],["Oxaloacétate","Krebs, néoglucogenèse, aspartate"]],""),
+  E(["Le lactate est un déchet"," du métabolisme."],1,"Le lactate n'est pas un déchet : il est recyclé en glucose par le foie (cycle de Cori).",""),
+  null),
+N(Q("La pyruvate déshydrogénase est-elle réversible ?",["Non : l'acétyl-CoA ne redevient jamais pyruvate","Oui","Seulement au jeûne"],"D'où : AG → glucose impossible.")),
+"Jeûne et repas",
+N(O("Remets les étapes du jeûne dans l'ordre.",["Post-absorptif : glycogénolyse hépatique","Néoglucogenèse dès la nuit, lipolyse","Glycogène du foie vidé en 24-48 h","Céto-adaptation (3 à 7 jours)"],""),
+  C("Glycogène total de l'organisme : environ combien de grammes ? (repère haut)",500,"≈ 400-500 g.","g",100),
+  W("Qu'est-ce que la céto-adaptation et pourquoi protège-t-elle les muscles ?","Après 3 à 7 jours de jeûne, le cerveau utilise les corps cétoniques : ses besoins en glucose passent de ≈ 120 g à ≈ 40 g par jour. Moins de glucose à fabriquer, donc moins de protéolyse musculaire pour la néoglucogenèse.",["Cerveau → corps cétoniques","120 → 40 g de glucose/j","Protéolyse ↓"])),
+N(Q("À l'effort, quel carburant domine à faible intensité ?",["Les lipides","Les glucides","Les protéines"],"Au-delà du point de croisement : glucides ; protéines ≈ 5-10 % si effort long."),
+  CAS("Insulinorésistance avec stéatose hépatique (MASLD).",Q("Quel double mécanisme ?",["Néoglucogenèse non freinée + lipogenèse active : hyperglycémie et graisse dans le foie","Glycogène trop stocké","Excès de corps cétoniques"],"")))
+]};
+
+/* ---------- EAU ET MINÉRAUX ---------- */
+LV.mt6={id:"mt6",t:"L'eau et les minéraux",s:"Chimie · Eau et minéraux",ic:"💧",items:[
+"1 L'eau dans l'organisme",
+N(A("Part d'eau selon l'âge.",[["Enfant","≈ 70 %"],["Adulte","≈ 65 %"],["Personne âgée","≈ 60 %"]],""),
+  L("Légende les compartiments liquidiens.",SVG_COMP,["Liquide intracellulaire (≈ 2/3)","Plasma (≈ 1/4 du LEC)","Liquide interstitiel (≈ 3/4 du LEC)","Liquide extracellulaire (≈ 1/3)"],["Lymphe seule","Tissu adipeux"],""),
+  CAS("Adulte de 70 kg (≈ 46 L d'eau).",C("Combien de litres dans les cellules ?",31,"≈ 2/3 de 46 L.","L",1))),
+N(A("Part d'eau selon le tissu.",[["Plasma","≈ 80 %"],["Os","≈ 23 %"],["Tissu adipeux","≈ 20 %"]],""),
+  null),
+"2 Les rôles de l'eau",
+N(A("Relie chaque rôle de l'eau à un exemple.",[["Solvant et transport","Le plasma transporte nutriments et déchets"],["Réactif","Hydrolyse (digestion)"],["Volant thermique","Transpiration pendant l'effort"],["Protection mécanique","Liquide céphalorachidien, amniotique"]],""),
+  W("Pourquoi l'eau est-elle un si bon solvant des ions ?","Elle est polaire (O δ⁻, H δ⁺) : ses molécules entourent les ions (Na⁺, Cl⁻) et les dispersent. Elle dissout aussi les molécules polaires (glucose, AA). Les molécules apolaires (AG longs, vitamines liposolubles) restent insolubles.",["Molécule polaire","Entoure et disperse les ions","Apolaires insolubles"])),
+"3 Les minéraux",
+N([T(B_MIN,"Calcium",0,""),T(B_MIN,"Phosphore",0,""),T(B_MIN,"Potassium",0,""),T(B_MIN,"Cuivre",1,""),T(B_MIN,"Manganèse",1,""),T(B_MIN,"Sodium",0,"")],
+  S("Quel est le minéral le plus abondant de l'organisme ?",["calcium","le calcium","ca"],"≈ 1 000 g, surtout dans les os.")),
+N(A("Relie chaque ion à son rôle.",[["Ca²⁺","Contraction musculaire"],["Na⁺, K⁺","Influx nerveux"],["Fe²⁺","Transport de l'O₂"],["Mg²⁺, Zn²⁺","Cofacteurs d'enzymes"]],"Minéraux dissous = électrolytes."),
+  null)
+]};
+
+var META_STATIONS=[
+ {id:"maa",icon:"tube",name:"Le Tri de l'azote",sub:"Protéines · Fiche 12",desc:"Pool d'AA, bilan azoté, transamination, ammoniac, squelette carboné, phénylcétonurie.",levels:[LV.mt1a,LV.mt1b]},
+ {id:"muree",icon:"react",name:"L'Usine à urée",sub:"Fiches 13-14",desc:"Cycle de l'urée, NAG, déficits, ammoniogenèse rénale et pH.",levels:[LV.mt2]},
+ {id:"mglyc",icon:"hex",name:"Le Grenier à glycogène",sub:"Oses · Fiche 6",desc:"Synthèse, phosphorolyse, débranchement, foie altruiste, régulation hormonale.",levels:[LV.mt3]},
+ {id:"mneo",icon:"mito",name:"La Fabrique de glucose",sub:"Oses · Fiche 7",desc:"Substrats, contournements, navette malate, coût, régulation.",levels:[LV.mt4]},
+ {id:"mcar",icon:"bond",name:"Le Rond-point métabolique",sub:"Carrefours",desc:"Les 4 carrefours, interconversions, jeûne, effort, insulinorésistance.",levels:[LV.mt5]},
+ {id:"meau",icon:"drop",name:"La Source",sub:"Eau et minéraux",desc:"Compartiments liquidiens, rôles de l'eau, macro- et oligoéléments.",levels:[LV.mt6]},
+ {id:"mdefi",icon:"star",name:"Défi du métabolisme",sub:"Révision express",desc:"20 notions tirées de tout le métabolisme intégré.",levels:[{id:"mtx",t:"Révision express",s:"Métabolisme intégré",ic:"⏱",defi:"meta",n:20}]}
+];
+(function(){Object.keys(LV).forEach(function(k){if(!/^mt/.test(k))return;LV[k].items.forEach(function(it){
+  var fs=[];if(!it||typeof it!=="object")return;if(it.nt){it.f.forEach(function(t){if(t)t.forEach(function(x){fs.push(x)})})}else fs.push(it);
+  fs.forEach(function(f){if(f&&f.k==="erreur"&&Array.isArray(f.bad)){var a=f.bad[0],b=f.bad[f.bad.length-1];
+    var seg=f.segs.slice(a,b+1).join("");f.segs=f.segs.slice(0,a).concat([seg],f.segs.slice(b+1));f.bad=a;}});});});})();
+
 WORLDS.lip={name:"Lipides",eyebrow:"Famille 2 · Lipides",title:"Le monde des graisses",sub:"Structure et métabolisme des lipides, des acides gras aux lipoprotéines, de la β-oxydation au cholestérol.",stations:LIP_STATIONS};
 WORLDS.pro={name:"Protéines",eyebrow:"Famille 3 · Protéines",title:"La fabrique des protéines",sub:"Acides aminés, peptides, structures, hémoglobine et acides nucléiques.",stations:PRO_STATIONS};
 WORLDS.enz={name:"Enzymes et vitamines",eyebrow:"Famille 4 · Enzymes et vitamines",title:"L'atelier des catalyseurs",sub:"Catalyse, cinétique, allostérie, coenzymes et vitamines.",stations:ENZ_STATIONS};
+WORLDS.meta={name:"Métabolisme intégré",eyebrow:"Famille 5 · Métabolisme intégré",title:"Le grand carrefour",sub:"Azote et urée, glycogène, néoglucogenèse, carrefours, eau et minéraux.",stations:META_STATIONS};
 
 /* ===== PALIERS 2 ET 3 DES GLUCIDES (ajoutés aux notions existantes, par numéro) ===== */
 var UP={};
@@ -2892,8 +3064,8 @@ var FAM=[
  {r:"bio",id:"glu",name:"Glucides",sub:"Oses, digestion, glycolyse, Krebs, besoins",c:"var(--amber)",on:true,tag:"Paliers 1 à 3",g:"hex"},
  {r:"bio",id:"lip",name:"Lipides",sub:"Structure et métabolisme : acides gras, cholestérol, lipoprotéines, β-oxydation, corps cétoniques",c:"var(--coral)",on:true,tag:"Paliers 1 à 3",g:"chain"},
  {r:"bio",id:"pro",name:"Protéines",sub:"Acides aminés, peptides, holo- et hétéroprotéines, acides nucléiques",c:"var(--sky)",on:true,tag:"Paliers 1 à 3",g:"beads"},
- {r:"bio",id:"enz",name:"Enzymes et vitamines",sub:"Réaction enzymatique, allostérie, coenzymes",c:"var(--teal)",on:true,tag:"Nouveau",g:"key"},
- {r:"bio",id:"meta",name:"Métabolisme intégré",sub:"Acides aminés, urée, glycogène, néoglucogenèse, carrefours, eau et minéraux",c:"var(--ok)",tag:"Vague 5",g:"drop"},
+ {r:"bio",id:"enz",name:"Enzymes et vitamines",sub:"Réaction enzymatique, allostérie, coenzymes",c:"var(--teal)",on:true,tag:"Paliers 1 à 3",g:"key"},
+ {r:"bio",id:"meta",name:"Métabolisme intégré",sub:"Acides aminés, urée, glycogène, néoglucogenèse, carrefours, eau et minéraux",c:"var(--ok)",on:true,tag:"Nouveau",g:"drop"},
  {r:"cel",id:"cel",name:"Biologie cellulaire",sub:"Cellule, membranes, cycle, ADN, protéines, hémostase, cicatrisation",c:"var(--sky)",tag:"Vagues 6-7",g:"cellg"},
  {r:"cel",id:"his",name:"Histologie",sub:"Épithéliums, conjonctifs, nerveux, muscles, liquides, sang",c:"var(--lilac)",tag:"Vagues 8-9",g:"grid"},
  {r:"sys",id:"end",name:"Système endocrinien",sub:"Hormones, pancréas, surrénales, thyroïde, hypophyse",c:"var(--amber)",tag:"Vagues 10-11",g:"gland"},
