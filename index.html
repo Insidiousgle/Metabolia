@@ -3397,7 +3397,299 @@ var HIS_STATIONS=[
  {id:"hmus",icon:"mito",name:"Le Moteur involontaire",sub:"Fiche 4",desc:"Muscle lisse et calmoduline, cardiomyocyte, disques intercalaires, tissu nodal, comparaison des 3 muscles.",levels:[LV.hs4a,LV.hs4b]},
  {id:"hdefi",icon:"star",name:"Défi des tissus",sub:"Révision express",desc:"20 notions tirées de l'histologie.",levels:[{id:"hsx",t:"Révision express",s:"Histologie",ic:"⏱",defi:"his",n:20}]}
 ];
-WORLDS.his={name:"Histologie",eyebrow:"Famille 8 · Histologie",title:"Le tissu de la vie",sub:"Épithéliums et glandes, tissus conjonctifs (adipeux, os, cartilage), tissu nerveux, muscles lisse et cardiaque.",stations:HIS_STATIONS};
+WORLDS.his={name:"Histologie",eyebrow:"Famille 8 · Histologie",title:"Le tissu de la vie",sub:"Épithéliums et glandes, tissus conjonctifs (adipeux, os, cartilage), tissu nerveux, muscles, liquides de l'organisme, sang, fer et lymphe.",stations:HIS_STATIONS};
+/* ================= HISTOLOGIE (2) : compartiments liquidiens, muscle strié, sang, fer et lymphe (vague 9) ================= */
+var SVG_CAPI='<svg viewBox="0 0 340 230" role="img" aria-label="Échanges d\'eau au niveau d\'un capillaire sanguin"><defs><marker id="arCap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#72c6ff"/></marker></defs>'+
+ '<rect x="0" y="115" width="340" height="115" fill="#d6a8ff" fill-opacity=".08"/>'+
+ '<rect x="30" y="70" width="280" height="40" rx="20" fill="#ff8a70" fill-opacity=".22" stroke="#ff8a70" stroke-width="3"/>'+
+ '<g fill="#ff6b8a"><ellipse cx="90" cy="90" rx="8" ry="5"/><ellipse cx="160" cy="88" rx="8" ry="5"/><ellipse cx="230" cy="92" rx="8" ry="5"/></g>'+
+ '<path d="M140 100 L200 100" stroke="#b4a9d2" stroke-width="1.5"/><path d="M200 96 L208 100 L200 104 Z" fill="#b4a9d2"/>'+
+ '<g stroke="#72c6ff" stroke-width="2.5" marker-end="url(#arCap)"><line x1="80" y1="112" x2="80" y2="142"/><line x1="110" y1="112" x2="110" y2="142"/><line x1="235" y1="144" x2="235" y2="114"/><line x1="265" y1="144" x2="265" y2="114"/></g>'+
+ '<g fill="#d6a8ff" opacity=".5"><circle cx="40" cy="165" r="9"/><circle cx="300" cy="150" r="9"/><circle cx="250" cy="200" r="9"/></g>'+
+ '<path d="M210 178 L150 178 A12 12 0 0 0 150 202 L210 202" fill="#55d6cf" fill-opacity=".15" stroke="#55d6cf" stroke-width="2.5"/>'+
+ mk(1,40,90,30,30)+mk(2,300,90,310,30)+mk(3,95,132,60,178)+mk(4,250,132,292,172)+mk(5,180,202,180,218)+mk(6,200,150,120,214)+'</svg>';
+var SVG_SARC=(function(){
+ var thin="",thick="";[58,88,118,148].forEach(function(y){thin+='<line x1="30" y1="'+y+'" x2="142" y2="'+y+'" stroke="#72c6ff" stroke-width="3"/><line x1="198" y1="'+y+'" x2="310" y2="'+y+'" stroke="#72c6ff" stroke-width="3"/>'});
+ [73,103,133].forEach(function(y){thick+='<line x1="100" y1="'+y+'" x2="240" y2="'+y+'" stroke="#ffb547" stroke-width="7" stroke-linecap="round"/>';for(var x=106;x<236;x+=12){if(x>150&&x<190)continue;thick+='<line x1="'+x+'" y1="'+(y-4)+'" x2="'+(x+(x<170?-4:4))+'" y2="'+(y-9)+'" stroke="#ffb547" stroke-width="2"/><line x1="'+x+'" y1="'+(y+4)+'" x2="'+(x+(x<170?-4:4))+'" y2="'+(y+9)+'" stroke="#ffb547" stroke-width="2"/>'}});
+ return '<svg viewBox="0 0 340 230" role="img" aria-label="Un sarcomère au repos">'+thin+thick+
+ '<path d="M30 40 l-5 10 l10 10 l-10 10 l10 10 l-10 10 l10 10 l-10 10 l10 10 l-10 10 l10 10 l-10 10 l5 10" fill="none" stroke="#d6a8ff" stroke-width="3"/>'+
+ '<path d="M310 40 l-5 10 l10 10 l-10 10 l10 10 l-10 10 l10 10 l-10 10 l10 10 l-10 10 l10 10 l-10 10 l5 10" fill="none" stroke="#d6a8ff" stroke-width="3"/>'+
+ '<line x1="170" y1="44" x2="170" y2="162" stroke="#ff8a70" stroke-width="2" stroke-dasharray="4 3"/>'+
+ '<path d="M100 28 L100 22 L240 22 L240 28 M30 184 L30 190 L100 190 L100 184 M142 184 L142 190 L198 190 L198 184" fill="none" stroke="#b4a9d2" stroke-width="2"/>'+
+ mk(1,310,60,322,34)+mk(2,170,48,132,14)+mk(3,240,22,290,14)+mk(4,65,190,65,216)+mk(5,170,190,170,216)+mk(6,52,58,16,124)+mk(7,226,133,290,170)+'</svg>';
+})();
+var SVG_TUBE='<svg viewBox="0 0 340 230" role="img" aria-label="Un tube de sang après centrifugation">'+
+ '<text x="20" y="20" font-size="10" fill="#8f85b3">après centrifugation</text>'+
+ '<path d="M140 20 L140 195 A30 20 0 0 0 200 195 L200 20" fill="none" stroke="#b4a9d2" stroke-width="3"/>'+
+ '<rect x="142" y="34" width="56" height="84" fill="#ffd58f" fill-opacity=".55"/>'+
+ '<rect x="142" y="118" width="56" height="6" fill="#f4effd"/>'+
+ '<path d="M142 124 L198 124 L198 195 A28 18 0 0 1 142 195 Z" fill="#ff6b8a" fill-opacity=".85"/>'+
+ mk(1,170,70,262,60)+mk(2,196,121,272,121)+mk(3,170,170,262,182)+'</svg>';
+var SVG_VILLO='<svg viewBox="0 0 340 230" role="img" aria-label="Coupe d\'une villosité intestinale">'+
+ '<path d="M100 215 C100 120 120 25 170 25 C220 25 240 120 240 215" fill="#72c6ff" fill-opacity=".08" stroke="#72c6ff" stroke-width="9"/>'+
+ '<path d="M160 215 L160 70 A10 10 0 0 1 180 70 L180 215" fill="#55d6cf" fill-opacity=".25" stroke="#55d6cf" stroke-width="2.5"/>'+
+ '<path d="M125 215 C120 120 140 62 170 50 C200 62 220 120 215 215" fill="none" stroke="#ff8a70" stroke-width="2.5" stroke-dasharray="1 0"/>'+
+ '<path d="M132 150 C150 140 190 140 208 150 M136 100 C155 90 185 90 204 100" fill="none" stroke="#ff8a70" stroke-width="2"/>'+
+ '<line x1="125" y1="215" x2="122" y2="182" stroke="#ff6b8a" stroke-width="5"/><line x1="215" y1="215" x2="218" y2="182" stroke="#72c6ff" stroke-width="5"/>'+
+ mk(1,106,120,40,100)+mk(2,140,98,60,46)+mk(3,170,150,284,118)+mk(4,123,198,60,198)+mk(5,217,198,292,200)+'</svg>';
+var SVG_FER='<svg viewBox="0 0 340 230" role="img" aria-label="Absorption du fer par l\'entérocyte"><defs><marker id="arFe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b4a9d2"/></marker></defs>'+
+ '<text x="38" y="14" font-size="10" fill="#8f85b3">lumière</text><text x="146" y="14" font-size="10" fill="#8f85b3">entérocyte</text><text x="282" y="14" font-size="10" fill="#8f85b3">sang</text>'+
+ '<rect x="110" y="22" width="120" height="200" rx="8" fill="#72c6ff" fill-opacity=".12" stroke="#72c6ff" stroke-width="2"/>'+
+ '<rect x="236" y="22" width="104" height="200" fill="#ff8a70" fill-opacity=".08"/>'+
+ '<polygon points="55,48 66,54 66,66 55,72 44,66 44,54" fill="none" stroke="#ffb547" stroke-width="2.5"/><circle cx="55" cy="60" r="3" fill="#ff6b8a"/>'+
+ '<line x1="70" y1="60" x2="138" y2="60" stroke="#b4a9d2" stroke-width="2" marker-end="url(#arFe)"/>'+
+ '<polygon points="152,52 159,56 159,64 152,68 145,64 145,56" fill="none" stroke="#ffb547" stroke-width="2"/>'+
+ '<circle cx="55" cy="140" r="8" fill="#d6a8ff"/><line x1="66" y1="140" x2="104" y2="140" stroke="#b4a9d2" stroke-width="2" marker-end="url(#arFe)"/>'+
+ '<rect x="105" y="128" width="10" height="24" rx="3" fill="#55d6cf"/>'+
+ '<path d="M118 140 C160 140 170 110 224 110 M160 66 C170 90 190 105 224 108" fill="none" stroke="#ff6b8a" stroke-width="1.5" stroke-dasharray="3 3"/>'+
+ '<circle cx="165" cy="178" r="15" fill="none" stroke="#ffb547" stroke-width="2.5"/><g fill="#ff6b8a"><circle cx="160" cy="174" r="2.5"/><circle cx="169" cy="181" r="2.5"/><circle cx="166" cy="172" r="2.5"/></g>'+
+ '<rect x="225" y="98" width="10" height="24" rx="3" fill="#ff8a70"/>'+
+ '<ellipse cx="288" cy="110" rx="18" ry="11" fill="#ae8dff" fill-opacity=".6"/><circle cx="288" cy="110" r="3" fill="#ff6b8a"/>'+
+ mk(1,48,52,20,36)+mk(2,55,148,30,192)+mk(3,110,150,82,212)+mk(4,165,193,165,214)+mk(5,232,104,256,44)+mk(6,300,116,316,172)+'</svg>';
+
+var B_CIC=[["Surtout dans les cellules",""],["Surtout hors des cellules",""]];
+var B_OV=[["Trouble de l'osmolarité",""],["Trouble de la volémie",""]];
+var B_SARC=[["Conservée",""],["Raccourcit",""]];
+var B_VOIE=[["Alactique",""],["Lactique",""],["Aérobie",""]];
+var B_FIBM=[["Type I",""],["Type IIa",""],["Type IIx",""]];
+var B_HT=[["Hématocrite ↑",""],["Hématocrite ↓",""]];
+var B_GR=[["Granulocyte",""],["Agranulocyte",""]];
+var B_LIG=[["Lignée myéloïde",""],["Lignée lymphoïde",""]];
+var B_FERA=[["Favorise l'absorption",""],["Freine l'absorption",""]];
+var B_LYM=[["Organe primaire",""],["Organe secondaire",""]];
+
+/* ---------- FICHE 5 · COMPARTIMENTS LIQUIDIENS ---------- */
+LV.hs5a={id:"hs5a",t:"L'eau et les compartiments",s:"Histologie · Fiche 5 (1-2)",ic:"🌊",items:[
+"Les compartiments",
+N(Q("Le milieu intérieur, c'est…",["L'ensemble des liquides extracellulaires : liquide interstitiel, plasma, lymphe","Le contenu des cellules","Le contenu du tube digestif"],"Le milieu de vie des cellules, où les échanges sont permanents."),
+  F("Règle des 60 / 40 / 20 : l'eau fait {60} % du poids, dont {40} % dans les cellules et {20} % autour.",""),
+  [C("Adulte de 70 kg : combien de litres d'eau intracellulaire (40 % du poids) ?",28,"70 × 0,40 = 28 L.","L",0.5),C("Adulte de 70 kg : combien de litres de plasma (5 % du poids) ?",3.5,"70 × 0,05 = 3,5 L.","L",0.2)]),
+N(A("Relie chaque compartiment à sa part du poids.",[["Intracellulaire","40 %"],["Interstitiel","15 %"],["Plasma","5 %"],["Transcellulaire","1-2 %"]],""),
+  A("Relie chaque compartiment à son rôle.",[["Intracellulaire","Siège du métabolisme"],["Interstitiel","Interface sang ↔ cellules"],["Plasma","Partie liquide du sang, transport"],["Transcellulaire","Liquides sécrétés par des épithéliums"]],""),
+  O("Remets le trajet obligatoire d'un nutriment.",["Plasma","Liquide interstitiel","Cellule"],"Les déchets (urée, créatinine, lactate) font le trajet inverse.")),
+N(A("Relie chaque personne à sa proportion d'eau.",[["Nouveau-né","75 %"],["Homme adulte","60 %"],["Femme adulte","55 %"],["Personne âgée","50 %"]],""),
+  E(["La femme a un peu moins d'eau que l'homme"," car elle a plus de masse musculaire."],1,"Elle a plus de masse grasse, qui contient peu d'eau.",""),
+  W("Pourquoi le nourrisson et la personne âgée se déshydratent-ils vite ?","Le nouveau-né a beaucoup d'eau, surtout extracellulaire (45 % du poids contre 20 % chez l'adulte) : il en perd vite en cas de diarrhée ou de vomissements. La personne âgée a moins d'eau (moins de masse musculaire, donc moins d'eau intracellulaire) et sa sensation de soif diminue.",["Nouveau-né : beaucoup de LEC","Âgé : moins d'eau","Âgé : soif diminuée"])),
+N(A("Relie chaque liquide transcellulaire à son rôle.",[["Liquide céphalorachidien","Protège et nourrit le système nerveux"],["Liquide synovial","Lubrifie les articulations"],["Liquides pleural et péritonéal","Font glisser les organes"]],"LCR : 150 mL, renouvelé 4 fois par jour."),
+  F("Les sécrétions digestives représentent {8} à 10 L par jour, réabsorbés à {95} %.",""),
+  CAS("Un enfant a une diarrhée profuse depuis 24 h.",W("Pourquoi risque-t-il une déshydratation rapide ?","Chaque jour, 8 à 10 L de sécrétions digestives sont normalement réabsorbés à 95 %. La diarrhée empêche cette réabsorption : les pertes peuvent être énormes (jusqu'à 10-20 L/j dans le choléra). L'enfant a en plus beaucoup d'eau extracellulaire, vite perdue.",["8-10 L/j de sécrétions","Réabsorption empêchée","Enfant : beaucoup de LEC"]))),
+"Composition et osmolarité",
+N([T(B_CIC,"K⁺",0,""),T(B_CIC,"Na⁺",1,""),T(B_CIC,"Cl⁻",1,""),T(B_CIC,"HCO₃⁻",1,""),T(B_CIC,"Phosphates",0,"")],
+  F("Na⁺ : {140} mmol/L dans le plasma, 10 dans les cellules ; K⁺ : {4} mmol/L dans le plasma, 140 dans les cellules.",""),
+  W("Pourquoi le liquide interstitiel est-il pauvre en protéines, contrairement au plasma ?","Il a la même composition ionique que le plasma, mais les protéines sont trop grosses pour traverser la paroi des capillaires : elles restent dans le plasma (≈ 70 g/L, contre ≈ 2 g/L dans le liquide interstitiel).",["Même composition ionique","Protéines trop grosses","Restent dans le plasma"])),
+N(Q("Quelle part du métabolisme de base la pompe Na⁺/K⁺ consomme-t-elle, environ ?",["10 %","1 %","50 %"],"3 Na⁺ sortent, 2 K⁺ entrent, avec de l'ATP : c'est elle qui entretient la différence.")),
+N(Q("L'osmose, c'est…",["Le passage de l'eau vers le milieu le plus concentré en solutés","Le passage des ions vers le milieu le plus concentré","Le passage des protéines à travers la paroi des capillaires"],"Les solutés diffusent dans l'autre sens, quand ils peuvent traverser."),
+  [F("L'osmolarité du plasma vaut {280} à {295} mOsm/kg ; elle est due à 95 % au {sodium|na|na+}.",""),C("Combien de mOsm donne 1 mmol de NaCl dissous ?",2,"Na⁺ + Cl⁻ : 2 particules. 1 mmol de glucose = 1 mOsm.")]),
+N(A("Osmolarité ou pression oncotique ?",[["Osmolarité","Petits solutés (Na⁺) : règle l'eau entre cellule et LEC"],["Pression oncotique","Protéines (albumine) : règle l'eau entre plasma et interstitiel"]],""),
+  Q("La pression oncotique représente…",["≈ 1 % de l'osmolarité, mais retient l'eau dans les vaisseaux (≈ 25 mmHg)","La moitié de l'osmolarité","Une pression due au sodium"],""),
+  W("Pourquoi la pression oncotique, si faible, règle-t-elle l'eau entre plasma et liquide interstitiel ?","Seules comptent les particules qui ne traversent pas la barrière. À la paroi des capillaires, les ions passent librement : seules les protéines restent dans le plasma. Ce sont donc elles qui retiennent l'eau d'un côté.",["Seules comptent les particules qui ne passent pas","Ions : passent librement","Protéines : restent → retiennent l'eau"])),
+N(Q("Le pH du sang doit rester entre…",["7,35 et 7,45","6,8 et 7,0","7,8 et 8,0"],""),
+  A("Relie chaque tampon à son compartiment.",[["Bicarbonate / acide carbonique","Hors des cellules"],["Phosphates et protéines","Dans les cellules"]],""),
+  Q("Qu'est-ce qui augmente la charge acide à tamponner ?",["Les efforts intenses (lactate) et les régimes riches en protéines","Les légumes","L'eau"],"Le CO₂ du cycle de Krebs alimente le système bicarbonate, puis il est éliminé par les poumons."))
+]};
+
+LV.hs5b={id:"hs5b",t:"Échanges, œdèmes et régulation",s:"Histologie · Fiche 5 (3-4)",ic:"⚖",items:[
+"Les échanges au capillaire",
+N(A("Relie chaque pression à son effet.",[["Pression hydrostatique","Pousse l'eau hors du capillaire"],["Pression oncotique","Attire l'eau dans le capillaire"]],""),
+  L("Légende les échanges au niveau du capillaire.",SVG_CAPI,["Pôle artériel","Pôle veineux","Filtration (l'eau sort)","Réabsorption (l'eau rentre)","Capillaire lymphatique","Liquide interstitiel"],["Canal thoracique","Veine porte"],"La flèche grise donne le sens du sang."),
+  W("Pourquoi l'eau sort-elle au pôle artériel et rentre-t-elle au pôle veineux ?","Au pôle artériel, la pression hydrostatique (≈ 35 mmHg) l'emporte sur la pression oncotique (≈ 25 mmHg) : l'eau sort. Au pôle veineux, de l'eau est partie et la pression hydrostatique a baissé (≈ 15 mmHg) ; les protéines sont restées, la pression oncotique est inchangée et l'emporte : l'eau rentre.",["Artériel : hydrostatique 35 > oncotique 25","Veineux : hydrostatique 15 < oncotique 25","Oncotique inchangée"])),
+N(Q("Que devient le surplus d'eau qui ne rentre pas dans les capillaires ?",["Il est drainé par les capillaires lymphatiques : c'est la lymphe","Il est éliminé par la peau","Il reste dans les tissus"],""),
+  C("≈ 20 L/j sortent des capillaires, ≈ 18 L/j rentrent : combien de litres par jour forment la lymphe ?",2,"","L/j",0),
+  E(["Le système lymphatique est un circuit fermé"," qui ramène la lymphe vers le cœur."],0,"C'est un circuit ouvert : il commence en cul-de-sac dans les tissus.","")),
+N(Q("Qu'est-ce qui fait avancer la lymphe ?",["Les contractions des muscles et les valvules","Une pompe lymphatique","Le cœur, directement"],"Elle rejoint le sang au niveau des veines sous-clavières."),
+  W("Pourquoi l'activité physique réduit-elle les œdèmes des jambes ?","Le système lymphatique n'a pas de pompe : la lymphe avance grâce aux contractions des muscles et aux valvules. En bougeant, les muscles poussent la lymphe et drainent mieux le liquide en surplus.",["Pas de pompe","Contractions musculaires + valvules","Meilleur drainage"])),
+"Les œdèmes",
+N(A("Relie chaque cause d'œdème à son exemple.",[["Pression hydrostatique ↑","Insuffisance cardiaque"],["Pression oncotique ↓","Dénutrition, kwashiorkor"],["Perméabilité ↑","Inflammation"],["Drainage bloqué","Lymphœdème"]],""),
+  F("Un œdème est une accumulation anormale de liquide dans le tissu {interstitiel}.","")),
+N(Q("Dans le kwashiorkor, l'œdème vient…",["De la chute de l'albumine, donc de la pression oncotique","D'un excès de sel","D'une insuffisance cardiaque"],"Albumine < 25 g/L contre 35-45 g/L normalement."),
+  O("Remets le cercle vicieux du kwashiorkor dans l'ordre.",["Albumine < 25 g/L","Pression oncotique de 25 à 15 mmHg","L'eau quitte les vaisseaux : œdèmes, ascite","Volémie ↓","RAA et ADH : rétention de Na⁺ et d'eau","L'albumine est encore plus diluée"],""),
+  W("Quel est le paradoxe de l'œdème nutritionnel ?","Il y a trop d'eau dans les tissus, mais pas assez dans les vaisseaux : l'organisme croit manquer d'eau et active le système RAA et l'ADH, qui retiennent encore plus de sel et d'eau. L'eau retenue dilue l'albumine et aggrave l'œdème ; l'œdème de l'intestin gêne en plus l'absorption.",["Trop d'eau dans les tissus, pas assez dans le sang","RAA + ADH activés","Dilution → œdème aggravé"])),
+N(Q("Pour traiter un kwashiorkor, perfuser de l'albumine…",["Est peu efficace : elle fuit vite hors des vaisseaux","Guérit en 24 h","Est le traitement de base"],""),
+  F("Renutrition progressive : ≈ {1} à 1,2 g/kg/j de protéines au début, puis jusqu'à 2-2,5 g/kg/j ; la demi-vie de l'albumine est d'environ {20} jours.",""),
+  CAS("Un enfant atteint de kwashiorkor commence sa renutrition.",W("Quels sont les grands principes ?","Renutrition progressive en protéines (≈ 1 à 1,2 g/kg/j au début, puis jusqu'à 2-2,5 g/kg/j) pour que le foie refabrique l'albumine, dont la remontée est lente (demi-vie ≈ 20 jours). Restriction en sodium, apport de potassium, surveillance du poids, de la diurèse et du ionogramme.",["Protéines progressives","Remontée lente de l'albumine","Na⁺ ↓, K⁺ apporté, surveillance"]))),
+"La déshydratation hypernatrémique",
+N(Q("Dans une déshydratation hypernatrémique…",["On perd plus d'eau que de sodium : l'eau sort des cellules, qui rétrécissent","On perd plus de sodium que d'eau","Les cellules gonflent"],"Osmolarité > 295 mOsm/kg."),
+  F("Natrémie > {145} mmol/L ; l'organe le plus touché est le {cerveau}, enfermé dans le crâne.",""),
+  W("Pourquoi faut-il réhydrater lentement, sur 24 à 48 heures ?","En quelques heures, les cellules du cerveau fabriquent leurs propres solutés pour retenir l'eau. Si on réhydrate trop vite, l'eau rentre brutalement dans ces cellules : c'est l'œdème cérébral.",["Le cerveau fabrique ses solutés","Réhydratation trop rapide → eau dans les cellules","Œdème cérébral"])),
+N(Q("Une cellule déshydratée…",["Fonctionne moins bien : enzymes et synthèse des protéines ralenties","Fonctionne mieux","N'est pas touchée"],""),
+  null,
+  CAS("Un nourrisson reçoit un biberon de lait infantile préparé trop concentré.",Q("Quel trouble risque-t-il ?",["Une déshydratation hypernatrémique","Un œdème oncotique","Une hyponatrémie"],"Le Na⁺ monte : l'eau sort des cellules."))),
+"La régulation",
+N(A("Osmolarité ou volémie ?",[["Osmolarité","Osmorécepteurs de l'hypothalamus → ADH et soif"],["Volémie","Barorécepteurs et rein → système RAA"]],"Une forte baisse de volémie (> 10 %) déclenche aussi l'ADH, en renfort."),
+  [T(B_OV,"Sueur abondante sans boire",0,""),T(B_OV,"Hémorragie",1,""),T(B_OV,"Diarrhée (eau + sel)",1,"")]),
+N(Q("L'ADH agit…",["Sur le rein : il réabsorbe l'eau par les aquaporines, les urines se concentrent","Sur l'intestin","Uniquement sur la soif"],"Les aquaporines multiplient la réabsorption d'eau par 5 à 10."),
+  A("ADH ou soif ?",[["ADH","Dès 280 mOsm/kg, rapide (5-10 min)"],["Soif","Dès 295 mOsm/kg, plus lente (30-60 min)"]],""),
+  CAS("Un patient urine 10 L par jour et a une soif intense.",Q("Quel trouble évoquer ?",["Un diabète insipide : l'ADH ou son récepteur ne fonctionne pas","Un diabète de type 2","Une hypernatrémie par excès de sel"],"Polyurie de 5 à 15 L par jour."))),
+N(A("Relie chaque effet de l'angiotensine II à sa cible.",[["Vaisseaux","Se contractent : pression ↑"],["Hypothalamus","Soif et ADH"],["Surrénale","Sécrète l'aldostérone"]],""),
+  O("Remets la cascade rénine-angiotensine-aldostérone dans l'ordre.",["Volémie ↓ : le rein sécrète la rénine","Angiotensinogène (foie) → angiotensine I","Enzyme de conversion (poumons) → angiotensine II","La surrénale sécrète l'aldostérone","Le rein garde le Na⁺, l'eau suit"],""),
+  [A("ANP ou système RAA ?",[["ANP (oreillettes)","Le rein élimine sodium et eau, vasodilatation"],["Système RAA","Le rein garde sodium et eau, vasoconstriction"]],""),CAS("Un patient hypertendu prend un IEC.",Q("Comment agit ce médicament ?",["Il bloque l'enzyme de conversion : moins d'angiotensine II","Il augmente l'aldostérone","Il stimule l'ADH"],"Les sartans bloquent aussi ce système."))]),
+N(Q("Une restriction en sel à environ 2 g par jour…",["Fait baisser la pression systolique de 5 à 10 mmHg en 4 semaines","N'a aucun effet","Fait monter la pression"],"Autant qu'un diurétique ; un suivi biologique est nécessaire."),
+  E(["Beaucoup de sel (plus de 6 g de NaCl par jour)"," active fortement la rénine."],1,"Il augmente le volume sanguin et freine la rénine.","")),
+"Le bilan hydrique",
+N(A("Relie chaque entrée d'eau à son volume journalier.",[["Boissons","1,2-1,5 L"],["Eau des aliments","0,8-1,2 L"],["Eau métabolique","0,3 L"]],"Entrées ≈ sorties ≈ 2,5 L par jour."),
+  [A("Relie chaque sortie à son volume repère.",[["Urines","≈ 1,5 L"],["Sueur","≈ 0,5 L"],["Respiration","≈ 0,4 L"],["Selles","≈ 0,1 L"]],""),F("Eau métabolique : ≈ 0,6 mL par g de glucides, 0,4 mL par g de protéines et {1,1|1.1} mL par g de {lipides}.","")],
+  [C("Besoins en eau d'un adulte de 70 kg à ≈ 35 mL/kg/j (en litres) ?",2.45,"70 × 35 = 2 450 mL.","L",0.05),C("Besoins en eau d'un nourrisson de 5 kg à ≈ 150 mL/kg/j (en mL) ?",750,"5 × 150 = 750 mL.","mL",10)]),
+N(A("Relie chaque situation à l'apport d'eau supplémentaire.",[["Effort physique","+ 0,5 à 1 L par heure d'effort"],["Fièvre","≈ + 13 % par degré au-dessus de 37 °C"],["Grossesse","+ 300 mL/j"],["Allaitement","+ 700 mL/j"]],""),
+  F("Après 65 ans, les besoins en eau sont d'environ {30} mL/kg/j.",""))
+]};
+
+/* ---------- FICHE 6 · MUSCLE STRIÉ SQUELETTIQUE ---------- */
+LV.hs6a={id:"hs6a",t:"Structure et contraction",s:"Histologie · Fiche 6 (1-3)",ic:"💪",items:[
+"Généralités",
+N(A("Relie chaque propriété du tissu musculaire à sa définition.",[["Contractilité","Transforme l'ATP en énergie mécanique"],["Élasticité","Reprend sa forme de repos"],["Extensibilité","S'étire au-delà de sa longueur de repos"],["Excitabilité","Répond à un stimulus électrique"]],"La contraction produit aussi de la chaleur (frisson)."),
+  F("Le tissu musculaire représente environ {50} % de la masse corporelle.","")),
+"Structure du muscle strié",
+N(A("Relie chaque enveloppe à ce qu'elle entoure.",[["Épimysium","Le muscle entier (prolongé par les tendons)"],["Périmysium","Un faisceau"],["Endomysium","Un myocyte"]],""),
+  O("Range du plus grand au plus petit.",["Muscle","Faisceau","Myocyte","Myofibrille","Sarcomère"],""),
+  W("Pourquoi l'endomysium est-il important pour la commande du muscle ?","Il entoure chaque myocyte et joue un rôle d'isolant électrique : chaque cellule a sa propre activité électrique et doit recevoir son propre signal nerveux.",["Entoure chaque myocyte","Isolant électrique","Chaque cellule reçoit son signal"])),
+N(A("Relie chaque terme au vocabulaire du myocyte.",[["Sarcolemme","Membrane plasmique"],["Sarcoplasme","Cytoplasme"],["Réticulum sarcoplasmique","Réticulum endoplasmique, réserve de Ca²⁺"]],""),
+  Q("Une triade, c'est…",["Un tubule T encadré de deux citernes du réticulum sarcoplasmique","Trois sarcomères","Trois noyaux"],"Les tubules T sont des replis du sarcolemme.")),
+N(Q("Le myocyte squelettique est…",["Cylindrique, très long, avec plusieurs noyaux en périphérie","Fusiforme, avec un noyau central","Court et bifurqué"],"Les myofibrilles occupent ≈ 80 % du cytosol."),
+  W("À quoi servent le glycogène et la myoglobine du sarcoplasme ?","Le glycogène est une réserve locale de glucose. La myoglobine fixe un peu d'O₂, que la cellule utilise quand les apports sanguins deviennent insuffisants, juste avant de basculer en anaérobie.",["Glycogène : réserve de glucose","Myoglobine : réserve d'O₂"])),
+N(A("Relie chaque repère du sarcomère à son contenu.",[["Strie Z","Limite du sarcomère, ancre les filaments fins"],["Bande A","Toute la longueur des filaments épais"],["Bande I","Filaments fins seuls"],["Zone H","Filaments épais seuls"],["Ligne M","Relie les filaments épais entre eux"]],""),
+  L("Légende le sarcomère au repos.",SVG_SARC,["Strie Z","Ligne M","Bande A","Bande I (moitié)","Zone H","Filament fin (actine)","Filament épais (myosine)"],["Tubule T","Triade"],""),
+  [T(B_SARC,"Bande A",0,""),T(B_SARC,"Bande I",1,""),T(B_SARC,"Zone H",1,""),E(["Pendant la contraction,"," les filaments fins et épais raccourcissent."],1,"Les filaments ne raccourcissent pas : ils glissent. Ce sont les bandes I et la zone H qui raccourcissent ; les stries Z se rapprochent.","")]),
+N(Q("La titine…",["Va de la strie Z à la ligne M : stabilise le sarcomère et lui donne son élasticité","Fixe le calcium","Hydrolyse l'ATP"],"Protéine géante en forme de ressort."),
+  F("Un sarcomère = ½ bande {I} + 1 bande {A} + ½ bande I.","")),
+N(A("Relie chaque protéine des myofilaments à son rôle.",[["Actine","Filament fin en double hélice"],["Tropomyosine","Cache les sites de fixation au repos"],["Troponine","Fixe le Ca²⁺"],["Myosine","Têtes à activité ATPasique"]],"")),
+"De l'influx nerveux à la contraction",
+N(Q("Une unité motrice, c'est…",["Un neurone moteur et l'ensemble des myocytes qu'il commande","Un sarcomère","Un faisceau de fibres"],"Le myocyte squelettique ne se contracte que s'il reçoit un influx nerveux : contrôle volontaire.")),
+N(Q("Quel neurotransmetteur agit à la plaque motrice ?",["L'acétylcholine","La noradrénaline","La dopamine"],""),
+  O("Remets le couplage excitation-contraction dans l'ordre.",["PA le long de l'axone du neurone moteur","Le Ca²⁺ entre dans la terminaison axonale","Exocytose d'acétylcholine","L'ACh se fixe sur ses récepteurs : le Na⁺ entre","PA musculaire propagé dans les tubules T","Le réticulum libère le Ca²⁺","Ca²⁺ + troponine : la tropomyosine se décale","Ponts actine-myosine : contraction"],""),
+  W("Quelles sont les conditions du relâchement ?","L'influx s'arrête : l'acétylcholinestérase détruit l'ACh dans la fente. Des pompes calciques (ATP) renvoient le Ca²⁺ dans le réticulum : la tropomyosine recache les sites. Il faut aussi de l'ATP pour décrocher les têtes de myosine.",["Acétylcholinestérase","Pompes à Ca²⁺ (ATP)","ATP pour décrocher les têtes"])),
+N(Q("La fixation de l'ACh sur le sarcolemme…",["Ouvre des canaux sodiques : potentiel de plaque motrice","Ouvre directement les canaux calciques du réticulum","Libère la troponine"],""),
+  E(["Les canaux calciques et sodiques consomment de l'ATP,"," comme les pompes qui renvoient le Ca²⁺ dans le réticulum."],0,"Les canaux sont un transport passif (sans énergie) ; seules les pompes consomment de l'ATP.","")),
+N(Q("Que se passe-t-il quand un ATP se fixe sur la tête de myosine ?",["La tête lâche l'actine","La tête pivote","Le Ca²⁺ est libéré"],""),
+  O("Remets le cycle d'une tête de myosine dans l'ordre.",["La tête (ADP + Pi) se fixe sur l'actine","Pivot : coup de rame, le filament fin glisse","Un ATP se fixe : la tête lâche l'actine","ATP → ADP + Pi : la tête se redresse (armée)"],"Tant qu'il y a du Ca²⁺ et de l'ATP, le cycle recommence."),
+  W("Pourquoi observe-t-on la rigidité cadavérique ?","Sans ATP, la tête de myosine ne peut pas se décrocher de l'actine : elle reste fixée, et le sarcomère est bloqué en position contractée.",["Pas d'ATP","Têtes fixées à l'actine","Sarcomère bloqué"]))
+]};
+
+LV.hs6b={id:"hs6b",t:"Énergie, fibres et nutrition",s:"Histologie · Fiche 6 (4-5)",ic:"🏃",items:[
+"Les 3 voies de l'ATP",
+N(Q("Combien de temps de contraction le stock d'ATP couvre-t-il ?",["2 à 3 secondes","2 à 3 minutes","Une heure"],"Les 3 voies démarrent ensemble ; seule la voie dominante change.")),
+N(A("Relie chaque voie à sa durée et à un exemple.",[["Anaérobie alactique","≈ 10 s : sprint, saut"],["Anaérobie lactique","≈ 1 à 2 min : 400 m"],["Aérobie","Illimitée : marathon"]],""),
+  [T(B_VOIE,"Créatine phosphate + ADP",0,""),T(B_VOIE,"Glucose → lactate",1,""),T(B_VOIE,"Mitochondries, tous les substrats",2,""),T(B_VOIE,"Haltérophile",0,""),T(B_VOIE,"Nageur de 200 m",1,""),T(B_VOIE,"Déchet : le CO₂",2,""),T(B_VOIE,"Créatine kinase",0,""),T(B_VOIE,"La LDH régénère le NAD⁺",1,"")],
+  CAS("Un coureur de fond accélère dans une côte.",Q("Que se passe-t-il ?",["Il peut basculer en anaérobie, puis repasser en aérobie s'il modère son effort","Il reste forcément en aérobie","Il passe en alactique pour toute la course"],"Tout l'art de gérer son effort."))),
+N(Q("La créatine est fabriquée surtout par…",["Le foie, à partir de l'arginine, de la glycine et de la méthionine","Le muscle, à partir du glucose","Le rein, à partir de l'urée"],"Les muscles la captent et en font de la créatine phosphate."),
+  F("Créatine phosphate + ADP ⇄ créatine + ATP : réaction catalysée par la créatine {kinase}.",""),
+  W("Pourquoi dose-t-on la créatinine urinaire ?","Une partie de la créatine s'altère en créatinine, un déchet azoté éliminé par les urines. Elle sert de marqueur de la fonction rénale et de la masse musculaire.",["Créatine → créatinine","Éliminée par les urines","Fonction rénale, masse musculaire"])),
+N(Q("Dans la voie lactique, à quoi sert la LDH ?",["À réduire le pyruvate en lactate pour régénérer le NAD⁺","À fabriquer de l'ATP à partir du lactate","À oxyder les acides gras"],""),
+  C("Combien d'ATP la glycolyse anaérobie donne-t-elle à partir d'un glucose-6-phosphate issu du glycogène ?",3,"Contre 2 à partir du glucose sanguin : on évite la 1ʳᵉ étape, qui consomme 1 ATP."),
+  W("Le lactate est-il un simple déchet ?","Non. L'acide lactique se dissocie en lactate et H⁺, ce qui acidifie la cellule et ralentit les enzymes de la glycolyse (fatigue). Mais le lactate est récupéré par le foie, qui en refait du glucose (néoglucogenèse, cycle de Cori).",["Lactate + H⁺ : acidification","Fatigue","Recyclé par le foie (Cori)"])),
+N(Q("Dans la voie aérobie, l'accepteur final d'électrons est…",["L'O₂","Le CO₂","Le pyruvate"],"Lente à démarrer, mais durable et très rentable."),
+  F("Chaîne respiratoire (valeurs du livre) : 1 NADH → {3} ATP, 1 FADH₂ → {2} ATP.","")),
+"L'effort prolongé",
+N(A("Relie chaque source à ce qu'elle fournit pendant un effort prolongé.",[["Foie","Glucose (glycogénolyse puis néoglucogenèse)"],["Tissu adipeux","Acides gras, portés par l'albumine"],["Foie, après ≈ 1 h","Corps cétoniques"],["Muscles (protéolyse)","Acides aminés pour la néoglucogenèse"]],"Le glucose vient d'abord des réserves du myocyte."),
+  E(["Pendant un effort prolongé, les acides gras viennent surtout"," des triglycérides du myocyte."],1,"Ils viennent surtout de la lipolyse du tissu adipeux.",""),
+  W("Pourquoi une collation pendant un effort long est-elle utile ?","Elle apporte du glucose et épargne les réserves : le glycogène du muscle et du foie, et limite le recours aux acides aminés pour la néoglucogenèse.",["Apporte du glucose","Épargne le glycogène","Limite la protéolyse"])),
+"Types de fibres et nutrition",
+N(A("Relie chaque type de fibre à sa résistance à la fatigue.",[["Type I","Très résistantes"],["Type IIa","Résistance moyenne"],["Type IIx","Se fatiguent vite"]],"On les appelle parfois IIb : c'est le nom utilisé chez l'animal."),
+  [T(B_FIBM,"Lentes, riches en mitochondries et myoglobine",0,""),T(B_FIBM,"Rapides, anaérobies, riches en glycogène",2,""),T(B_FIBM,"Intermédiaires (natation)",1,""),T(B_FIBM,"Posture, course de fond",0,""),T(B_FIBM,"Sprint, haltérophilie",2,""),T(B_FIBM,"Fibres « rouges »",0,""),T(B_FIBM,"Fibres « blanches »",2,"")],
+  E(["L'entraînement en résistance augmente"," le nombre de fibres musculaires."],1,"Il les fait grossir (hypertrophie : plus de myofibrilles), surtout les fibres de type II ; leur nombre ne change pas.","")),
+N(A("Relie chaque nutriment à son rôle musculaire.",[["Leucine","Stimule la synthèse protéique musculaire"],["Glucides","Énergie de l'effort intense, glycogène"],["Fer","Transport (Hb) et réserve (myoglobine) d'O₂"],["Calcium, magnésium","Contraction et relâchement"],["Vitamine D","Fonction musculaire"]],"Vitamines B : énergie et synthèse protéique. Antioxydants : radicaux libres de l'effort."),
+  S("Cite un acide aminé à chaîne ramifiée.",["leucine","isoleucine","valine"],""),
+  CAS("Une coureuse se plaint de fatigue et d'une baisse de performance.",Q("Quelle carence vérifier en priorité ?",["En fer : transport et réserve de l'O₂","En vitamine A","En sodium"],"")))
+]};
+
+/* ---------- FICHE 7 · SANG, FER ET LYMPHE ---------- */
+LV.hs7a={id:"hs7a",t:"Le sang et ses cellules",s:"Histologie · Fiche 7 (1-2)",ic:"🩸",items:[
+"La composition du sang",
+N(Q("Le sang représente…",["8 % de la masse corporelle, soit ≈ 5 L chez l'adulte","20 % de la masse corporelle","2 % de la masse corporelle"],"Un tissu conjonctif liquide."),
+  A("Relie chaque rôle du sang à un exemple.",[["Transport","Gaz, nutriments, hormones, déchets"],["Régulation","pH, équilibre osmotique, chaleur"],["Défense","Globules blancs, anticorps"],["Hémostase","Plaquettes, fibrinogène"]],"")),
+N(A("Plasma ou sérum ?",[["Plasma","Sang avec anticoagulant, centrifugé : garde le fibrinogène"],["Sérum","Sang coagulé, centrifugé : sans fibrinogène ni facteurs"]],""),
+  E(["Le sérum, c'est le plasma"," avec le fibrinogène en plus."],1,"Sérum = plasma − fibrinogène − facteurs de coagulation, consommés par le caillot.","")),
+N(Q("L'hématocrite, c'est…",["Le volume des hématies divisé par le volume total de sang","Le nombre de leucocytes","La quantité d'hémoglobine"],"Normal : 40 à 50 % (un peu plus bas chez la femme)."),
+  [L("Légende le tube de sang centrifugé.",SVG_TUBE,["Plasma","Couche leuco-plaquettaire","Hématies"],["Sérum"],"Les hématies, les plus denses, tombent au fond."),C("10 mL de sang centrifugé donnent 4,5 mL d'hématies. Quel est l'hématocrite ?",45,"4,5 / 10 = 45 %.","%",0.5)],
+  [T(B_HT,"Déshydratation",0,""),T(B_HT,"Polyglobulie",0,""),T(B_HT,"Anémie",1,""),T(B_HT,"Hémodilution",1,"Trop d'eau dans le sang.")]),
+N(A("Relie chaque constituant du plasma à son rôle.",[["Protéines","Pression oncotique, transport, défense"],["Na⁺ / Cl⁻","Volume d'eau, pression osmotique"],["K⁺","Contraction du cœur, influx nerveux"],["HCO₃⁻","Tampon du pH"]],""),
+  F("Le plasma contient ≈ {90} % d'eau et {65} à 80 g/L de protéines.","")),
+N(A("Relie chaque protéine plasmatique à son rôle.",[["Albumine","Pression oncotique, transporteur non spécifique"],["Globulines","Transport spécifique, anticorps, complément"],["Fibrinogène","Devient la fibrine du caillot"],["Lipoprotéines","Transport des lipides et du cholestérol"]],""),
+  [F("L'albumine représente ≈ {60} % des protéines plasmatiques, soit {35} à 50 g/L.",""),S("Quelle globuline transporte le fer ?",["transferrine"],"")],
+  W("Pourquoi une hypoalbuminémie donne-t-elle des œdèmes ?","L'albumine assure la pression oncotique : elle retient l'eau dans les vaisseaux. Sans elle, l'eau fuit hors des capillaires et s'accumule dans le liquide interstitiel (exemple du kwashiorkor).",["Albumine = pression oncotique","L'eau fuit des capillaires","Œdème"])),
+N(A("Relie chaque élément figuré à sa numération.",[["Hématies","4 à 5,5 millions/mm³"],["Leucocytes","4 000 à 10 000/mm³"],["Plaquettes","150 000 à 400 000/mm³"]],"Tous viennent de la moelle osseuse rouge."),
+  A("Relie chaque élément figuré à sa durée de vie.",[["Hématies","120 jours"],["Plaquettes","8 à 12 jours"],["Leucocytes","Quelques heures à plusieurs jours (années pour certains lymphocytes)"]],"")),
+"Les hématies",
+N(Q("L'hématie est…",["Un disque biconcave, sans noyau ni mitochondries, rempli d'hémoglobine","Une cellule à noyau lobé","Un fragment de mégacaryocyte"],"≈ 7,5 µm ; sa membrane porte les antigènes des groupes sanguins."),
+  W("En quoi la structure de l'hématie est-elle adaptée à sa fonction ?","Sa forme biconcave et sa membrane élastique la rendent très déformable : elle passe dans les petits capillaires, et la forme augmente la surface d'échange. Sans noyau, elle a plus de place pour l'hémoglobine (≈ 1/3 de son contenu).",["Déformable : petits capillaires","Surface d'échange ↑","Pas de noyau : plus d'Hb"]),
+  W("Comment l'hématie produit-elle son ATP ?","Sans mitochondries, l'ATP vient uniquement de la glycolyse (2 ATP par glucose) : elle est glucodépendante. Le NAD⁺ est régénéré par la fermentation lactique (pyruvate → lactate), même en présence d'O₂ : c'est l'absence de mitochondries qui l'impose. Son ATP sert surtout aux pompes Na⁺/K⁺.",["Glycolyse seule","Lactate même avec O₂","Pompes Na⁺/K⁺"])),
+N(Q("Une hémoglobine adulte (HbA) est formée de…",["2 globines α + 2 β et 4 hèmes, chacun avec 1 Fe²⁺","1 globine et 1 hème","4 globines α"],"Chez le fœtus : 2 α + 2 γ (HbF)."),
+  C("Combien de molécules d'O₂ une hémoglobine peut-elle porter ?",4,"1 Fe fixe 1 O₂."),
+  [A("Relie chaque forme de transport du CO₂ à sa part.",[["Bicarbonate","≈ 70 %"],["Fixé sur la globine","≈ 20 %"],["Dissous","Le reste"]],""),F("Hémoglobine normale : {13} à 17 g/dL chez l'homme, {12} à 16 g/dL chez la femme.","")]),
+N(Q("Pourquoi l'hématie ne vit-elle que 120 jours ?",["Sans noyau, elle ne peut ni se diviser ni renouveler ses enzymes","Elle est détruite par l'insuline","Elle manque de fer"],""),
+  O("Remets le vieillissement de l'hématie dans l'ordre.",["Pas de noyau : enzymes non renouvelées","Glycolyse ↓, ATP ↓","Pompes Na⁺/K⁺ moins efficaces","Le Na⁺ s'accumule, l'eau entre","Hématie sphérique et rigide","Éliminée par les macrophages de la rate et du foie"],"")),
+"Leucocytes",
+N(A("Relie chaque leucocyte à son rôle.",[["Neutrophiles","Phagocytose des bactéries, les premiers sur place"],["Éosinophiles","Parasites, allergie"],["Basophiles","Libèrent l'histamine"],["Lymphocytes","Immunité spécifique"],["Monocytes","Deviennent des macrophages dans les tissus"]],"Neutrophiles : 40-75 % des leucocytes."),
+  [T(B_GR,"Neutrophile",0,""),T(B_GR,"Éosinophile",0,""),T(B_GR,"Basophile",0,""),T(B_GR,"Lymphocyte",1,""),T(B_GR,"Monocyte",1,"")]),
+N(Q("La diapédèse, c'est…",["Le passage d'un leucocyte entre deux cellules endothéliales, du sang vers les tissus","La division des hématies","La formation du caillot"],"Hématies et plaquettes ne le peuvent pas."),
+  O("Remets la diapédèse dans l'ordre.",["Le leucocyte ralentit et adhère à la paroi","Il se déforme et passe entre deux cellules","Il migre vers l'infection","Phagocytose des bactéries"],""),
+  Q("D'où vient le nom « acidophile » des éosinophiles ?",["De la coloration : ils se colorent avec un colorant acide, l'éosine","De leur vie en milieu acide","De leur rôle dans l'estomac"],""))
+]};
+
+LV.hs7b={id:"hs7b",t:"Hématopoïèse et hémoglobine",s:"Histologie · Fiche 7 (3-4)",ic:"🌱",items:[
+"L'hématopoïèse",
+N(Q("Chez l'adulte, l'hématopoïèse a lieu…",["Dans la moelle osseuse rouge (sternum, hanches, vertèbres, côtes…)","Dans la rate","Dans le foie"],"≈ 200 milliards d'hématies par jour."),
+  A("Pluripotente ou totipotente ?",[["Cellule pluripotente","Cellule souche hématopoïétique : toutes les cellules du sang"],["Cellule totipotente","Cellule embryonnaire : tous les types de cellules du corps"]],"La CSH s'autorenouvelle.")),
+N([T(B_LIG,"Hématies",0,""),T(B_LIG,"Plaquettes",0,""),T(B_LIG,"Granulocytes",0,""),T(B_LIG,"Monocytes",0,""),T(B_LIG,"Lymphocytes B",1,""),T(B_LIG,"Lymphocytes T",1,"")],
+  [A("Où mûrissent les lymphocytes ?",[["Lymphocytes B","Moelle osseuse (B comme bone marrow)"],["Lymphocytes T","Thymus"]],""),O("Remets les étapes de l'hématopoïèse dans l'ordre.",["Cellule souche hématopoïétique","Progéniteur multipotent (myéloïde ou lymphoïde)","Progéniteur engagé dans une seule lignée","Cellules matures dans le sang"],"")]),
+N(Q("Le réticulocyte est…",["Une jeune hématie sans noyau, avec des restes de ribosomes en réseau","Un globule blanc","Une cellule souche"],"Il devient une hématie en ≈ 24 h de circulation."),
+  O("Remets l'érythropoïèse dans l'ordre.",["Proérythroblaste","Érythroblaste basophile","Érythroblaste polychromatophile","Érythroblaste acidophile","Réticulocyte","Hématie"],"≈ 5 à 7 jours dans la moelle."),
+  W("Pourquoi le noyau est-il expulsé pendant l'érythropoïèse ?","La biosynthèse d'hémoglobine est si intense qu'elle s'accumule dans le cytosol jusqu'à provoquer l'expulsion du noyau (énucléation). Les organites, dont les mitochondries, sont détruits.",["Hb accumulée","Énucléation","Organites détruits"])),
+N(Q("Un taux de réticulocytes qui monte après un traitement par fer signifie…",["Que la moelle répond","Que la carence s'aggrave","Une leucémie"],""),
+  F("Le taux de réticulocytes est normalement de {1} à 2 % des hématies.",""),
+  CAS("Une patiente anémique a un taux de réticulocytes bas.",Q("Qu'en déduire ?",["La moelle ne produit pas assez (carence, maladie de la moelle)","La moelle répond bien","Elle saigne et la moelle compense"],""))),
+N(Q("L'EPO est sécrétée par…",["Le rein, quand l'O₂ du sang baisse","Le foie","La moelle osseuse"],""),
+  O("Remets la régulation par l'EPO dans l'ordre.",["O₂ ↓ dans le sang","Le rein sécrète l'EPO","La moelle accélère l'érythropoïèse","Hématies ↑ : plus d'O₂ transporté","Le rein freine l'EPO"],"Rétrocontrôle."),
+  [W("Pourquoi l'EPO utilisée comme dopant est-elle dangereuse ?","Elle augmente le nombre d'hématies et le transport d'O₂ vers les muscles, mais rend le sang plus visqueux : risque d'accident cardiovasculaire.",["Hématies ↑","Sang plus visqueux","Accident cardiovasculaire"]),A("Relie chaque matériau à son rôle dans la fabrication du sang.",[["Fer","Hémoglobine"],["Vitamines B9 et B12","Division des cellules"]],"Aussi : protéines, vitamine B6, cuivre.")]),
+N(A("Relie chaque carence à la taille des hématies.",[["Carence en fer","Petites hématies (microcytaires)"],["Carence en B9 ou B12","Grosses hématies"]],"Le VGM se calcule avec l'hématocrite et le nombre d'hématies.")),
+N(Q("Dans les tissus, le monocyte devient…",["Un macrophage","Un lymphocyte","Une plaquette"],""),
+  O("Remets la maturation d'un granulocyte dans l'ordre.",["Myéloblaste","Promyélocyte","Myélocyte","Métamyélocyte","Granulocyte"],"Les granules spécifiques apparaissent au stade myélocyte.")),
+"Synthèse et dégradation de l'hémoglobine",
+N(Q("Où l'hémoglobine est-elle fabriquée ?",["Dans les érythroblastes : globines sur les ribosomes, hèmes (porphyrine + Fe²⁺)","Dans les hématies matures","Dans le foie"],"L'étape finale de l'hème se fait dans la mitochondrie de l'érythroblaste.")),
+N(A("Relie chaque partie de l'hémoglobine à son devenir.",[["Globine","Acides aminés réutilisés"],["Fer","Réutilisé par la moelle ou stocké (ferritine)"],["Hème","Biliverdine puis bilirubine"]],"Dégradation par les macrophages, surtout dans la rate."),
+  O("Remets le trajet de la bilirubine dans l'ordre.",["Bilirubine libre liée à l'albumine dans le sang","Conjugaison dans le foie","Bile, puis intestin","Urobilinogène (bactéries)","Stercobiline : selles brunes"],"Une partie est réabsorbée et éliminée par le rein (urobiline)."),
+  [W("Pourquoi la bilirubine libre voyage-t-elle liée à l'albumine ?","Elle est insoluble dans l'eau : l'albumine la transporte jusqu'au foie, où les hépatocytes la conjuguent pour la rendre soluble et l'éliminer dans la bile.",["Insoluble","Transport par l'albumine","Conjuguée par le foie"]),CAS("Un patient a la peau et le blanc des yeux jaunes.",Q("Quel est ce signe ?",["Un ictère : la bilirubine s'accumule dans le sang","Une anémie","Une carence en vitamine A"],""))]),
+N(A("Relie chaque pigment à sa couleur.",[["Stercobiline","Brune (selles)"],["Urobiline","Jaune (urines)"],["Biliverdine","Verte"]],""))
+]};
+
+LV.hs7c={id:"hs7c",t:"Le fer et la lymphe",s:"Histologie · Fiche 7 (4-5)",ic:"🧲",items:[
+"Le fer",
+N(A("Relie chaque rôle du fer à un exemple.",[["Transport de l'O₂","Hémoglobine"],["Réserve d'O₂ pour l'effort","Myoglobine"],["Production d'ATP","Cytochromes de la chaîne respiratoire"],["Défense contre les radicaux libres","Catalase, peroxydases"]],""),
+  A("Relie chaque réserve de fer à sa quantité chez l'adulte.",[["Hémoglobine","≈ 2,5 g (≈ 65 %)"],["Réserves (foie, rate, moelle)","≈ 1 g"],["Myoglobine","≈ 0,3 g"],["Transferrine","3-4 mg seulement"]],"Au total : 3 à 4 g."),
+  W("Pourquoi dit-on que le fer circule en circuit presque fermé ?","Chaque jour, la moelle utilise 20-25 mg de fer, venus presque entièrement du recyclage des hématies par les macrophages. On ne perd que 1-2 mg/j (desquamation, règles), et l'intestin en absorbe autant. Le corps ne sait pas éliminer un excès : tout se règle à l'absorption.",["Recyclage des hématies","Pertes 1-2 mg/j = absorption","Pas d'élimination : réglage à l'absorption"])),
+N(Q("Où le fer est-il surtout absorbé ?",["Dans le duodénum","Dans le côlon","Dans l'estomac"],"Seulement ≈ 10 % du fer apporté (13-18 mg/j)."),
+  C("L'alimentation apporte 15 mg de fer par jour, dont ≈ 10 % absorbés. Combien de mg ?",1.5,"15 × 0,10 = 1,5 mg.","mg",0.1)),
+N(A("Fer héminique ou non héminique ?",[["Fer héminique","Viande, boudin, poisson : ≈ 25 % absorbé"],["Fer non héminique","Légumineuses, céréales, œufs : moins de 5-10 % absorbé"]],""),
+  [T(B_FERA,"Vitamine C",0,""),T(B_FERA,"Thé, café (tanins)",1,""),T(B_FERA,"Phytates",1,""),T(B_FERA,"Viande dans le même repas",0,""),T(B_FERA,"Calcium",1,"")],
+  CAS("Une patiente végétarienne a une ferritine basse.",W("Quels conseils pour améliorer son absorption du fer ?","Son fer est non héminique (légumineuses, céréales, œufs), peu absorbé. Associer à chaque repas une source de vitamine C (fruits, crudités) ; éloigner thé et café des repas ; tenir compte des phytates (céréales complètes, légumineuses) et du calcium, qui freinent l'absorption.",["Vitamine C au repas","Thé et café à distance","Phytates et calcium freinent"]))),
+N(A("Relie chaque protéine du fer à son rôle.",[["DMT1","Fait entrer le Fe²⁺ dans l'entérocyte"],["Ferroportine","Fait sortir le fer vers le sang"],["Transferrine","Transporte le fer dans le sang"],["Ferritine","Stocke le fer"]],""),
+  L("Légende l'absorption du fer.",SVG_FER,["Fer héminique","Fer non héminique (Fe³⁺)","DMT1","Ferritine","Ferroportine","Transferrine"],["Hepcidine","Hémosidérine"],"L'hème entre entier ; le Fe³⁺ doit être réduit en Fe²⁺."),
+  E(["Le fer non héminique, sous forme Fe²⁺,"," est absorbé tel quel par l'entérocyte."],0,"Il est sous forme Fe³⁺ et doit être réduit en Fe²⁺ (aidé par la vitamine C) pour passer par DMT1.","")),
+N(Q("Une ferritine sérique basse (souvent < 30 µg/L) signifie…",["Des réserves de fer épuisées : premier signe d'une carence","Un excès de fer","Une inflammation"],"Attention : l'inflammation l'augmente et peut masquer une carence."),
+  F("Quand la ferritine est saturée, le fer s'accumule sous forme d'{hémosidérine|hemosiderine}.",""),
+  W("Pourquoi stocke-t-on le fer dans la ferritine plutôt que sous forme libre ?","Le fer libre produirait des radicaux libres : la ferritine le garde sous forme ferrique (Fe³⁺), non toxique, et le libère quand la moelle en a besoin.",["Fer libre = radicaux libres","Ferritine : Fe³⁺ non toxique","Libéré selon les besoins"])),
+N(Q("L'hepcidine…",["Se fixe sur la ferroportine et la fait détruire : moins de fer entre dans le sang","Transporte le fer","Stocke le fer"],"Fabriquée surtout par le foie."),
+  O("Remets la réponse à un excès de fer dans l'ordre.",["Fer ↑ (ou inflammation)","Le foie sécrète plus d'hepcidine","Ferroportine ↓ : absorption ↓, les macrophages gardent le fer","Fer du sang ↓ : retour à la normale"],""),
+  [CAS("Un patient atteint d'une maladie inflammatoire chronique a une anémie, mais des réserves de fer pleines.",W("Pourquoi le fer par la bouche est-il peu efficace ?","L'inflammation augmente l'hepcidine, qui détruit la ferroportine : le fer reste bloqué dans les macrophages et l'intestin, même si les réserves sont pleines. C'est l'anémie inflammatoire.",["Inflammation → hepcidine ↑","Ferroportine détruite","Fer bloqué"])),Q("Une hepcidine trop basse provoque…",["Une absorption excessive de fer (hémochromatose)","Une anémie","Un ictère"],"")]),
+N(A("Relie chaque profil à ses besoins en fer (ANSES).",[["Homme, femme ménopausée","≈ 11 mg/j"],["Femme aux règles abondantes","Jusqu'à 16 mg/j"]],"Carence : anémie microcytaire, fatigue, essoufflement.")),
+"Le système lymphatique",
+N(Q("Le système lymphatique est…",["Un circuit ouvert, à sens unique, sans pompe","Un circuit fermé avec le cœur comme pompe","Un circuit à double sens"],"Débit lent, ≈ 100 mL/h."),
+  O("Remets le trajet de la lymphe dans l'ordre.",["Liquide interstitiel","Capillaires lymphatiques en cul-de-sac","Vaisseaux à valvules","Ganglions","Canal thoracique","Veines subclavières"],""),
+  W("Pourquoi les capillaires lymphatiques laissent-ils entrer protéines et microbes ?","Leur paroi est faite de cellules endothéliales qui se chevauchent : elles s'écartent sous la pression du liquide, ce qui laisse entrer l'eau, les protéines et même les microbes.",["Cellules qui se chevauchent","S'écartent sous la pression","Très perméables"])),
+N(A("Voie sanguine ou lymphatique ?",[["Capillaires sanguins → veine porte","Glucose, acides aminés, vitamines B et C"],["Chylifère → lymphe","Chylomicrons : acides gras longs, vitamines A, D, E, K"]],""),
+  L("Légende la villosité intestinale.",SVG_VILLO,["Entérocytes","Capillaires sanguins","Chylifère","Artériole","Veinule"],["Canal thoracique","Ganglion"],""),
+  [S("Comment s'appelle la lymphe laiteuse après un repas gras ?",["chyle"],""),W("Pourquoi les lipides passent-ils par la lymphe ?","Les graisses digérées sont réemballées dans l'entérocyte en chylomicrons, trop gros pour entrer dans les capillaires sanguins : ils passent dans le chylifère, puis le canal thoracique et le sang, sans passer d'abord par le foie.",["Chylomicrons trop gros","Chylifère → canal thoracique","Évitent le foie au 1er passage"])]),
+N(A("Relie chaque organe lymphoïde à son rôle.",[["Moelle osseuse rouge","Fabrique les cellules du sang, maturation des LB"],["Thymus","Maturation et sélection des LT"],["Ganglions","Filtrent la lymphe"],["Rate","Filtre le sang, élimine les hématies vieillies"],["Amygdales, plaques de Peyer","Barrière à l'entrée des microbes"]],"Seuls 10 à 15 % des LT réussissent la sélection du thymus."),
+  [T(B_LYM,"Thymus",0,""),T(B_LYM,"Moelle osseuse rouge",0,""),T(B_LYM,"Ganglions",1,""),T(B_LYM,"Rate",1,""),T(B_LYM,"Plaques de Peyer",1,"")]),
+N(A("Relie chaque rôle du système lymphatique à son explication.",[["Drainage","Rend au sang les 2 L/j de surplus et les protéines"],["Défense","Conduit les microbes aux ganglions"],["Transport des lipides","Chylifères : chylomicrons, vitamines A, D, E, K"]],""),
+  E(["La lymphe a la composition du plasma"," et contient autant de protéines que lui."],1,"Elle est pauvre en protéines (≈ 10-20 g/L contre 65-80 g/L), sans hématies ni plaquettes.","")),
+N(A("Rappel immunité : relie chaque lymphocyte à son rôle.",[["LB → plasmocytes","Anticorps (immunité humorale)"],["LT4","Auxiliaires, chefs d'orchestre"],["LT8","Cytotoxiques : tuent les cellules infectées"]],""))
+]};
+
+HIS_STATIONS.splice(HIS_STATIONS.length-1,0,
+ {id:"hliq",icon:"ph",name:"Le Bassin intérieur",sub:"Fiche 5",desc:"Eau et compartiments, osmolarité, pression oncotique, échanges au capillaire, œdèmes, ADH, RAA, bilan hydrique.",levels:[LV.hs5a,LV.hs5b]},
+ {id:"hstr",icon:"chain",name:"La Salle des fibres",sub:"Fiche 6",desc:"Du muscle au sarcomère, plaque motrice, couplage excitation-contraction, 3 voies de l'ATP, types de fibres, nutrition.",levels:[LV.hs6a,LV.hs6b]},
+ {id:"hsang",icon:"cell",name:"Le Fleuve rouge",sub:"Fiche 7",desc:"Plasma et éléments figurés, hématies, leucocytes, hématopoïèse, EPO, bilirubine, fer et hepcidine, lymphe.",levels:[LV.hs7a,LV.hs7b,LV.hs7c]}
+);
 
 /* ===== PALIERS 2 ET 3 DES GLUCIDES (ajoutés aux notions existantes, par numéro) ===== */
 var UP={};
@@ -3924,7 +4216,7 @@ var FAM=[
  {r:"bio",id:"enz",name:"Enzymes et vitamines",sub:"Réaction enzymatique, allostérie, coenzymes",c:"var(--teal)",on:true,tag:"Paliers 1 à 3",g:"key"},
  {r:"bio",id:"meta",name:"Métabolisme intégré",sub:"Acides aminés, urée, glycogène, néoglucogenèse, carrefours, eau et minéraux",c:"var(--ok)",on:true,tag:"Paliers 1 à 3",g:"drop"},
  {r:"cel",id:"cel",name:"Biologie cellulaire",sub:"Cellule, membranes, cycle, ADN, protéines, hémostase, cicatrisation",c:"var(--sky)",on:true,tag:"Fiches 1 à 8",g:"cellg"},
- {r:"cel",id:"his",name:"Histologie",sub:"Épithéliums, conjonctifs, nerveux, muscles, liquides, sang",c:"var(--lilac)",on:true,tag:"Nouveau · fiches 1 à 4",g:"grid"},
+ {r:"cel",id:"his",name:"Histologie",sub:"Épithéliums, conjonctifs, nerveux, muscles, liquides, sang",c:"var(--lilac)",on:true,tag:"Nouveau · fiches 1 à 7",g:"grid"},
  {r:"sys",id:"end",name:"Système endocrinien",sub:"Hormones, pancréas, surrénales, thyroïde, hypophyse",c:"var(--amber)",tag:"Vagues 10-11",g:"gland"},
  {r:"sys",id:"neu",name:"Système neuro-musculaire",sub:"Neurones, influx, synapse, réflexe, contraction",c:"var(--violet)",tag:"Vague 12",g:"neuron"},
  {r:"reg",id:"ada",name:"Adaptations",sub:"Glycémie, exercice physique, stress",c:"var(--coral)",tag:"Vague 13",g:"wave"},
