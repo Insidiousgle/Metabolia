@@ -3068,6 +3068,337 @@ WORLDS.enz={name:"Enzymes et vitamines",eyebrow:"Famille 4 · Enzymes et vitamin
 WORLDS.meta={name:"Métabolisme intégré",eyebrow:"Famille 5 · Métabolisme intégré",title:"Le grand carrefour",sub:"Azote et urée, glycogène, néoglucogenèse, carrefours, eau et minéraux.",stations:META_STATIONS};
 WORLDS.cel={name:"Biologie cellulaire",eyebrow:"Famille 7 · Biologie cellulaire",title:"La cité cellulaire",sub:"Organites, membrane et échanges, cycle cellulaire, réplication et transcription, synthèse des protéines, mutations, hémostase, cicatrisation.",stations:CEL_STATIONS};
 
+/* ================= HISTOLOGIE (1) : épithéliums, conjonctifs, tissu nerveux, muscles lisse et cardiaque (vague 8) ================= */
+var SVG_EPI=(function(){
+ var cells="",mv="";[40,92,144,196,248].forEach(function(x){cells+='<rect x="'+x+'" y="50" width="50" height="90" rx="6" fill="#72c6ff" fill-opacity=".22" stroke="#72c6ff" stroke-width="2"/><ellipse cx="'+(x+25)+'" cy="112" rx="9" ry="12" fill="#ae8dff"/>';for(var k=6;k<50;k+=8)mv+='<line x1="'+(x+k)+'" y1="50" x2="'+(x+k)+'" y2="40" stroke="#72c6ff" stroke-width="2"/>'});
+ var tj="",ds="";[91,143,195,247].forEach(function(x){tj+='<rect x="'+(x-2)+'" y="51" width="4" height="8" fill="#ff6b8a"/>';ds+='<circle cx="'+(x-3)+'" cy="86" r="2.6" fill="#ffb547"/><circle cx="'+(x+3)+'" cy="86" r="2.6" fill="#ffb547"/>'});
+ return '<svg viewBox="0 0 340 230" role="img" aria-label="Schéma général d\'un épithélium de revêtement">'+
+ '<text x="120" y="16" font-size="10" fill="#8f85b3">lumière</text>'+
+ '<rect x="0" y="150" width="340" height="80" fill="#d6a8ff" fill-opacity=".10"/>'+
+ '<path d="M10 178 q20 -10 40 0 t40 0 t40 0 M170 200 q20 -10 40 0 t40 0 M20 212 q20 -8 40 0 t40 0" fill="none" stroke="#d6a8ff" stroke-width="1.5" opacity=".6"/>'+
+ mv+cells+tj+ds+'<rect x="30" y="143" width="280" height="4" fill="#ffb547"/>'+
+ '<ellipse cx="250" cy="190" rx="30" ry="17" fill="none" stroke="#ff8a70" stroke-width="3"/><ellipse cx="250" cy="190" rx="9" ry="5" fill="#ff6b8a"/>'+
+ mk(1,91,55,30,22)+mk(2,250,86,322,70)+mk(3,170,46,200,20)+mk(4,62,137,18,120)+mk(5,40,145,18,166)+mk(6,280,192,322,212)+mk(7,150,205,108,214)+'</svg>';
+})();
+var SVG_NEUR='<svg viewBox="0 0 340 230" role="img" aria-label="Les parties d\'un neurone">'+
+ '<path d="M50 96 L22 70 M32 80 L16 86 M50 126 L22 150 M34 140 L18 134 M62 88 L52 58 M80 88 L92 62 M60 134 L52 162" fill="none" stroke="#d6a8ff" stroke-width="3" stroke-linecap="round"/>'+
+ '<circle cx="70" cy="110" r="26" fill="#d6a8ff" fill-opacity=".85"/><circle cx="68" cy="110" r="9" fill="#ae8dff"/>'+
+ '<path d="M94 100 L118 107 L118 113 L94 120 Z" fill="#d6a8ff" fill-opacity=".85"/>'+
+ '<line x1="118" y1="110" x2="302" y2="110" stroke="#d6a8ff" stroke-width="3"/>'+
+ '<g fill="#ffb547" fill-opacity=".85"><rect x="128" y="101" width="42" height="18" rx="8"/><rect x="180" y="101" width="42" height="18" rx="8"/><rect x="232" y="101" width="42" height="18" rx="8"/></g>'+
+ '<path d="M302 110 L326 90 M302 110 L330 110 M302 110 L326 130" stroke="#d6a8ff" stroke-width="2.5"/><g fill="#55d6cf"><circle cx="326" cy="90" r="4"/><circle cx="330" cy="110" r="4"/><circle cx="326" cy="130" r="4"/></g>'+
+ '<path d="M130 160 L240 160" stroke="#ff6b8a" stroke-width="2"/><path d="M240 155 L250 160 L240 165 Z" fill="#ff6b8a"/>'+
+ mk(1,40,82,20,30)+mk(2,74,128,44,202)+mk(3,108,110,110,44)+mk(4,286,110,280,56)+mk(5,150,103,165,44)+mk(6,175,110,205,202)+mk(7,326,130,318,198)+'</svg>';
+var SVG_PA='<svg viewBox="0 0 340 230" role="img" aria-label="Un potentiel d\'action enregistré dans un axone">'+
+ '<line x1="40" y1="34" x2="40" y2="222" stroke="#8f85b3" stroke-width="1.5"/><line x1="40" y1="222" x2="330" y2="222" stroke="#8f85b3" stroke-width="1.5"/>'+
+ '<text x="10" y="40" font-size="10" fill="#8f85b3">mV</text><text x="28" y="104" font-size="10" fill="#8f85b3">0</text><text x="290" y="216" font-size="10" fill="#8f85b3">temps</text>'+
+ '<line x1="40" y1="100" x2="330" y2="100" stroke="#3d3366" stroke-width="1.5" stroke-dasharray="3 4"/>'+
+ '<line x1="40" y1="171.5" x2="330" y2="171.5" stroke="#ff6b8a" stroke-width="1.5" stroke-dasharray="5 4"/>'+
+ '<path d="M40 191 L100 191 Q105 189 110 171.5 L128 61 Q132 55 136 64 L152 191 Q160 215 175 208 Q200 194 230 191 L330 191" fill="none" stroke="#ffb547" stroke-width="3"/>'+
+ mk(1,119,116,70,60)+mk(2,144,128,200,80)+mk(3,170,209,215,150)+mk(4,262,171.5,292,140)+mk(5,70,191,64,150)+'</svg>';
+var SVG_OS='<svg viewBox="0 0 340 230" role="img" aria-label="Coupe schématique d\'un os long">'+
+ '<rect x="78" y="83" width="184" height="64" rx="4" fill="none" stroke="#55d6cf" stroke-width="2"/>'+
+ '<circle cx="50" cy="115" r="40" fill="#d6a8ff" fill-opacity=".35"/><circle cx="290" cy="115" r="40" fill="#d6a8ff" fill-opacity=".35"/>'+
+ '<rect x="80" y="85" width="180" height="60" fill="#d6a8ff" fill-opacity=".35"/>'+
+ '<rect x="96" y="98" width="148" height="34" rx="12" fill="#ffb547" fill-opacity=".28"/>'+
+ '<g stroke="#d6a8ff" stroke-width="1.6" fill="none" opacity=".9"><circle cx="50" cy="115" r="27" stroke-dasharray="3 3"/><circle cx="290" cy="115" r="27" stroke-dasharray="3 3"/>'+
+ '<path d="M30 100 L60 130 M40 92 L70 120 M28 120 L52 140 M45 95 L35 135 M60 96 L48 138 M270 100 L300 130 M280 92 L310 120 M268 120 L292 140 M285 95 L275 135 M300 96 L288 138"/></g>'+
+ '<path d="M18 88 A40 40 0 0 0 18 142" fill="none" stroke="#72c6ff" stroke-width="6" stroke-linecap="round"/>'+
+ '<path d="M80 168 L80 174 L260 174 L260 168 M250 62 L250 56 L330 56 L330 62" fill="none" stroke="#b4a9d2" stroke-width="2"/>'+
+ mk(1,290,56,290,20)+mk(2,170,174,170,206)+mk(3,12,115,22,40)+mk(4,130,91,110,40)+mk(5,50,120,40,200)+mk(6,200,115,230,40)+mk(7,232,147,270,206)+'</svg>';
+var SVG_COEUR='<svg viewBox="0 0 340 230" role="img" aria-label="Le trajet de l\'influx électrique dans le cœur">'+
+ '<path d="M60 95 Q60 30 120 30 Q165 30 168 60 Q171 30 220 30 Q280 30 280 95 Z" fill="#ff8a70" fill-opacity=".15" stroke="#ff8a70" stroke-width="2"/>'+
+ '<path d="M60 100 L280 100 Q280 150 170 215 Q60 150 60 100 Z" fill="#ff8a70" fill-opacity=".25" stroke="#ff8a70" stroke-width="2"/>'+
+ '<line x1="170" y1="100" x2="170" y2="205" stroke="#ff8a70" stroke-width="2" opacity=".5"/>'+
+ '<circle cx="100" cy="46" r="7" fill="#ffb547"/><circle cx="164" cy="96" r="6" fill="#ffb547"/>'+
+ '<path d="M164 102 L168 132 M168 132 L150 185 M168 132 L186 185" fill="none" stroke="#ffb547" stroke-width="3.5" stroke-linecap="round"/>'+
+ '<path d="M150 185 Q110 190 86 150 M186 185 Q230 190 254 150" fill="none" stroke="#ffb547" stroke-width="2" stroke-dasharray="2 3"/>'+
+ '<path d="M106 50 Q130 70 158 92" fill="none" stroke="#ffb547" stroke-width="1.5" stroke-dasharray="2 3"/>'+
+ mk(1,100,46,30,30)+mk(2,164,96,310,84)+mk(3,167,122,310,130)+mk(4,94,160,30,172)+mk(5,236,58,310,32)+mk(6,230,150,300,198)+'</svg>';
+
+var B_HFOR=[["Pavimenteux",""],["Cubique",""],["Prismatique",""],["Transitionnel",""]];
+var B_EPI=[["Simple pavimenteux",""],["Simple cubique",""],["Simple prismatique",""],["Pseudo-stratifié cilié",""],["Stratifié pavimenteux",""],["Transitionnel",""]];
+var B_CRINE=[["Exocrine",""],["Endocrine",""],["Amphicrine",""]];
+var B_MOD=[["Mérocrine",""],["Apocrine",""],["Holocrine",""]];
+var B_NAT=[["Peptide",""],["Stéroïde",""],["Dérivé d'acides aminés",""]];
+var B_CE=[["Conjonctif",""],["Épithélial",""]];
+var B_BC=[["-blaste",""],["-cyte",""]];
+var B_AD=[["Adipocyte blanc",""],["Adipocyte brun",""]];
+var B_OREX=[["Anorexigène","coupe la faim"],["Orexigène","donne faim"]];
+var B_OS=[["Os compact",""],["Os spongieux",""]];
+var B_CA=[["Hypercalcémiante",""],["Hypocalcémiante",""]];
+var B_SN=[["SNC",""],["SNP",""]];
+var B_SEUIL=[["Pas de PA",""],["PA",""]];
+var B_SNA=[["Orthosympathique",""],["Parasympathique",""]];
+var B_MUS=[["Strié squelettique",""],["Lisse",""],["Cardiaque",""]];
+
+/* ---------- FICHE 1 · TISSUS ÉPITHÉLIAUX ---------- */
+LV.hs1a={id:"hs1a",t:"Généralités et revêtements",s:"Histologie · Fiche 1 (1-2)",ic:"🧱",items:[
+"Généralités",
+N(Q("Les 4 tissus fondamentaux sont…",["Épithélial, conjonctif, musculaire, nerveux","Épithélial, osseux, sanguin, nerveux","Conjonctif, adipeux, musculaire, glandulaire"],"Un tissu = des cellules différenciées, issues d'une même cellule souche, organisées de façon reconnaissable."),
+  A("Relie chaque fonction épithéliale à un exemple.",[["Protection","Épiderme"],["Absorption","Épithélium intestinal"],["Sécrétion","Épithélium de l'estomac, glandes"],["Mouvement","Épithélium respiratoire cilié"],["Sensorielle","Cellules olfactives"]],"")),
+N(A("Relie chaque caractéristique des épithéliums à son explication.",[["Lame basale","Surface d'adhésion, sépare l'épithélium du conjonctif"],["Cohésion","Cellules soudées par des jonctions"],["Polarité","Pôle apical côté lumière, pôle basal côté lame basale"],["Avasculaire","Nourri par le tissu conjonctif en dessous"],["Renouvellement","Mitoses dans la couche germinative"]],""),
+  L("Légende l'épithélium de revêtement.",SVG_EPI,["Jonction serrée","Desmosome","Pôle apical","Pôle basal","Lame basale","Capillaire sanguin","Tissu conjonctif (chorion)"],["Canal excréteur","Kératine"],"Jonction serrée = étanchéité ; desmosome = cohésion."),
+  W("Comment un épithélium, sans vaisseaux, est-il nourri ?","Les vaisseaux restent dans le tissu conjonctif sous-jacent (le chorion) : nutriments et O₂ diffusent à travers la lame basale jusqu'aux cellules, et les déchets repartent par le même chemin. Plus une cellule est loin de la lame basale, moins elle est bien nourrie.",["Vaisseaux dans le conjonctif","Diffusion à travers la lame basale"])),
+N(Q("La lame basale est visible…",["Seulement en microscopie électronique","À l'œil nu","Au microscope optique, sans coloration"],"Elle existe aussi autour des adipocytes et des myocytes."),
+  E(["Les épithéliums sont avasculaires"," et ne sont jamais innervés."],1,"Ils peuvent être innervés (neurorécepteurs, cellules olfactives).","")),
+N(Q("Une muqueuse, c'est…",["Un épithélium de revêtement + une lame basale + un tissu conjonctif (le chorion)","Un épithélium seul","Une glande endocrine"],"L'épithélium est tapissé de mucus."),
+  F("Le tissu conjonctif situé sous l'épithélium d'une muqueuse s'appelle le {chorion}.","")),
+"Classer un épithélium de revêtement",
+N([T(B_HFOR,"Cellules plus larges que hautes",0,""),T(B_HFOR,"Cellules aussi hautes que larges",1,""),T(B_HFOR,"Cellules plus hautes que larges",2,""),T(B_HFOR,"Forme variable",3,"")],
+  A("Relie chaque forme à un exemple.",[["Pavimenteux","Endothélium, alvéoles"],["Cubique","Canaux excréteurs, tubules rénaux"],["Prismatique","Estomac, intestin"],["Transitionnel","Vessie (urothélium)"]],"")),
+N(Q("Dans un épithélium pseudo-stratifié…",["Toutes les cellules touchent la lame basale, mais seules certaines atteignent la lumière","Il y a plusieurs couches superposées","Il n'y a qu'une couche de cellules aplaties"],"Les noyaux à des hauteurs différentes donnent l'illusion de plusieurs couches."),
+  S("Cite un organe tapissé d'un épithélium pseudo-stratifié cilié.",["trachee","trachée","bronches","bronche"],""),
+  E(["Dans un épithélium stratifié pavimenteux,"," toutes les cellules sont aplaties,"," de la base jusqu'à la surface."],1,"On nomme la forme d'après les cellules de surface : les cellules basales sont cubiques.","")),
+N(A("Relie chaque spécialisation apicale à son rôle.",[["Microvillosités","Absorption (entérocyte)"],["Stéréocils","Absorption, sécrétion (voies génitales masculines)"],["Cils","Déplacent le mucus (trachée)"],["Kératinisation","Protection, imperméabilité (épiderme)"]],""),
+  F("On nomme un épithélium par le {nombre} de couches, puis la {forme} des cellules.","")),
+"Quatre exemples à connaître",
+N(Q("Pourquoi l'épithélium simple pavimenteux favorise-t-il les échanges ?",["Sa paroi est très fine","Il est très épais","Il est kératinisé"],"Capillaires, alvéoles, anse de Henlé."),
+  F("Les capillaires mesurent environ une {dizaine} de µm de diamètre ; leur paroi se résume à l'{endothélium|endothelium}.",""),
+  W("Pourquoi parle-t-on d'endothélium et non d'épithélium pour le système cardiovasculaire ?","Ce tissu est au contact du sang ou de la lymphe, considérés en physiologie comme le milieu intérieur : d'où le préfixe endo-.",["Contact du sang ou de la lymphe","Milieu intérieur → endo-"])),
+N(A("Relie chaque endothélium fenêtré à son organe.",[["Capillaires sinusoïdes","Foie"],["Capillaires glomérulaires","Rein"]],"Poreux : les échanges augmentent encore.")),
+N(Q("Un épithélium simple cubique borde…",["Les canaux pancréatiques et biliaires, les tubes contournés du néphron","L'œsophage","Les alvéoles"],"La forme cubique donne une forte adhésion entre cellules : le canal est étanche."),
+  E(["L'épithélium simple cubique des canaux"," favorise les échanges grâce à sa finesse."],1,"Il assure l'étanchéité du canal grâce à la forte adhésion entre cellules cubiques.","")),
+N(A("Estomac ou intestin grêle ?",[["Estomac","Cellules qui sécrètent du mucus contre l'acidité"],["Intestin grêle","Entérocytes à microvillosités : absorption"]],"Deux épithéliums simples prismatiques.")),
+N(A("Kératinisé ou non kératinisé ?",[["Kératinisé","Peau (épiderme) : imperméable"],["Non kératinisé","Bouche, œsophage, canal anal, vagin"]],""),
+  O("Remets la vie d'une cellule d'épithélium stratifié pavimenteux dans l'ordre.",["Mitose dans la couche germinative","Remontée vers la lumière","Aplatissement","Mort, faute d'être bien nourrie","Desquamation"],""),
+  W("Pourquoi les cellules de surface d'un épithélium stratifié desquament-elles ?","L'épithélium n'est pas vascularisé : en remontant loin de la lame basale et du conjonctif qui nourrit, les cellules sont mal nourries, meurent et se détachent. Les cellules germinatives de la base les remplacent par mitose.",["Pas de vaisseaux","Cellules de surface mal nourries","Remplacées depuis la couche germinative"])),
+N(A("Relie chaque épithélium à la fonction que sa structure favorise.",[["Simple pavimenteux","Échanges"],["Simple cubique","Étanchéité des canaux"],["Stratifié pavimenteux","Protection"],["Transitionnel","S'étire quand la vessie se remplit"],["Pseudo-stratifié cilié","Déplacement du mucus"]],""),
+  [T(B_EPI,"Alvéoles pulmonaires",0,""),T(B_EPI,"Canaux biliaires",1,""),T(B_EPI,"Intestin grêle",2,""),T(B_EPI,"Bronches",3,""),T(B_EPI,"Œsophage",4,""),T(B_EPI,"Vessie",5,"")],
+  CAS("Au microscope : plusieurs couches, cellules de surface aplaties, sans kératine, dans un conduit digestif.",S("Nomme cet épithélium.",["stratifie pavimenteux non keratinise","epithelium stratifie pavimenteux non keratinise","stratifie pavimenteux"],"Ex. œsophage.")))
+]};
+
+LV.hs1b={id:"hs1b",t:"Les épithéliums glandulaires",s:"Histologie · Fiche 1 (3-4)",ic:"💧",items:[
+"Les glandes exocrines",
+N([T(B_CRINE,"Sueur",0,""),T(B_CRINE,"Insuline",1,""),T(B_CRINE,"Pancréas entier",2,""),T(B_CRINE,"Suc gastrique",0,""),T(B_CRINE,"Gastrine",1,""),T(B_CRINE,"Hépatocyte : bile + molécules dans le sang",2,"")],
+  E(["Une glande exocrine"," peut déverser ses produits dans le sang."],1,"Jamais : elle les déverse vers le milieu extérieur (peau, lumière du tube digestif), par un canal excréteur.",""),
+  W("Pourquoi les sécrétions digestives sont-elles exocrines, alors qu'elles restent dans le corps ?","La lumière du tube digestif fait partie du milieu extérieur : les glandes digestives y déversent leurs produits par un canal excréteur. Le milieu intérieur, c'est le sang.",["Lumière digestive = milieu extérieur","Canal excréteur","Milieu intérieur = sang"])),
+N(Q("Un acinus, c'est…",["Des cellules glandulaires organisées en petite sphère autour d'une lumière","Un canal excréteur","Un îlot endocrine"],"Glandes salivaires, mammaires, pancréas exocrine."),
+  O("Remets le trajet du suc pancréatique dans l'ordre.",["Vésicules d'enzymes dans la cellule glandulaire","Exocytose au pôle apical","Lumière de l'acinus","Canal excréteur, qui ajoute eau et bicarbonates","Duodénum"],"Chaque acinus est un grain de raisin ; le pancréas exocrine, plusieurs grappes.")),
+N(A("Relie chaque forme de glande à un exemple.",[["Tubuleuse","Glandes intestinales (Lieberkühn)"],["Acineuse","Salivaires, pancréas exocrine"],["Alvéolaire","Glandes sébacées"],["Tubulo-alvéolaire","Glande mammaire"]],"Canal excréteur simple, contourné ou ramifié."),
+  S("Comment s'appellent les cellules à mucus isolées entre les entérocytes ?",["caliciformes","cellules caliciformes","cellule caliciforme"],"")),
+N(A("Glande muqueuse ou séreuse ?",[["Glande muqueuse","Mucus épais : film protecteur (voies digestives et respiratoires)"],["Glande séreuse","Sécrétion aqueuse riche en enzymes (parotides)"]],"")),
+N(A("Relie chaque glande à sa sécrétion.",[["Salivaires","Salive"],["Foie","Bile"],["Pancréas exocrine","Suc pancréatique"],["Sudoripares","Sueur"],["Mammaires","Lait"]],""),
+  A("Relie chaque sécrétion à son rôle.",[["Bile","Digestion des lipides dans l'intestin grêle"],["Sueur","Élimination de la chaleur"],["Lait","Alimentation du nourrisson"],["Salive","Digestion dans la bouche, déglutition"]],""),
+  Q("Comment les protéines sont-elles sécrétées ?",["Par exocytose","Par des canaux membranaires","Par diffusion simple"],"Électrolytes et HCl passent par des canaux membranaires.")),
+N(A("Relie chaque mode de sécrétion à son principe.",[["Mérocrine","Exocytose : la cellule reste intacte"],["Apocrine","Le pôle apical se détache avec le produit"],["Holocrine","La cellule entière meurt et devient le produit"]],""),
+  [T(B_MOD,"Pancréas exocrine",0,""),T(B_MOD,"Lipides du lait",1,""),T(B_MOD,"Sébum",2,""),T(B_MOD,"Caséine du lait",0,""),T(B_MOD,"Glandes salivaires",0,"")],
+  E(["La plupart des glandes sudoripares sont apocrines ;"," celles des aisselles et du pubis le sont aussi."],0,"La plupart sont mérocrines ; seules celles des aisselles et du pubis sont apocrines.","")),
+"Glandes endocrines et amphicrines",
+N(Q("Une glande endocrine…",["Déverse des hormones directement dans le sang, sans canal","Possède toujours un canal excréteur","Déverse dans la lumière intestinale"],"Les hormones agissent à distance sur des cellules cibles qui portent des récepteurs."),
+  A("Relie chaque organisation endocrine à un exemple.",[["Cellules isolées","Cellules G de l'estomac"],["Amas de cellules","Îlots de Langerhans"],["Organe entier","Thyroïde, surrénales, hypophyse"]],""),
+  W("Pourquoi les cellules endocrines sont-elles entourées de nombreux capillaires ?","Elles déversent leurs hormones directement dans le sang, sans canal : de nombreux capillaires permettent un passage rapide. Comme l'épithélium n'est pas vascularisé, une lame basale les sépare quand même de ces capillaires.",["Hormones directement dans le sang","Nombreux capillaires","Lame basale entre les deux"])),
+N(A("Relie chaque glande à son hormone.",[["Cellules G de l'estomac","Gastrine"],["Parathyroïdes","Parathormone"],["Corticosurrénale","Aldostérone, cortisol"],["Médullosurrénale","Adrénaline, noradrénaline"],["Hypophyse","LH, FSH, GH, prolactine"]],""),
+  [T(B_NAT,"Insuline",0,""),T(B_NAT,"Cortisol",1,""),T(B_NAT,"Adrénaline",2,""),T(B_NAT,"T3, T4",2,"Dérivés d'acides aminés iodés."),T(B_NAT,"Aldostérone",1,""),T(B_NAT,"Gastrine",0,"")]),
+N(Q("Lequel de ces tissus sécrète aussi une hormone ?",["Le tissu adipeux (leptine)","L'os compact","Le cartilage"],"Aussi le foie, le rein, l'endothélium…"),
+  A("Relie chaque particularité à son exemple.",[["Une glande, plusieurs hormones","Surrénale : cortisol, adrénaline"],["Une hormone, plusieurs effets","Leptine : satiété et puberté"],["Une fonction, plusieurs hormones","Reproduction : GnRH, LH, FSH"]],"")),
+N(A("Amphicrine homotypique ou hétérotypique ?",[["Homotypique","Un seul type de cellule (hépatocyte)"],["Hétérotypique","Cellules exocrines et endocrines distinctes (pancréas)"]],""),
+  E(["Le pancréas est une glande amphicrine hétérotypique ;"," ses acini forment le pancréas endocrine."],1,"Les acini forment le pancréas exocrine ; le pancréas endocrine, ce sont les îlots de Langerhans.","")),
+N(Q("Les îlots de Langerhans représentent…",["Environ 2 % de la masse du pancréas","La moitié du pancréas","90 % du pancréas"],"Dispersés entre les acini, parcourus de nombreux capillaires."),
+  A("Relie chaque cellule de l'îlot à son hormone.",[["Cellule α","Glucagon"],["Cellule β","Insuline"]],"Libérées par exocytose, directement dans le sang ; indispensables à la régulation de la glycémie."),
+  C("Un pancréas pèse 80 g : quelle masse d'îlots de Langerhans contient-il, environ ?",1.6,"80 × 0,02 = 1,6 g.","g",0.1))
+]};
+
+/* ---------- FICHE 2 · TISSUS CONJONCTIFS ---------- */
+LV.hs2a={id:"hs2a",t:"Généralités et tissu adipeux",s:"Histologie · Fiche 2 (1-2)",ic:"🧈",items:[
+"Généralités",
+N(Q("Le tissu conjonctif, c'est…",["Tout ce qui n'est ni nerveux, ni musculaire, ni épithélial : le tissu le plus répandu","Un tissu présent seulement dans la peau","Un épithélium spécialisé"],"Très abondant dans les muscles squelettiques, peu dans le cerveau."),
+  A("Relie chaque enveloppe conjonctive à son organe.",[["Péricarde","Cœur"],["Épimysium","Muscles squelettiques"],["Adventice","Artères et veines"],["Capsule","Foie, rein"],["Périoste","Os"]],"")),
+N([T(B_CE,"Cellules non jointives",0,""),T(B_CE,"Cellules soudées par des jonctions",1,""),T(B_CE,"Matrice extracellulaire abondante",0,""),T(B_CE,"Vascularisé (sauf une exception)",0,""),T(B_CE,"Non vascularisé",1,"")],
+  E(["Tous les tissus conjonctifs sont vascularisés et innervés,"," y compris le cartilage."],1,"Le cartilage n'a ni vaisseaux ni nerfs.","")),
+N(Q("La substance fondamentale contient surtout…",["De l'eau, des solutés et des polysaccharides comme l'acide hyaluronique, qui retient l'eau","Des cristaux d'hydroxyapatite","Des neurones"],"Assimilable au liquide interstitiel ; zone d'échange entre le sang et les cellules."),
+  A("Relie chaque fibre à sa propriété.",[["Collagène","Résistance à la traction"],["Élastine","Élasticité : s'allonge jusqu'à 150 %"],["Réticuline","Fin réseau de soutien"]],"Le collagène de type I représente 90 %."),
+  A("Relie chaque fibre à un lieu où elle abonde.",[["Collagène","Tendons, ligaments, os"],["Élastine","Poumons, vessie, grosses artères"],["Réticuline","Rate, moelle osseuse, ganglions"]],"")),
+N(Q("La principale cellule résidente du tissu conjonctif est…",["Le fibroblaste","Le macrophage","Le neurone"],"Cellule étoilée qui fabrique les fibres et la matrice ; il sécrète aussi des cytokines."),
+  [T(B_BC,"Cellule jeune et active qui fabrique la matrice",0,""),T(B_BC,"Cellule mature, peu active",1,""),T(B_BC,"Beaucoup de REG et de mitochondries",0,""),T(B_BC,"Ostéocyte",1,""),T(B_BC,"Chondroblaste",0,"")]),
+N(A("Relie chaque tissu conjonctif non spécialisé à un exemple.",[["Lâche","Chorion, entre les organes"],["Dense non orienté","Capsules, périoste, derme"],["Dense orienté","Tendons, ligaments"]],"Spécialisés : adipeux, cartilage, os, sang."),
+  [F("Un {tendon} relie un muscle à un os ; un {ligament} relie deux os.",""),Q("Le sang est…",["Un tissu conjonctif spécialisé liquide","Un épithélium","Un tissu conjonctif lâche"],"")]),
+"Le tissu adipeux",
+N(Q("Dans l'adipocyte, la gouttelette de triglycérides peut occuper jusqu'à…",["80 % du cytosol","10 % du cytosol","100 % : l'adipocyte n'a pas de noyau"],"Origine : cellules souches mésenchymateuses ; tissu très vascularisé."),
+  C("Jusqu'à quel pourcentage du cytosol la gouttelette de triglycérides peut-elle occuper ?",80,"","%",0)),
+N([T(B_AD,"Une seule grosse gouttelette (uniloculaire)",0,""),T(B_AD,"Plusieurs petites gouttelettes",1,""),T(B_AD,"Très nombreuses mitochondries (UCP1)",1,""),T(B_AD,"Noyau aplati sur le côté",0,""),T(B_AD,"Thermogenèse",1,""),T(B_AD,"Isolant thermique, stockage",0,""),T(B_AD,"Surtout chez le nourrisson",1,"")],
+  [W("Comment le tissu adipeux brun produit-il de la chaleur ?","Ses adipocytes multiloculaires sont très riches en mitochondries, qui « brûlent » les lipides grâce à la protéine découplante UCP1 : l'énergie est libérée sous forme de chaleur. C'est la thermogenèse, surtout chez le nourrisson.",["Nombreuses mitochondries","UCP1 découplante","Chaleur"]),Q("Qu'est-ce que le brunissement ?",["Le tissu adipeux blanc prend les caractéristiques du brun (froid, activité physique, irisine)","Le vieillissement de l'adipocyte brun","Une coloration au microscope"],"Piste thérapeutique contre l'obésité.")],
+  S("Quelle hormone, sécrétée par le muscle pendant l'effort, favorise le brunissement ?",["irisine"],"")),
+N(A("Lipogenèse ou lipolyse ?",[["Lipogenèse","Stockage après un repas, sous l'effet de l'insuline"],["Lipolyse","Mobilisation pendant le jeûne ou l'effort"]],"Le tissu adipeux stocke aussi les vitamines A, D, E, K."),
+  F("Les adipocytes sécrètent la {LPL|lipoproteine lipase}, qui capte les acides gras des {chylomicrons} et des VLDL.",""),
+  W("Que deviennent les acides gras libérés par la lipolyse ?","Ils sont dégradés par β-oxydation en acétyl-CoA, puis oxydés dans le cycle de Krebs : ils fournissent de l'énergie pendant le jeûne ou l'effort.",["β-oxydation → acétyl-CoA","Cycle de Krebs","Énergie (jeûne, effort)"])),
+N(A("Gynoïde ou androïde ?",[["Gynoïde (« poire »)","Hanches, cuisses, fesses : surtout sous-cutané"],["Androïde (« pomme »)","Ventre, bras, cou : surtout viscéral"]],""),
+  Q("Quelle répartition est la plus à risque ?",["Androïde, viscérale : insulino-résistance, diabète de type 2, athérosclérose","Gynoïde","Aucune différence"],"Le tissu viscéral est particulièrement pathogène."),
+  CAS("Une patiente a un tour de taille de 88 cm.",Q("Que conclure ?",["Tour de taille élevé (≥ 80 cm chez la femme) : excès de graisse abdominale, plus à risque","Valeur normale","Il faut ≥ 94 cm pour conclure chez une femme"],"Repères : ≥ 80 cm (femme), ≥ 94 cm (homme)."))),
+N(A("Hypertrophie ou hyperplasie ?",[["Hypertrophie","Adipocytes plus gros"],["Hyperplasie","Adipocytes plus nombreux"]],"L'hyperplasie se produit surtout chez l'enfant et l'adolescent."),
+  O("Remets le développement du tissu adipeux dans l'ordre.",["Tissu normal","Lipogenèse > lipolyse : les adipocytes grossissent","Excès durable : de nouveaux adipocytes se forment"],""),
+  W("Pourquoi est-il plus facile de reprendre du poids après une hyperplasie ?","Quand on maigrit, les adipocytes rapetissent mais ne disparaissent pas. Après une hyperplasie, ils sont plus nombreux et peuvent se remplir de nouveau. De plus, la perte de poids fait chuter la leptine, ce qui augmente la faim.",["Adipocytes qui ne disparaissent pas","Plus nombreux après hyperplasie","Leptine ↓ → faim ↑"])),
+N(A("Relie chaque adipokine à son effet.",[["Leptine","Satiété : freine le neuropeptide Y"],["Adiponectine","Améliore l'effet de l'insuline, anti-inflammatoire"],["TNF-α, IL-6","Inflammation, insulino-résistance"],["Œstrogènes","Répartition des graisses, protection de l'os"]],""),
+  [E(["Plus il y a de masse grasse,"," plus l'adiponectine augmente."],1,"Plus il y a de masse grasse, moins il y a d'adiponectine.",""),T(B_OREX,"Leptine",0,""),T(B_OREX,"Neuropeptide Y",1,""),T(B_OREX,"Ghréline",1,"Sécrétée par l'estomac.")]),
+N(Q("Dans l'obésité, le tissu adipeux blanc…",["Manque d'O₂, s'enflamme, perd de l'adiponectine et se fibrose","Devient plus sensible à l'insuline","Se transforme en tissu brun"],""),
+  F("Saturé, le tissu ne stocke plus : les graisses se déposent dans le foie, les muscles et le cœur ; c'est la graisse {ectopique}.",""),
+  W("Explique le cercle vicieux du tissu adipeux dans l'obésité.","L'angiogenèse ne suit plus : le tissu manque d'O₂. Des macrophages s'accumulent et entretiennent une inflammation chronique (TNF-α, IL-6) ; l'adiponectine baisse, ce qui favorise l'insulino-résistance ; une fibrose rend le déstockage difficile. Saturé, le tissu ne stocke plus : la graisse devient ectopique (stéatose du foie, muscles, cœur).",["Hypoxie","Inflammation (macrophages)","Adiponectine ↓","Fibrose, graisse ectopique"])),
+N(Q("Lequel ne fait PAS partie du syndrome métabolique ?",["Une hypoglycémie à jeun","Une obésité abdominale","Une hypertension"],"Il associe obésité abdominale, résistance à l'insuline, hyperglycémie à jeun, hypertension et dyslipidémie (TG élevés, HDL bas)."),
+  C("IMC d'une personne de 90 kg mesurant 1,75 m ? (une décimale)",29.4,"90 / 1,75² = 29,4 : surpoids (25 à 29,9).","kg/m²",0.1),
+  CAS("La masse grasse d'un enfant recommence à augmenter dès 3 ans.",Q("Que signifie ce rebond ?",["Un rebond d'adiposité précoce (normalement vers 6 ans) : risque accru d'obésité à l'âge adulte","C'est normal à cet âge","Il va perdre du poids"],"")))
+]};
+
+LV.hs2b={id:"hs2b",t:"L'os et le cartilage",s:"Histologie · Fiche 2 (3-4)",ic:"🦴",items:[
+"Le tissu osseux",
+N(Q("L'os se distingue du cartilage par…",["Sa matrice minéralisée, et il est vascularisé et innervé","L'absence de cellules","Sa matrice très riche en eau"],"C'est le tissu le moins riche en eau du corps."),
+  F("Le squelette adulte compte {206} os ; le capital osseux est maximal vers {20} à 30 ans.","")),
+N(A("Os compact ou os spongieux ?",[["Os compact","Ostéons serrés autour d'un canal de Havers"],["Os spongieux","Travées séparées par des espaces, sans ostéons"]],""),
+  [L("Légende la coupe de l'os long.",SVG_OS,["Épiphyse","Diaphyse","Cartilage articulaire","Os compact","Os spongieux","Cavité médullaire","Périoste"],["Ostéon","Endoste"],"Moelle rouge dans l'os spongieux, moelle jaune dans la cavité médullaire."),
+   T(B_OS,"Couche externe, paroi de la diaphyse",0,""),T(B_OS,"Épiphyses, os plats, os courts",1,""),T(B_OS,"Moelle rouge dans les espaces",1,""),T(B_OS,"Rigidité, résistance",0,""),T(B_OS,"Légèreté, hématopoïèse",1,"")]),
+N(Q("Avec l'âge, la moelle rouge…",["S'enrichit en adipocytes et devient moelle jaune, sauf dans certains os spongieux (hanche, côtes, vertèbres)","Devient de l'os compact","Disparaît totalement"],"Moelle rouge : hématopoïèse ; moelle jaune : réserve de triglycérides."),
+  A("Relie chaque enveloppe à sa position.",[["Périoste","Recouvre l'os à l'extérieur"],["Endoste","Tapisse la cavité médullaire"]],"Toutes deux portent les cellules osseuses.")),
+N(A("Relie chaque partie de la matrice osseuse à son rôle.",[["Partie organique (collagène I)","Souplesse, résistance à la traction"],["Partie minérale (hydroxyapatite)","Rigidité, réserve minérale"]],""),
+  [C("Quel pourcentage du calcium de l'organisme l'os contient-il ?",99,"","%",0),S("Comment s'appellent les cristaux de calcium et de phosphore de l'os ?",["hydroxyapatite"],"")]),
+N(A("Relie chaque cellule osseuse à son rôle.",[["Ostéoblaste","Fabrique la matrice et permet sa minéralisation"],["Ostéocyte","Ostéoblaste emmuré, entretient la matrice"],["Cellule bordante","Ostéoblaste au repos à la surface de l'os"],["Ostéoclaste","Résorbe la matrice"]],""),
+  [O("Remets le cycle du remodelage dans l'ordre.",["Résorption : l'ostéoclaste creuse une lacune","Formation : les ostéoblastes la comblent (ostéoïde)","Repos : les ostéoblastes deviennent cellules bordantes"],""),S("De quelles cellules du sang l'ostéoclaste est-il issu ?",["monocytes","monocyte"],"")],
+  W("Comment l'ostéoclaste résorbe-t-il l'os ?","C'est une grande cellule multinucléée, issue des monocytes. Ses pompes à protons sécrètent de l'acide qui dissout les cristaux d'hydroxyapatite : les minéraux passent dans le sang. Ses protéases dégradent ensuite le collagène.",["Multinucléé, issu des monocytes","Acide → cristaux dissous","Protéases → collagène dégradé"])),
+N(A("Relie chaque rôle de l'os à un exemple.",[["Mécanique","Le crâne protège le cerveau"],["Métabolique","Stockage du calcium et du phosphore"],["Hématopoïétique","La moelle rouge fabrique les cellules du sang"],["Réserve d'énergie","La moelle jaune stocke des triglycérides"]],"")),
+N([T(B_CA,"Parathormone",0,""),T(B_CA,"Calcitriol",0,"Il stimule l'absorption intestinale du calcium."),T(B_CA,"Calcitonine",1,"")],
+  A("Relie chaque hormone à son effet sur les cellules osseuses.",[["Parathormone","+ ostéoclastes, − ostéoblastes"],["Calcitonine","+ ostéoblastes"],["Œstrogènes","+ ostéoblastes, − ostéoclastes"],["Calcitriol","+ ostéoclastes, + ostéoblastes"]],""),
+  CAS("Une femme de 55 ans est ménopausée.",W("Pourquoi son risque d'ostéoporose augmente-t-il ?","Les œstrogènes stimulent les ostéoblastes et inhibent la résorption. À la ménopause, leur chute fait que la résorption dépasse la formation : le capital osseux baisse et l'os devient fragile. Des apports insuffisants en calcium et en vitamine D aggravent le risque.",["Œstrogènes : + formation, − résorption","Chute à la ménopause","Résorption > formation"]))),
+N(Q("La forme active de la vitamine D est…",["Le calcitriol, fabriqué dans le rein","Le calcidiol, fabriqué dans le foie","La vitamine D3 alimentaire"],"L'étape rénale est stimulée par la PTH quand la calcémie baisse."),
+  O("Remets le trajet de la vitamine D dans l'ordre.",["Peau (UV, à partir du cholestérol) ou alimentation","Foie : hydroxylation → calcidiol (25-OH-D)","Rein : hydroxylation → calcitriol (1,25-(OH)₂-D)","Intestin, rein, os : la calcémie augmente"],""),
+  CAS("On veut savoir si une patiente manque de vitamine D.",Q("Quelle forme dose-t-on ?",["Le calcidiol (25-OH-D), la forme qui circule","Le calcitriol","La vitamine D2"],""))),
+N(Q("Le calcium sert à…",["La contraction musculaire, la coagulation, l'activité des enzymes, la transmission nerveuse","Uniquement à l'os","Fabriquer l'hémoglobine"],"La calcémie doit donc rester stable."),
+  E(["L'ostéoporose est due à un manque d'ostéoclastes,"," ce qui fragilise l'os."],0,"Elle est due à une résorption supérieure à la formation.","")),
+"Le tissu cartilagineux",
+N(Q("Le cartilage est nourri…",["Par diffusion depuis le périchondre ou le liquide synovial","Par ses propres capillaires","Par la moelle osseuse"],"Il n'a ni vaisseaux ni nerfs."),
+  F("La matrice du cartilage contient {70} à 80 % d'eau, retenue par des protéoglycanes comme l'{aggrécane|aggrecane}.",""),
+  W("Pourquoi le cartilage se répare-t-il si mal ?","Il n'est pas vascularisé (nourri seulement par diffusion) et contient très peu de cellules (5 à 10 % du volume) : la réparation est très lente. D'où l'arthrose et les déformations définitives, comme l'oreille des rugbymen.",["Pas de vaisseaux","Peu de cellules","Arthrose, déformations"])),
+N(A("Relie chaque cartilage à un lieu.",[["Hyalin","Surfaces articulaires, côtes, trachée"],["Fibreux","Disques intervertébraux, ménisques"],["Élastique","Pavillon de l'oreille, épiglotte"]],""),
+  A("Relie chaque cartilage à ses fibres.",[["Hyalin","Collagène II, sans fibres élastiques"],["Fibreux","Beaucoup de collagène I"],["Élastique","Riche en élastine"]],""),
+  E(["Le cartilage articulaire est nourri"," par les capillaires de son périchondre."],1,"Il n'a pas de périchondre : il est nourri par le liquide synovial.","")),
+N(Q("Les cellules du cartilage sont…",["Des chondroblastes qui deviennent des chondrocytes, logés dans des chondroplastes","Des ostéoclastes","Des fibroblastes uniquement"],"Elles occupent 5 à 10 % du volume."),
+  S("Comment appelle-t-on l'ossification qui remplace le cartilage de conjugaison par de l'os ?",["endochondrale","ossification endochondrale"],""))
+]};
+
+/* ---------- FICHE 3 · TISSU NERVEUX ---------- */
+LV.hs3a={id:"hs3a",t:"Neurones, glie et potentiel d'action",s:"Histologie · Fiche 3 (1-3)",ic:"⚡",items:[
+"Le neurone",
+N(Q("Le tissu nerveux est formé de…",["Neurones (signaux électriques) et cellules gliales (soutien, nutrition, protection)","Neurones seulement","Fibroblastes et neurones"],""),
+  A("Relie chaque propriété du neurone à son explication.",[["Amitotique","Ne se divise pas : un neurone détruit n'est pas remplacé"],["Métabolisme aérobie","Besoin constant d'O₂ et de glucose"],["Excitable","Produit et conduit un potentiel d'action"],["Sécrétoire","Libère des neurotransmetteurs"]],""),
+  W("Pourquoi une hypoglycémie sévère est-elle si dangereuse pour les neurones ?","Les neurones ont un métabolisme très actif et aérobie et dépendent d'un apport constant de glucose et d'O₂ : sans eux, ils ne survivent que quelques minutes. Comme ils ne se divisent pas, un neurone détruit n'est pas remplacé.",["Gluco-dépendance, pas de réserve","Quelques minutes de survie","Neurone non remplacé"])),
+N(A("Relie chaque partie du neurone à son rôle.",[["Dendrites","Reçoivent le message"],["Cône d'implantation","Zone gâchette : naît le PA"],["Corps de Nissl","Synthèse des protéines"],["Terminaisons axonales","Libèrent les neurotransmetteurs"]],""),
+  [O("Remets le trajet du message dans un neurone.",["Dendrites","Corps cellulaire","Cône d'implantation","Axone","Terminaisons axonales"],""),
+   L("Légende le neurone.",SVG_NEUR,["Dendrites","Corps cellulaire","Cône d'implantation","Axone","Gaine de myéline","Nœud de Ranvier","Terminaisons axonales"],["Fente synaptique","Astrocyte"],"La flèche rouge donne le sens du message.")],
+  CAS("Le virus de l'herpès infecte une terminaison nerveuse de la peau.",Q("Comment peut-il atteindre le système nerveux central ?",["Par le transport axonal rétrograde, des terminaisons vers le corps cellulaire","Par la gaine de myéline","Par le liquide céphalorachidien"],"Même chemin pour la toxine tétanique et le virus de la polio."))),
+N(Q("Le corps de Nissl est…",["Un amas de ribosomes et de REG : synthèse des protéines du neurone","Un amas de myéline","Une synapse"],"Neurofibrilles et neurofilaments maintiennent la forme et servent au transport interne.")),
+N(A("Relie chaque forme de neurone à un exemple.",[["Multipolaire","SNC, motoneurones"],["Bipolaire","Rétine, organes des sens"],["Pseudo-unipolaire (en T)","Neurones sensitifs du toucher"]],""),
+  A("Relie chaque neurone à sa fonction.",[["Sensitif (afférent)","Conduit les informations vers le SNC"],["Interneurone","Relie les neurones dans le SNC"],["Moteur (efférent)","Conduit les ordres vers muscles et glandes"]],"Les interneurones sont les plus nombreux.")),
+N(A("Substance grise ou substance blanche ?",[["Substance grise","Corps cellulaires"],["Substance blanche","Axones, souvent myélinisés"]],"Hors du SNC : corps cellulaires dans les ganglions, axones dans les nerfs."),
+  Q("La plasticité neuronale, c'est…",["Le remodelage des connexions et la création de synapses toute la vie","La division des neurones","La fabrication de myéline"],"Base de l'apprentissage et de la récupération après une lésion.")),
+"La myéline et la névroglie",
+N(Q("La myéline est…",["Une gaine lipidique segmentée, faite de couches de membrane enroulées autour de l'axone","Une protéine du noyau","Un neurotransmetteur"],"Elle protège, isole et accélère le message."),
+  A("Cellule de Schwann ou oligodendrocyte ?",[["Cellule de Schwann","SNP : 1 cellule = 1 segment d'1 seul axone, avec neurolemme"],["Oligodendrocyte","SNC : segments de plusieurs axones, sans neurolemme"]],"Un oligodendrocyte peut gainer jusqu'à ≈ 60 axones.")),
+N([T(B_SN,"Astrocytes",0,""),T(B_SN,"Microglie",0,""),T(B_SN,"Épendymocytes",0,""),T(B_SN,"Oligodendrocytes",0,""),T(B_SN,"Cellules de Schwann",1,""),T(B_SN,"Cellules satellites",1,"")],
+  A("Relie chaque cellule gliale à son rôle.",[["Astrocytes","Nourrissent les neurones, barrière hémato-encéphalique"],["Microglie","Défense immunitaire du SNC"],["Épendymocytes","Tapissent les cavités, fabriquent le LCR"],["Cellules satellites","Entourent les corps cellulaires dans les ganglions"]],""),
+  E(["Les cellules gliales sont excitables,"," et elles peuvent se diviser."],0,"Elles ne sont pas excitables ; elles peuvent en revanche se diviser.","")),
+"Potentiel de repos et potentiel d'action",
+N(Q("Le potentiel de repos d'un neurone vaut environ…",["− 70 mV","+ 30 mV","0 mV"],"L'intérieur est négatif : la membrane est polarisée."),
+  [F("Au repos, il y a beaucoup de {K⁺|K+|potassium} dedans et beaucoup de {Na⁺|Na+|sodium} dehors.",""),C("Combien d'ions Na⁺ la pompe Na⁺/K⁺ fait-elle sortir pendant que 2 K⁺ entrent ?",3,"Transport actif : consomme de l'ATP.")],
+  W("Pourquoi l'intérieur du neurone est-il négatif au repos ?","Le K⁺ est concentré dedans et le Na⁺ dehors, grâce à la pompe Na⁺/K⁺ (ATP). Au repos, la membrane laisse surtout passer le K⁺ par des canaux de fuite : il sort en emportant des charges positives, et l'intérieur devient négatif. Le potentiel de repos est proche du potentiel d'équilibre du K⁺.",["K⁺ dedans, Na⁺ dehors (pompe)","Canaux de fuite K⁺","K⁺ sort → intérieur négatif"])),
+N(A("Relie chaque terme à sa définition.",[["Dépolarisation","Le potentiel devient moins négatif"],["Repolarisation","Retour vers le potentiel de repos"],["Hyperpolarisation","Plus négatif que le potentiel de repos"]],""),
+  A("Potentiel gradué ou potentiel d'action ?",[["Potentiel gradué","Local, proportionnel au stimulus, s'affaiblit"],["Potentiel d'action","Tout ou rien, se propage sans s'affaiblir"]],"Potentiels gradués : PPSE, PPSI, potentiel récepteur.")),
+N(Q("Pendant la dépolarisation du potentiel d'action…",["Des canaux Na⁺ voltage-dépendants s'ouvrent : le Na⁺ entre","Le K⁺ entre","La pompe Na⁺/K⁺ s'arrête"],"Pic à ≈ + 30 mV."),
+  [O("Remets le potentiel d'action dans l'ordre.",["Stimulation qui atteint le seuil","Canaux Na⁺ ouverts : le Na⁺ entre","Canaux K⁺ ouverts : le K⁺ sort","Brève hyperpolarisation","Retour au repos"],""),
+   L("Légende le potentiel d'action.",SVG_PA,["Dépolarisation","Repolarisation","Hyperpolarisation","Seuil","Potentiel de repos"],["Période réfractaire","PPSI"],"")],
+  W("Pourquoi y a-t-il une brève hyperpolarisation après le PA ?","Les canaux K⁺ voltage-dépendants se referment lentement : un peu trop de K⁺ sort, et le potentiel devient brièvement plus négatif que le repos. La pompe Na⁺/K⁺ entretient ensuite les différences de concentration.",["Canaux K⁺ lents à se fermer","Trop de K⁺ sort","Pompe Na⁺/K⁺"])),
+N([T(B_SEUIL,"Stimulation infraliminaire",0,""),T(B_SEUIL,"Stimulation liminaire",1,""),T(B_SEUIL,"Stimulation supraliminaire",1,"")],
+  E(["Plus la stimulation est forte,"," plus le PA est ample."],1,"Loi du tout ou rien : le PA a toujours la même amplitude.","")),
+N(Q("Pour un enregistrement monophasique, on place…",["Une électrode dans l'axone et une dehors : un seul pic","Deux électrodes à la surface : deux pics","Aucune électrode"],"Diphasique : deux électrodes en surface, deux pics de sens opposé."),
+  F("Entre la stimulation et le PA, le temps de {latence} correspond au trajet du message jusqu'à l'électrode.",""))
+]};
+
+LV.hs3b={id:"hs3b",t:"Propagation, synapse et système autonome",s:"Histologie · Fiche 3 (4-5)",ic:"🔌",items:[
+"Propagation et codage",
+N(A("Conduction continue ou saltatoire ?",[["Conduction continue","Fibre sans myéline, courants locaux, ≈ 1 m/s"],["Conduction saltatoire","Fibre myélinisée, de nœud en nœud, jusqu'à ≈ 100 m/s"]],""),
+  F("Dans une fibre myélinisée, les canaux Na⁺ et K⁺ ne sont qu'aux nœuds de {Ranvier}, espacés d'environ {1} mm.",""),
+  W("Pourquoi la conduction est-elle plus rapide dans une fibre myélinisée ?","La myéline est un isolant : pas de courant local sous elle, et les canaux Na⁺ et K⁺ ne sont qu'aux nœuds de Ranvier. Le PA ne se forme qu'aux nœuds et saute de l'un à l'autre (conduction saltatoire). La vitesse augmente aussi avec le diamètre de la fibre.",["Myéline isolante","Canaux aux nœuds seulement","Saut de nœud en nœud"])),
+N(Q("Pourquoi le PA ne revient-il pas en arrière ?",["La portion de membrane qui vient de produire un PA est en période réfractaire","La myéline bloque le retour","Le Na⁺ est épuisé"],""),
+  A("Période réfractaire absolue ou relative ?",[["Absolue","Aucune réponse, quelle que soit l'intensité"],["Relative","Réponse seulement à une stimulation plus forte"]],"Absolue : canaux Na⁺ inactivés.")),
+N(A("Comment l'intensité d'un stimulus est-elle codée ?",[["Sur une fibre","En fréquence de PA"],["Sur un nerf","Par le nombre de fibres recrutées"]],""),
+  null,
+  CAS("On stimule un nerf de plus en plus fort : sa réponse globale augmente en amplitude.",Q("Pourquoi, alors que chaque fibre obéit au tout ou rien ?",["Des fibres aux seuils différents sont recrutées en plus grand nombre","Chaque PA devient plus ample","La myéline s'épaissit"],""))),
+"La synapse chimique",
+N(Q("Quel ion déclenche l'exocytose des vésicules synaptiques ?",["Le Ca²⁺","Le K⁺","Le Cl⁻"],""),
+  O("Remets le fonctionnement de la synapse dans l'ordre.",["Le PA arrive au bouton terminal","Les canaux calciques s'ouvrent : le Ca²⁺ entre","Exocytose des vésicules","Fixation sur les récepteurs postsynaptiques","Canaux ioniques ouverts : PPSE ou PPSI","Élimination du neurotransmetteur"],""),
+  W("PPSE ou PPSI : quelle différence ?","Un PPSE dépolarise la membrane postsynaptique et la rapproche du seuil ; un PPSI l'hyperpolarise et l'éloigne du seuil. Le neurone additionne les PPSE et soustrait les PPSI à la zone gâchette : si la somme atteint le seuil, un PA part.",["PPSE : dépolarise","PPSI : hyperpolarise","Sommation à la zone gâchette"])),
+N(Q("Une synapse axo-dendritique se fait…",["Sur une dendrite (le cas le plus fréquent)","Sur le corps cellulaire","Sur un axone"],""),
+  F("L'acétylcholine est fabriquée à partir d'acétyl-CoA et de {choline} par la choline {acétyltransférase|acetyltransferase}.",""),
+  S("Quelle enzyme élimine l'acétylcholine dans la fente ?",["acetylcholinesterase","acétylcholinestérase"],"Autre voie d'élimination : la recapture.")),
+N(A("Relie chaque neurotransmetteur à son effet.",[["Acétylcholine","Muscles squelettiques, parasympathique"],["Noradrénaline","Orthosympathique, vigilance"],["Dopamine","Plaisir, motivation, mouvement"],["Sérotonine","Humeur, sommeil, appétit"],["GABA","Inhibiteur du cerveau"]],"Glutamate : excitateur du cerveau.")),
+N(A("Sommation spatiale ou temporelle ?",[["Spatiale","Plusieurs synapses différentes en même temps"],["Temporelle","La même synapse plusieurs fois très vite"]],"Un seul PPSE ne suffit en général pas.")),
+"Le système nerveux autonome",
+N(A("Orthosympathique ou parasympathique ?",[["Orthosympathique","Pré court, post long, noradrénaline sur l'organe"],["Parasympathique","Pré long, ganglion près de l'organe, ACh aux deux relais"]],""),
+  [S("Quel nerf parasympathique innerve le cœur, les poumons et le tube digestif ?",["vague","nerf vague","x","nerf x"],""),F("L'orthosympathique part de la moelle {thoracique} et lombaire ; le parasympathique, du tronc cérébral et de la moelle {sacrée|sacree}.","")]),
+N([T(B_SNA,"Accélère le cœur",0,""),T(B_SNA,"Ralentit le cœur",1,""),T(B_SNA,"Dilate bronches et pupille",0,""),T(B_SNA,"Stimule la salive et la digestion",1,""),T(B_SNA,"Glycogénolyse : la glycémie monte",0,""),T(B_SNA,"Vide la vessie",1,"")],
+  Q("Stimulée par l'orthosympathique, la médullosurrénale libère…",["Adrénaline et noradrénaline dans le sang","Acétylcholine dans le sang","Du cortisol"],""),
+  CAS("Un patient très stressé mange vite, debout, et se plaint d'avoir la bouche sèche et une digestion difficile.",W("Que lui expliques-tu ?","Le stress active l'orthosympathique, qui freine la digestion : salive rare et épaisse, motricité et sécrétions digestives ralenties, perte d'appétit. Un repas pris au calme favorise le parasympathique, donc les sécrétions et la motricité digestives.",["Stress = orthosympathique","Digestion freinée","Repas au calme = parasympathique"]))),
+"Tissu nerveux et diététique",
+N(Q("Au repos, le cerveau consomme environ…",["20 % de l'énergie du corps","2 % de l'énergie du corps","50 % de l'énergie du corps"],"Son carburant est le glucose, sans réserve : une hypoglycémie donne vite confusion, malaise, voire coma."),
+  F("Le cerveau adulte consomme ≈ {100} à 120 g de glucose par jour ; en jeûne prolongé, il utilise en partie les corps {cétoniques|cetoniques}.","")),
+N(A("Relie chaque nutriment à son rôle nerveux.",[["Oméga-3 (DHA)","Membranes et myéline"],["Vitamine B1","Utilisation du glucose"],["Vitamine B12","Myéline"],["Na⁺, K⁺, Ca²⁺, Mg²⁺","Excitabilité"]],""),
+  A("Relie chaque précurseur à son neurotransmetteur.",[["Tryptophane","Sérotonine"],["Tyrosine","Dopamine, noradrénaline"],["Choline","Acétylcholine"]],""),
+  CAS("Un patient alcoolique et dénutri devient confus.",Q("Quelle carence suspecter en priorité ?",["En vitamine B1 (encéphalopathie de Gayet-Wernicke)","En vitamine C","En fer"],"La B1 sert à l'utilisation du glucose par le cerveau.")))
+]};
+
+/* ---------- FICHE 4 · MUSCLE LISSE ET MUSCLE CARDIAQUE ---------- */
+LV.hs4a={id:"hs4a",t:"Le muscle lisse",s:"Histologie · Fiche 4 (1-2)",ic:"〰",items:[
+"Structure et rôles",
+N(Q("Où trouve-t-on du muscle lisse ?",["Dans la paroi des organes creux, sauf le cœur","Attaché aux os par des tendons","Dans le cœur"],"Tube digestif, vaisseaux (sauf capillaires), bronches, vessie, utérus, arrecteurs des poils."),
+  A("Relie chaque localisation à son rôle.",[["Tube digestif","Péristaltisme"],["Vaisseaux","Règle leur diamètre, donc le débit et la pression"],["Utérus","Contractions de l'accouchement, des règles"],["Peau","Chair de poule (arrecteurs des poils)"]],"")),
+N(Q("La cellule musculaire lisse est…",["Fusiforme, petite, avec un seul noyau central, sans stries","Cylindrique, multinucléée, striée","Courte, bifurquée, striée"],"2 à 10 µm de diamètre, 50 à 500 µm de long."),
+  E(["La cellule musculaire lisse n'a pas de sarcomère,"," mais elle possède des tubules T très développés."],1,"Elle n'a pas de tubule T et son réticulum sarcoplasmique est peu développé.",""),
+  W("Pourquoi les cellules musculaires lisses se contractent-elles de façon coordonnée ?","Elles sont reliées par des jonctions communicantes : le signal électrique passe d'une cellule à l'autre, ce qui coordonne la contraction et permet des mouvements comme le péristaltisme.",["Jonctions communicantes","Signal de cellule en cellule","Péristaltisme"])),
+"Contraction et régulation",
+N(Q("Dans le muscle lisse, le Ca²⁺ se fixe sur…",["La calmoduline","La troponine","La tropomyosine"],"Il n'y a pas de troponine."),
+  O("Remets la contraction du muscle lisse dans l'ordre.",["Ouverture de canaux calciques (signal électrique ou chimique)","Entrée de Ca²⁺, surtout extracellulaire","Fixation du Ca²⁺ sur la calmoduline","Activation de la MLCK","Myosine phosphorylée : elle se fixe à l'actine"],""),
+  W("Muscle strié ou lisse : comment le Ca²⁺ déclenche-t-il la contraction ?","Strié : le Ca²⁺ vient du réticulum, se fixe à la troponine, et la tropomyosine libère les sites de l'actine. Lisse : le Ca²⁺ vient surtout du milieu extracellulaire, se fixe à la calmoduline, qui active la MLCK : c'est la myosine qui est activée (phosphorylée).",["Strié : réticulum → troponine","Lisse : extracellulaire → calmoduline","MLCK phosphoryle la myosine"])),
+N(Q("La contraction du muscle lisse est…",["Lente, prolongée, peu fatigable et économe en ATP","Rapide et très fatigable","Volontaire"],""),
+  F("Au relâchement, le Ca²⁺ est pompé hors de la cellule ou dans le réticulum, et la myosine est {déphosphorylée|dephosphorylee}.","")),
+N(A("Relie chaque régulation du muscle lisse à un exemple.",[["Nerveuse","Système nerveux autonome"],["Hormonale","Gastrine (estomac), ocytocine (utérus)"],["Locale","Baisse d'O₂ : les artérioles se dilatent"]],""),
+  [S("Quel gaz est un relaxant local du muscle lisse ? (sigle)",["no","monoxyde d'azote","monoxyde d azote"],""),F("Certaines cellules lisses sont {autorythmiques|autorythmique} : elles se dépolarisent seules (estomac, intestin, utérus).","")],
+  CAS("Un muscle au travail consomme beaucoup d'O₂ : l'O₂ baisse dans le tissu.",Q("Que font ses artérioles ?",["Elles se dilatent : plus de sang arrive (hyperémie active)","Elles se contractent","Rien"],""))),
+N(A("Relie chaque nutriment à son effet sur le muscle lisse.",[["Fibres et eau","Stimulent le péristaltisme"],["Potassium, magnésium, peu de sodium","Pression artérielle normale"],["Calcium","Contractions utérines"]],"Oméga-3 et antioxydants soutiennent la fonction vasculaire."),
+  null,
+  CAS("Une patiente se plaint de constipation.",W("Comment l'alimentation peut-elle aider son muscle lisse intestinal ?","Les fibres alimentaires et une bonne hydratation augmentent le volume des selles et stimulent le péristaltisme : elles préviennent la constipation.",["Fibres + eau","Volume des selles ↑","Péristaltisme stimulé"])))
+]};
+
+LV.hs4b={id:"hs4b",t:"Le muscle cardiaque",s:"Histologie · Fiche 4 (3-5)",ic:"🫀",items:[
+"Le myocarde",
+N(Q("Le myocarde se situe…",["Entre l'endocarde et le péricarde, surtout développé aux ventricules","Autour des os","Dans la paroi des vaisseaux"],""),
+  A("Cardiomyocyte contractile ou tissu nodal ?",[["Cardiomyocytes contractiles","L'immense majorité : oreillettes et ventricules"],["Tissu nodal","Peu de cellules, spécialisées dans la conduction"]],"")),
+N(Q("Le cardiomyocyte est…",["Strié, court, bifurqué, avec un noyau central","Fusiforme, sans stries","Très long, multinucléé"],"Sarcomères, troponine et tropomyosine comme le muscle squelettique."),
+  C("Quel pourcentage du cytosol les mitochondries occupent-elles dans le cardiomyocyte ?",25,"Contre ≈ 2 % dans le myocyte squelettique.","%",2),
+  W("Pourquoi le cardiomyocyte a-t-il autant de mitochondries ?","Le cœur travaille sans arrêt et dépend presque entièrement de la voie aérobie : ses mitochondries (≈ 25 % du cytosol) fournissent l'ATP en continu. Il utilise surtout les acides gras comme carburant.",["Travail continu","Voie aérobie","Acides gras comme carburant"])),
+N(A("Relie chaque jonction du disque intercalaire à son rôle.",[["Desmosomes","Cohésion : la cellule ne se déchire pas"],["Jonctions communicantes","Le signal passe de cellule en cellule"]],""),
+  E(["Grâce aux disques intercalaires,"," chaque cardiomyocyte se contracte indépendamment de ses voisins."],1,"Le signal passe de cellule en cellule : le cœur se contracte d'un bloc.","")),
+N(Q("D'où vient le calcium de la contraction cardiaque ?",["Une petite entrée de Ca²⁺ extracellulaire déclenche la libération du Ca²⁺ du réticulum","Uniquement du réticulum","Uniquement du sang, fixé sur la calmoduline"],"Sans Ca²⁺ extérieur, pas de contraction.")),
+"La régulation du myocarde",
+N(Q("Le pacemaker du cœur est…",["Le nœud sinusal, dans l'oreillette droite","Le faisceau de His","Le nerf vague"],""),
+  [O("Remets le trajet de l'influx cardiaque dans l'ordre.",["Nœud sinusal","Oreillettes","Nœud auriculo-ventriculaire","Faisceau de His et fibres de Purkinje","Ventricules"],""),
+   L("Légende le trajet de l'influx dans le cœur.",SVG_COEUR,["Nœud sinusal","Nœud auriculo-ventriculaire","Faisceau de His","Fibres de Purkinje","Oreillettes","Ventricules"],["Nerf vague","Disque intercalaire"],"")],
+  W("À quoi sert le retard du nœud auriculo-ventriculaire ?","Il retarde l'influx : les oreillettes ont le temps de se contracter et de se vider dans les ventricules avant que ceux-ci se contractent.",["Retard de l'influx","Oreillettes se vident d'abord","Puis les ventricules se contractent"])),
+N(Q("Pourquoi le cœur bat-il sans commande nerveuse ?",["Les cellules autorythmiques du tissu nodal se dépolarisent spontanément","Le nerf vague le commande à chaque battement","Le cerveau envoie un ordre à chaque battement"],""),
+  [A("Relie chaque régulation à son effet sur le cœur.",[["Parasympathique (nerf vague, ACh)","Freine : fréquence ↓"],["Orthosympathique (noradrénaline)","Accélère : fréquence ↑, force ↑"],["Adrénaline (surrénales)","Accélère lors du stress ou de l'effort"]],""),S("Quel est le centre régulateur nerveux du cœur ?",["bulbe rachidien","bulbe"],"")],
+  CAS("Un patient a une kaliémie très basse.",Q("Quel risque pour son cœur ?",["Des troubles du rythme graves","Aucun risque","Une contraction plus forte, sans danger"],"Le cœur a besoin de K⁺, de Mg²⁺ et de Ca²⁺ pour garder un rythme régulier."))),
+"Comparer les 3 muscles",
+N(A("Relie chaque muscle à sa contraction.",[["Strié squelettique","Rapide, puissante, fatigable"],["Lisse","Lente, prolongée, peu fatigable"],["Cardiaque","Rythmique, coordonnée, infatigable"]],""),
+  [T(B_MUS,"Plusieurs noyaux en périphérie",0,""),T(B_MUS,"Fusiforme, 1 noyau central",1,""),T(B_MUS,"Disques intercalaires",2,""),T(B_MUS,"Calmoduline",1,""),T(B_MUS,"Mitochondries ≈ 25 % du cytosol",2,""),T(B_MUS,"Commande volontaire",0,""),T(B_MUS,"Pas de stries",1,""),T(B_MUS,"Automatique (tissu nodal)",2,"")],
+  E(["Le cœur est un muscle lisse,"," puisque son contrôle est involontaire."],0,"Le cœur est un muscle strié ; il ne ressemble au muscle lisse que par son contrôle involontaire et ses jonctions communicantes.","")),
+N(A("Relie chaque muscle à l'origine de son Ca²⁺.",[["Strié squelettique","Réticulum sarcoplasmique"],["Lisse","Surtout extracellulaire"],["Cardiaque","Extérieur (déclencheur) + réticulum"]],""),
+  A("Relie chaque muscle à ses jonctions entre cellules.",[["Strié squelettique","Aucune (endomysium isolant)"],["Lisse","Jonctions communicantes"],["Cardiaque","Disques intercalaires"]],""))
+]};
+
+var HIS_STATIONS=[
+ {id:"hepi",icon:"memb",name:"La Façade des épithéliums",sub:"Fiche 1",desc:"Caractéristiques communes, classification des revêtements, glandes exocrines, endocrines et amphicrines, pancréas.",levels:[LV.hs1a,LV.hs1b]},
+ {id:"hcon",icon:"drop",name:"Le Grenier conjonctif",sub:"Fiche 2",desc:"Matrice et cellules, tissu adipeux et obésité, os et remodelage, vitamine D, cartilage.",levels:[LV.hs2a,LV.hs2b]},
+ {id:"hner",icon:"sun",name:"Le Réseau nerveux",sub:"Fiche 3",desc:"Neurone, myéline et glie, potentiel de repos et d'action, propagation, synapse, système autonome, nutrition.",levels:[LV.hs3a,LV.hs3b]},
+ {id:"hmus",icon:"mito",name:"Le Moteur involontaire",sub:"Fiche 4",desc:"Muscle lisse et calmoduline, cardiomyocyte, disques intercalaires, tissu nodal, comparaison des 3 muscles.",levels:[LV.hs4a,LV.hs4b]},
+ {id:"hdefi",icon:"star",name:"Défi des tissus",sub:"Révision express",desc:"20 notions tirées de l'histologie.",levels:[{id:"hsx",t:"Révision express",s:"Histologie",ic:"⏱",defi:"his",n:20}]}
+];
+WORLDS.his={name:"Histologie",eyebrow:"Famille 8 · Histologie",title:"Le tissu de la vie",sub:"Épithéliums et glandes, tissus conjonctifs (adipeux, os, cartilage), tissu nerveux, muscles lisse et cardiaque.",stations:HIS_STATIONS};
+
 /* ===== PALIERS 2 ET 3 DES GLUCIDES (ajoutés aux notions existantes, par numéro) ===== */
 var UP={};
 function U(t2,t3){return [arr(t2),arr(t3)]}
@@ -3592,8 +3923,8 @@ var FAM=[
  {r:"bio",id:"pro",name:"Protéines",sub:"Acides aminés, peptides, holo- et hétéroprotéines, acides nucléiques",c:"var(--sky)",on:true,tag:"Paliers 1 à 3",g:"beads"},
  {r:"bio",id:"enz",name:"Enzymes et vitamines",sub:"Réaction enzymatique, allostérie, coenzymes",c:"var(--teal)",on:true,tag:"Paliers 1 à 3",g:"key"},
  {r:"bio",id:"meta",name:"Métabolisme intégré",sub:"Acides aminés, urée, glycogène, néoglucogenèse, carrefours, eau et minéraux",c:"var(--ok)",on:true,tag:"Paliers 1 à 3",g:"drop"},
- {r:"cel",id:"cel",name:"Biologie cellulaire",sub:"Cellule, membranes, cycle, ADN, protéines, hémostase, cicatrisation",c:"var(--sky)",on:true,tag:"Nouveau · fiches 1 à 8",g:"cellg"},
- {r:"cel",id:"his",name:"Histologie",sub:"Épithéliums, conjonctifs, nerveux, muscles, liquides, sang",c:"var(--lilac)",tag:"Vagues 8-9",g:"grid"},
+ {r:"cel",id:"cel",name:"Biologie cellulaire",sub:"Cellule, membranes, cycle, ADN, protéines, hémostase, cicatrisation",c:"var(--sky)",on:true,tag:"Fiches 1 à 8",g:"cellg"},
+ {r:"cel",id:"his",name:"Histologie",sub:"Épithéliums, conjonctifs, nerveux, muscles, liquides, sang",c:"var(--lilac)",on:true,tag:"Nouveau · fiches 1 à 4",g:"grid"},
  {r:"sys",id:"end",name:"Système endocrinien",sub:"Hormones, pancréas, surrénales, thyroïde, hypophyse",c:"var(--amber)",tag:"Vagues 10-11",g:"gland"},
  {r:"sys",id:"neu",name:"Système neuro-musculaire",sub:"Neurones, influx, synapse, réflexe, contraction",c:"var(--violet)",tag:"Vague 12",g:"neuron"},
  {r:"reg",id:"ada",name:"Adaptations",sub:"Glycémie, exercice physique, stress",c:"var(--coral)",tag:"Vague 13",g:"wave"},
