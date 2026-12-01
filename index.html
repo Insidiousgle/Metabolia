@@ -2537,10 +2537,177 @@ var META_STATIONS=[
   fs.forEach(function(f){if(f&&f.k==="erreur"&&Array.isArray(f.bad)){var a=f.bad[0],b=f.bad[f.bad.length-1];
     var seg=f.segs.slice(a,b+1).join("");f.segs=f.segs.slice(0,a).concat([seg],f.segs.slice(b+1));f.bad=a;}});});});})();
 
+/* ================= BIOLOGIE CELLULAIRE (1) : cellule, membrane, cycle, réplication ================= */
+var SVG_CELL='<svg viewBox="0 0 340 230" role="img" aria-label="La cellule eucaryote">'+
+ '<ellipse cx="160" cy="115" rx="150" ry="100" fill="#221a3d" stroke="#72c6ff" stroke-width="3"/>'+
+ '<circle cx="150" cy="110" r="38" fill="#2d2450" stroke="#d6a8ff" stroke-width="3"/><circle cx="160" cy="104" r="11" fill="#d6a8ff"/>'+
+ '<path d="M106 80 q-20 10 -10 30 q-14 12 0 28 M96 70 q-26 14 -16 40 q-16 16 2 36" fill="none" stroke="#55d6cf" stroke-width="3"/>'+
+ '<g fill="#55d6cf"><circle cx="104" cy="92" r="2.5"/><circle cx="90" cy="120" r="2.5"/><circle cx="96" cy="140" r="2.5"/><circle cx="84" cy="96" r="2.5"/></g>'+
+ '<g fill="none" stroke="#ffb547" stroke-width="3.5" stroke-linecap="round"><path d="M220 80 q14 -8 28 0"/><path d="M216 92 q18 -9 36 0"/><path d="M218 104 q16 -8 32 0"/></g>'+
+ '<ellipse cx="236" cy="160" rx="26" ry="13" fill="#ff8a70" opacity=".85"/><path d="M216 160 q6 -8 10 0 q6 8 10 0 q6 -8 10 0 q6 8 10 0" fill="none" stroke="#17122b" stroke-width="2"/>'+
+ '<circle cx="70" cy="170" r="10" fill="#ae8dff"/>'+
+ mk(1,300,90,320,40)+mk(2,150,74,150,20)+mk(3,160,104,40,30)+mk(4,92,128,22,110)+mk(5,236,92,280,20)+mk(6,236,160,300,200)+mk(7,70,170,40,210)+'</svg>';
+var SVG_CYC='<svg viewBox="0 0 340 230" role="img" aria-label="Le cycle cellulaire">'+
+ '<circle cx="150" cy="115" r="80" fill="none" stroke="#3d3366" stroke-width="22"/>'+
+ '<path d="M150 35 A80 80 0 0 1 228 130" fill="none" stroke="#72c6ff" stroke-width="22"/>'+
+ '<path d="M228 130 A80 80 0 0 1 120 189" fill="none" stroke="#ffb547" stroke-width="22"/>'+
+ '<path d="M120 189 A80 80 0 0 1 77 85" fill="none" stroke="#55d6cf" stroke-width="22"/>'+
+ '<path d="M77 85 A80 80 0 0 1 150 35" fill="none" stroke="#ff8a70" stroke-width="22"/>'+
+ '<line x1="210" y1="126" x2="248" y2="134" stroke="#ff4d4d" stroke-width="4"/>'+
+ '<path d="M238 100 q30 -14 52 -8" fill="none" stroke="#b4a9d2" stroke-width="2" stroke-dasharray="4 4"/><circle cx="298" cy="92" r="9" fill="#5a4d8f"/>'+
+ mk(1,205,62,300,40)+mk(2,186,172,200,215)+mk(3,92,146,30,190)+mk(4,108,50,40,30)+mk(5,240,132,300,170)+mk(6,298,92,320,135)+'</svg>';
+
+var B_EUP=[["Eucaryote",""],["Procaryote",""]];
+var B_ORG=[["Ribosome",""],["RE granuleux",""],["RE lisse",""],["Golgi",""],["Lysosome",""],["Peroxysome",""],["Mitochondrie",""]];
+var B_FLU=[["Fluidité ↑",""],["Fluidité ↓",""]];
+var B_TRA=[["Diffusion simple",""],["Transport facilité",""],["Actif primaire",""],["Actif secondaire",""]];
+var B_TON=[["Milieu hypotonique","la cellule gonfle"],["Milieu hypertonique","la cellule se ratatine"]];
+var B_PHASE=[["G1",""],["S",""],["G2",""],["M",""]];
+var B_ONCO=[["Accélérateur (proto-oncogène)",""],["Frein (suppresseur de tumeur)",""]];
+var B_MITO=[["Mitose",""],["Méiose",""]];
+
+/* ---------- FICHE 1 · LA CELLULE ---------- */
+LV.cl1a={id:"cl1a",t:"De l'organisme à la cellule",s:"Biologie cellulaire · Fiche 1 (1)",ic:"🔬",items:[
+"Niveaux d'organisation",
+N(O("Range du plus grand au plus petit.",["Système","Organe","Tissu","Cellule"],"Un organe compte au moins 4 tissus."),
+  C("Combien de cellules compte environ le corps humain (en milliers de milliards) ?",30,"30 000 milliards (30·10¹²).","",2)),
+N(A("Relie chaque tissu fondamental à un exemple.",[["Épithélial","Muqueuse digestive, peau"],["Conjonctif","Cartilages, ligaments, enveloppes d'organes"],["Musculaire","Myocarde, muscles lisses des organes creux"],["Nerveux","Encéphale, moelle, nerfs"]],""),
+  null),
+N(Q("Cytoplasme =",["Cytosol + organites","Cytosol seul","Noyau + organites"],""),
+  A("Relie chaque exception à son explication.",[["Myocyte squelettique","Plusieurs noyaux (multinucléé)"],["Hématie","Pas de noyau (anucléée)"]],""),
+  F("-cyte = cellule : {hépatocyte|hepatocyte} = cellule du foie, {entérocyte|enterocyte} = cellule de l'intestin, adipocyte = cellule du tissu adipeux.","")),
+N([T(B_EUP,"Vrai noyau avec enveloppe",0,""),T(B_EUP,"ADN circulaire sans histones",1,""),T(B_EUP,"Ribosomes 80S",0,""),T(B_EUP,"Ribosomes 70S",1,""),T(B_EUP,"Organites membranaires",0,""),T(B_EUP,"Paroi de peptidoglycane",1,"")],
+  null,
+  W("Comment certains antibiotiques tuent-ils les bactéries sans nous nuire ?","Ils bloquent les ribosomes 70S des bactéries (procaryotes), différents de nos ribosomes 80S : la synthèse des protéines bactériennes s'arrête sans toucher la nôtre.",["Ribosomes 70S bactériens","Nos ribosomes 80S épargnés"])),
+N(A("Cellule animale ou végétale ?",[["Paroi pectocellulosique, chloroplastes","Végétale"],["Réserve de glycogène, pas de paroi","Animale"]],""),
+  null)
+]};
+
+LV.cl1b={id:"cl1b",t:"Les organites",s:"Biologie cellulaire · Fiche 1 (3-4)",ic:"🏭",items:[
+"Cytosol et organites",
+N(A("Relie chaque voie à son compartiment.",[["Glycolyse, synthèse des AG","Cytosol"],["Krebs, β-oxydation","Mitochondrie"],["Digestion intracellulaire","Lysosome"],["Synthèse de lipides, détoxification","RE lisse"]],""),
+  L("Légende la cellule.",SVG_CELL,["Membrane plasmique","Noyau","Nucléole","RE granuleux","Appareil de Golgi","Mitochondrie","Lysosome"],["Chloroplaste","Paroi"],""),
+  null),
+N([T(B_ORG,"Assemble les acides aminés (traduction)",0,""),T(B_ORG,"Synthèse des protéines sécrétées",1,""),T(B_ORG,"Réserve de calcium du muscle",2,"Appelé réticulum sarcoplasmique."),T(B_ORG,"Proinsuline → insuline (maturation)",3,""),T(B_ORG,"Hydrolases à pH 5,5",4,""),T(B_ORG,"Catalase : H₂O₂ → H₂O + ½ O₂",5,""),T(B_ORG,"Chaîne respiratoire, ATP",6,"")],
+  null),
+N(O("Remets le trajet d'une protéine sécrétée dans l'ordre.",["Noyau (transcription)","Ribosome","RER (citerne)","Vésicule de transition","Golgi (cis → trans)","Vésicule d'exocytose","Membrane"],"« Ne Range Rien, Va Grignoter, Va Manger »."),
+  null,
+  W("Pourquoi le RER est-il très développé dans les cellules β du pancréas et les hépatocytes ?","Ces cellules sécrètent beaucoup de protéines (insuline, albumine) : les protéines sécrétées sont fabriquées par les ribosomes fixés au RER, injectées dans sa citerne puis envoyées au Golgi.",["Grosse activité sécrétoire","Protéines sécrétées = RER"])),
+N(A("Lysosome ou peroxysome ?",[["Lysosome","Digère (hydrolases, pH acide), autophagie, phagocytose"],["Peroxysome","Oxyde (AG à très longue chaîne), détoxifie, catalase"]],""),
+  Q("L'autophagie est…",["Stimulée par le jeûne, freinée par l'insuline","Stimulée par l'insuline","Réservée aux bactéries"],"Dégradation des organites usagés.")),
+N(Q("La membrane interne de la mitochondrie…",["≈ 80 % de protéines, sans cholestérol, repliée en crêtes","Identique à la membrane plasmique","Porte des ribosomes 80S"],"Matrice : ADN circulaire, ribosomes 70S (origine bactérienne)."),
+  [S("De qui héritons-nous nos mitochondries ?",["de la mere","mère","mere","la mere","la mère","de la mère","ovocyte","maternelle"],""),S("Quelle cellule n'a pas de mitochondries ?",["hematie","hématie","globule rouge","les hematies","les hématies","globules rouges"],"")],
+  CAS("Les hématies n'ont pas de mitochondries.",W("Comment produisent-elles leur énergie ?","Sans mitochondries, pas de cycle de Krebs ni de chaîne respiratoire : elles dépendent de la glycolyse anaérobie (production de lactate) et de la voie des pentoses phosphates (NADPH pour le glutathion).",["Glycolyse anaérobie → lactate","Pentoses → NADPH"]))),
+N(Q("Un polysome, c'est…",["Plusieurs ribosomes qui lisent le même ARNm","Un groupe de lysosomes","Un chromosome"],""),
+  A("Devenir des protéines selon le ribosome.",[["Ribosome libre","Protéines du cytosol ou du noyau (enzymes de la glycolyse, histones)"],["Ribosome du RER","Protéines exportées, membranaires ou lysosomales"]],""))
+]};
+
+/* ---------- MEMBRANE ET ÉCHANGES (fiche 1 partie 2 + fiche 2) ---------- */
+LV.cl2a={id:"cl2a",t:"Structure de la membrane",s:"Biologie cellulaire · Fiches 1-2",ic:"🧱",items:[
+"Composition",
+N(A("Composition de la membrane (matière sèche).",[["Protéines","≈ 50 %"],["Lipides","≈ 40 %"],["Glucides","≈ 10 %"]],""),
+  Q("Où se trouvent les glucides membranaires ?",["Uniquement côté extracellulaire (glycocalyx)","Des deux côtés","Côté cytosol"],"Reconnaissance, adhésion ; groupes sanguins.")),
+N([T(B_FLU,"Plus d'AG insaturés",0,""),T(B_FLU,"Plus d'AG saturés",1,""),T(B_FLU,"Plus de cholestérol (à température corporelle)",1,"")],
+  W("Pourquoi les AG insaturés rendent-ils la membrane plus fluide ?","Leur double liaison cis coude la chaîne : les phospholipides s'empilent moins bien, il y a moins de zones d'adhésion entre eux, donc la membrane est plus fluide (échanges facilités, mais fragilité si excès).",["Chaîne coudée","Moins d'adhésion","Plus fluide"])),
+N(A("Relie chaque protéine membranaire à son rôle.",[["GLUT, canaux ioniques","Transporteurs"],["Lactase de la bordure en brosse","Enzyme"],["Récepteurs hormonaux","Réception de signaux"],["Protéines du CMH","Reconnaissance du soi"]],""),
+  null),
+N(Q("La membrane est asymétrique : où se trouve normalement la phosphatidylsérine ?",["Côté intérieur ; à l'extérieur, c'est un signal d'apoptose","Côté extérieur","Partout"],"PC et sphingomyéline dehors, PS et PE dedans.")),
+"Spécialisations",
+N(A("Relie chaque spécialisation à son rôle.",[["Jonctions serrées","Étanchéité entre cellules (entérocytes)"],["Desmosomes","Adhésion très solide (myocytes cardiaques)"],["Jonctions communicantes","Passage direct de cellule à cellule"],["Microvillosités","Surface d'échange ×30"]],""),
+  null),
+N(A("Pôle apical ou basolatéral de l'entérocyte ?",[["Pôle apical","SGLT1, lactase (côté lumière)"],["Pôle basolatéral","GLUT2, pompe Na⁺/K⁺ (côté sang)"]],""),
+  null)
+]};
+
+LV.cl2b={id:"cl2b",t:"Les transports membranaires",s:"Biologie cellulaire · Fiches 1-2",ic:"🚪",items:[
+"Les mécanismes",
+N([T(B_TRA,"O₂, CO₂, vitamines liposolubles",0,""),T(B_TRA,"GLUT",1,""),T(B_TRA,"Pompe Na⁺/K⁺",2,""),T(B_TRA,"SGLT1",3,""),T(B_TRA,"Canaux ioniques",1,""),T(B_TRA,"Pompes calciques du muscle",2,"")],
+  E(["La diffusion simple"," utilise un transporteur"," et peut être saturée."],[1,2],"Pas de protéine, pas de saturation : vitesse proportionnelle à la différence de concentration.","")),
+N(Q("Quelles molécules passent par diffusion simple ?",["Petites, lipophiles et non chargées","Grosses et polaires","Tous les ions"],"Le glucose (gros, polaire) et les ions (chargés) ont besoin de protéines."),
+  S("Par quels canaux l'eau passe-t-elle surtout ?",["aquaporines","aquaporine","les aquaporines"],"Nombreuses dans le rein et l'intestin ; régulées par l'ADH.")),
+N(A("Relie chaque transporteur du glucose à son rôle.",[["SGLT1 (Km 0,5 mM)","Capte le glucose intestinal même faible"],["GLUT1 (Km 1-2 mM)","Approvisionne en continu hématies et cerveau"],["GLUT4 (Km 5 mM)","Muscle et tissu adipeux, dépend de l'insuline"],["GLUT2 (Km 15 mM)","Foie, pancréas : travaille quand la glycémie est haute"]],""),
+  null,
+  CAS("Glycémie normale ≈ 5 mmol/L.",W("Pourquoi le foie possède-t-il un transporteur à Km élevé (GLUT2) ?","Avec un Km de 15 mM (faible affinité), GLUT2 ne fait entrer beaucoup de glucose que quand la glycémie est haute, après un repas : le foie stocke alors le surplus. À jeun, il ne « vole » pas le glucose aux tissus qui en dépendent.",["Km élevé = faible affinité","Actif seulement si glycémie haute","Stocke le surplus"]))),
+N(Q("Pompe Na⁺/K⁺ : pour 1 ATP…",["3 Na⁺ sortent et 2 K⁺ entrent","2 Na⁺ entrent et 3 K⁺ sortent","1 Na⁺ et 1 K⁺ échangés"],"Antiport, actif primaire ; 25 à 40 % de l'ATP de la cellule."),
+  F("Le potentiel de repos de la membrane vaut environ {-70|−70} mV (intérieur négatif).",""),
+  W("Explique le fonctionnement de SGLT1.","Transport actif secondaire : SGLT1 fait entrer 1 glucose avec 2 Na⁺ (symport). Le Na⁺ descend son gradient et cette énergie fait entrer le glucose, même contre son gradient. La pompe Na⁺/K⁺ ressort le Na⁺ en consommant de l'ATP : sans elle, le gradient disparaîtrait.",["Glucose + 2 Na⁺ (symport)","Énergie du gradient de Na⁺","Pompe Na⁺/K⁺ entretient le gradient"])),
+N(A("Relie chaque mouvement de membrane à un exemple.",[["Endocytose induite (récepteurs)","Captation des LDL"],["Phagocytose","Bactéries captées par les globules blancs"],["Exocytose","Sécrétion de l'insuline"]],""),
+  null),
+"Osmose",
+N([T(B_TON,"L'eau entre dans la cellule",0,""),T(B_TON,"L'eau sort de la cellule",1,"")],
+  F("L'eau va toujours vers le milieu le plus {concentré|concentre} en solutés.",""),
+  null),
+N(Q("Malabsorption congénitale du glucose-galactose : que donne-t-on ?",["On supprime glucose et galactose (amidon, lactose, saccharose) et on donne du fructose (GLUT5)","Plus d'amidon","Un SRO riche en glucose"],"SGLT1 ne fonctionne pas : diarrhée osmotique."),
+  CAS("Enfant atteint du choléra.",W("Pourquoi le soluté de réhydratation orale (SRO) fonctionne-t-il ?","La toxine laisse ouvert le canal CFTR : Cl⁻, Na⁺ et eau sortent vers l'intestin. Mais SGLT1 n'est pas touché : le SRO apporte glucose + Na⁺ (≈ 1:1) qui entrent ensemble par SGLT1, et l'eau suit par osmose.",["CFTR ouvert → pertes","SGLT1 intact","Glucose + Na⁺ → l'eau suit"]))),
+N(A("Relie chaque pompe ou échangeur à son rôle.",[["SERCA","Repompe le Ca²⁺ dans le réticulum (relâchement musculaire)"],["H⁺/K⁺-ATPase","Acidité gastrique (cible des IPP)"],["CFTR","Canal à chlorure (mucoviscidose)"]],""),
+  A("Relie chaque récepteur à sa voie.",[["RCPG (glucagon, adrénaline)","AMPc"],["Tyrosine kinase (insuline)","IRS → PI3K → GLUT4"]],""))
+]};
+
+/* ---------- FICHE 3 · CYCLE CELLULAIRE ---------- */
+LV.cl3a={id:"cl3a",t:"Les phases et leur contrôle",s:"Biologie cellulaire · Fiche 3 (1-2)",ic:"🕐",items:[
+"Les phases",
+N([T(B_PHASE,"Croissance, fabrication des cyclines",0,""),T(B_PHASE,"Réplication de l'ADN",1,""),T(B_PHASE,"Préparation de la division (tubuline)",2,""),T(B_PHASE,"Séparation des chromatides",3,"")],
+  L("Légende le cycle cellulaire.",SVG_CYC,["G1","S","G2","Mitose (M)","Point R (restriction)","G0"],["Méiose II","Apoptose"],"L'interphase (G1 + S + G2) dure ≈ 23 h sur 24."),
+  null),
+N(Q("Le point R, en fin de G1, vérifie…",["Taille, nutriments, facteurs de croissance, ADN intact","L'alignement des chromosomes","La fin de la réplication"],"Une fois franchi, la cellule s'engage."),
+  A("Relie chaque point de contrôle à ce qu'il vérifie.",[["Point R (fin G1)","Conditions pour s'engager"],["G2 → M","ADN entièrement et correctement répliqué"],["Métaphase → anaphase","Tous les chromosomes attachés au fuseau"]],"")),
+N(A("G0 réversible ou définitive ?",[["Hépatocytes","G0 réversible (le foie se régénère)"],["Neurones, myocytes cardiaques","G0 définitive"]],""),
+  null),
+"Régulation",
+N(Q("Les CDK sont actives…",["Seulement associées à une cycline","En permanence","Seulement au jeûne"],"Les cyclines montent puis chutent à chaque cycle."),
+  O("Remets l'entrée en phase S dans l'ordre.",["Facteur de croissance sur son récepteur","Cycline D – CDK4/6","pRB phosphorylée lâche E2F","E2F active les gènes de la phase S"],""),
+  W("Quel est le rôle de p53 ?","« Gardienne du génome » : activée par une lésion de l'ADN ou un stress, elle arrête le cycle (via p21), déclenche la réparation de l'ADN, et si la lésion est irréparable, l'apoptose. Elle est mutée dans environ la moitié des cancers.",["Arrêt du cycle (p21)","Réparation","Sinon apoptose"])),
+N([T(B_ONCO,"RAS, MYC, cyclines",0,""),T(B_ONCO,"p53",1,""),T(B_ONCO,"RB",1,""),T(B_ONCO,"p16",1,"")],
+  E(["Pour qu'un gène suppresseur de tumeur ne freine plus,"," une seule copie mutée suffit."],1,"Il faut en général perdre les deux copies ; c'est pour l'oncogène qu'une seule copie modifiée suffit.",""),
+  null),
+N(A("Apoptose ou nécrose ?",[["Apoptose","Mort programmée, propre, sans inflammation"],["Nécrose","Mort accidentelle, inflammatoire"]],""))
+]};
+
+LV.cl3b={id:"cl3b",t:"Mitose et méiose",s:"Biologie cellulaire · Fiche 3 (3-4)",ic:"✂",items:[
+"La mitose",
+N(O("Remets les étapes de la mitose dans l'ordre.",["Prophase","Prométaphase","Métaphase","Anaphase","Télophase + cytocinèse"],""),
+  A("Relie chaque étape à ce qui s'y passe.",[["Prophase","Chromosomes condensés, centrosomes s'écartent"],["Métaphase","Alignement sur la plaque équatoriale"],["Anaphase","Chromatides sœurs vers les pôles"],["Télophase","Noyaux reformés, sillon de division"]],"")),
+N(Q("Résultat d'une mitose :",["2 cellules filles identiques, 46 chromosomes à 1 chromatide","4 cellules haploïdes","2 cellules différentes"],""),
+  S("Quelle protéine forme les microtubules du fuseau ?",["tubuline","la tubuline"],"")),
+"La méiose",
+N([T(B_MITO,"Cellules somatiques",0,""),T(B_MITO,"Cellules germinales → gamètes",1,""),T(B_MITO,"Cellules filles identiques",0,""),T(B_MITO,"2n → n",1,""),T(B_MITO,"Brassage génétique",1,"")],
+  A("Relie chaque brassage à sa phase.",[["Brassage interchromosomique","Anaphase I : chaque paire se sépare au hasard"],["Brassage intrachromosomique","Prophase I : crossing-over"]],"")),
+N(C("Combien de combinaisons (en millions) le brassage interchromosomique donne-t-il ? (2²³)",8,"≈ 8,4 millions.","",1))
+]};
+
+/* ---------- FICHE 4 · RÉPLICATION ET TRANSCRIPTION ---------- */
+LV.cl4={id:"cl4",t:"Réplication et transcription",s:"Biologie cellulaire · Fiche 4",ic:"🖨",items:[
+"La réplication",
+N(Q("Qui a démontré la réplication semi-conservative (1958) ?",["Meselson et Stahl","Watson et Crick","Chargaff"],""),
+  A("Relie chaque enzyme de la réplication à son rôle.",[["Hélicase","Ouvre la double hélice"],["SSB / RPA","Maintiennent les brins séparés"],["Topoisomérase","Relâche les tensions"],["Primase","Pose une amorce d'ARN"],["ADN polymérase","Synthétise 5′ → 3′ (besoin d'une amorce)"],["Ligase","Relie les fragments d'Okazaki"]],"")),
+N(Q("Pourquoi y a-t-il un brin continu et un brin discontinu ?",["L'ADN polymérase ne synthétise que dans le sens 5′ → 3′","Un brin est plus court","Un brin n'est pas copié"],"Brin discontinu : fragments d'Okazaki."),
+  W("Comment la réplication reste-t-elle si fidèle ?","L'ADN polymérase relit ce qu'elle copie (relecture) et des systèmes de réparation corrigent les erreurs restantes : environ 1 erreur pour 10⁹ à 10¹⁰ nucléotides.",["Relecture","Réparation","1/10⁹-10¹⁰"])),
+N(Q("Les télomères…",["Raccourcissent à chaque division ; la télomérase les rallonge","Sont des gènes de la mitose","Sont des origines de réplication"],"")),
+"La transcription",
+N(Q("Différence avec l'ADN polymérase : l'ARN polymérase…",["N'a pas besoin d'amorce","Lit dans le sens 3′ → 5′ pour synthétiser","Copie tout le chromosome"],"Elle lit le brin matrice ; l'ARN a la séquence du brin codant, avec U à la place de T."),
+  S("Quelle ARN polymérase eucaryote fabrique l'ARNm ? (chiffre romain)",["ii","2","arn polymerase ii","arn polymérase ii"],"TFIID se fixe sur la boîte TATA."),
+  null),
+N(A("Relie chaque maturation de l'ARNm à son rôle.",[["Coiffe m⁷G en 5′","Stabilité, export, traduction"],["Queue poly-A en 3′","Stabilité (ajoutée sans modèle)"],["Épissage (spliceosome)","Retire les introns (GU…AG)"]],""),
+  CAS("Un même gène donne des protéines différentes selon le tissu.",Q("Quel mécanisme ?",["L'épissage alternatif","Une mutation","La réplication"],"Un gène → plusieurs protéines.")))
+]};
+
+var CEL_STATIONS=[
+ {id:"catl",icon:"cell",name:"L'Atlas de la cellule",sub:"Fiche 1",desc:"Niveaux d'organisation, eucaryote et procaryote, organites, trajet d'une protéine sécrétée.",levels:[LV.cl1a,LV.cl1b]},
+ {id:"cmem",icon:"memb",name:"La Douane membranaire",sub:"Fiches 1-2",desc:"Structure, fluidité, jonctions, transports, GLUT, pompe Na⁺/K⁺, osmose, SRO.",levels:[LV.cl2a,LV.cl2b]},
+ {id:"ccyc",icon:"react",name:"L'Horloge du cycle",sub:"Fiche 3",desc:"Phases, points de contrôle, cyclines, p53, cancer, mitose, méiose.",levels:[LV.cl3a,LV.cl3b]},
+ {id:"crep",icon:"tube",name:"La Photocopieuse",sub:"Fiche 4",desc:"Réplication semi-conservative, enzymes, fidélité, télomères, transcription, maturation.",levels:[LV.cl4]},
+ {id:"cdefi",icon:"star",name:"Défi de la cellule",sub:"Révision express",desc:"20 notions tirées de la biologie cellulaire.",levels:[{id:"clx",t:"Révision express",s:"Biologie cellulaire",ic:"⏱",defi:"cel",n:20}]}
+];
+(function(){Object.keys(LV).forEach(function(k){if(!/^cl/.test(k))return;LV[k].items.forEach(function(it){
+  var fs=[];if(!it||typeof it!=="object")return;if(it.nt){it.f.forEach(function(t){if(t)t.forEach(function(x){fs.push(x)})})}else fs.push(it);
+  fs.forEach(function(f){if(f&&f.k==="erreur"&&Array.isArray(f.bad)){var a=f.bad[0],b=f.bad[f.bad.length-1];
+    var seg=f.segs.slice(a,b+1).join("");f.segs=f.segs.slice(0,a).concat([seg],f.segs.slice(b+1));f.bad=a;}});});});})();
+
 WORLDS.lip={name:"Lipides",eyebrow:"Famille 2 · Lipides",title:"Le monde des graisses",sub:"Structure et métabolisme des lipides, des acides gras aux lipoprotéines, de la β-oxydation au cholestérol.",stations:LIP_STATIONS};
 WORLDS.pro={name:"Protéines",eyebrow:"Famille 3 · Protéines",title:"La fabrique des protéines",sub:"Acides aminés, peptides, structures, hémoglobine et acides nucléiques.",stations:PRO_STATIONS};
 WORLDS.enz={name:"Enzymes et vitamines",eyebrow:"Famille 4 · Enzymes et vitamines",title:"L'atelier des catalyseurs",sub:"Catalyse, cinétique, allostérie, coenzymes et vitamines.",stations:ENZ_STATIONS};
 WORLDS.meta={name:"Métabolisme intégré",eyebrow:"Famille 5 · Métabolisme intégré",title:"Le grand carrefour",sub:"Azote et urée, glycogène, néoglucogenèse, carrefours, eau et minéraux.",stations:META_STATIONS};
+WORLDS.cel={name:"Biologie cellulaire",eyebrow:"Famille 7 · Biologie cellulaire",title:"La cité cellulaire",sub:"Organites, membrane et échanges, cycle cellulaire, réplication et transcription.",stations:CEL_STATIONS};
 
 /* ===== PALIERS 2 ET 3 DES GLUCIDES (ajoutés aux notions existantes, par numéro) ===== */
 var UP={};
@@ -3065,8 +3232,8 @@ var FAM=[
  {r:"bio",id:"lip",name:"Lipides",sub:"Structure et métabolisme : acides gras, cholestérol, lipoprotéines, β-oxydation, corps cétoniques",c:"var(--coral)",on:true,tag:"Paliers 1 à 3",g:"chain"},
  {r:"bio",id:"pro",name:"Protéines",sub:"Acides aminés, peptides, holo- et hétéroprotéines, acides nucléiques",c:"var(--sky)",on:true,tag:"Paliers 1 à 3",g:"beads"},
  {r:"bio",id:"enz",name:"Enzymes et vitamines",sub:"Réaction enzymatique, allostérie, coenzymes",c:"var(--teal)",on:true,tag:"Paliers 1 à 3",g:"key"},
- {r:"bio",id:"meta",name:"Métabolisme intégré",sub:"Acides aminés, urée, glycogène, néoglucogenèse, carrefours, eau et minéraux",c:"var(--ok)",on:true,tag:"Nouveau",g:"drop"},
- {r:"cel",id:"cel",name:"Biologie cellulaire",sub:"Cellule, membranes, cycle, ADN, protéines, hémostase, cicatrisation",c:"var(--sky)",tag:"Vagues 6-7",g:"cellg"},
+ {r:"bio",id:"meta",name:"Métabolisme intégré",sub:"Acides aminés, urée, glycogène, néoglucogenèse, carrefours, eau et minéraux",c:"var(--ok)",on:true,tag:"Paliers 1 à 3",g:"drop"},
+ {r:"cel",id:"cel",name:"Biologie cellulaire",sub:"Cellule, membranes, cycle, ADN, protéines, hémostase, cicatrisation",c:"var(--sky)",on:true,tag:"Nouveau · suite en vague 7",g:"cellg"},
  {r:"cel",id:"his",name:"Histologie",sub:"Épithéliums, conjonctifs, nerveux, muscles, liquides, sang",c:"var(--lilac)",tag:"Vagues 8-9",g:"grid"},
  {r:"sys",id:"end",name:"Système endocrinien",sub:"Hormones, pancréas, surrénales, thyroïde, hypophyse",c:"var(--amber)",tag:"Vagues 10-11",g:"gland"},
  {r:"sys",id:"neu",name:"Système neuro-musculaire",sub:"Neurones, influx, synapse, réflexe, contraction",c:"var(--violet)",tag:"Vague 12",g:"neuron"},
