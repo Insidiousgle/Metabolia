@@ -2162,8 +2162,213 @@ var PRO_STATIONS=[
   fs.forEach(function(f){if(f&&f.k==="erreur"&&Array.isArray(f.bad)){var a=f.bad[0],b=f.bad[f.bad.length-1];
     var seg=f.segs.slice(a,b+1).join("");f.segs=f.segs.slice(0,a).concat([seg],f.segs.slice(b+1));f.bad=a;}});});});})();
 
+/* ================= ENZYMES ET VITAMINES (fiches 7 à 11 · Enzymologie 1 à 5) ================= */
+var SVG_EA='<svg viewBox="0 0 340 220" role="img" aria-label="Énergie d\'activation avec et sans enzyme">'+
+ '<line x1="30" y1="200" x2="320" y2="200" stroke="#8f85b3" stroke-width="2"/><line x1="30" y1="200" x2="30" y2="20" stroke="#8f85b3" stroke-width="2"/>'+
+ '<path d="M40 120 H80 C120 120 130 30 170 30 C210 30 220 160 260 160 H310" fill="none" stroke="#ff8a70" stroke-width="3.5"/>'+
+ '<path d="M80 120 C120 120 135 85 170 85 C205 85 220 160 260 160" fill="none" stroke="#55d6cf" stroke-width="3.5"/>'+
+ '<line x1="170" y1="120" x2="170" y2="30" stroke="#ffb547" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="80" y1="120" x2="200" y2="120" stroke="#8f85b3" stroke-width="1" stroke-dasharray="3 4"/>'+
+ mk(1,60,120,50,170)+mk(2,285,160,300,120)+mk(3,170,30,240,30)+mk(4,170,85,240,70)+'</svg>';
+var SVG_MM='<svg viewBox="0 0 340 220" role="img" aria-label="Courbe de Michaelis-Menten">'+
+ '<line x1="40" y1="190" x2="320" y2="190" stroke="#8f85b3" stroke-width="2"/><line x1="40" y1="190" x2="40" y2="20" stroke="#8f85b3" stroke-width="2"/>'+
+ '<text x="306" y="208" font-size="10" fill="#b4a9d2">[S]</text><text x="8" y="24" font-size="10" fill="#b4a9d2">vᵢ</text>'+
+ '<path d="M40 190 Q80 70 170 55 T320 42" fill="none" stroke="#ffb547" stroke-width="3.5"/>'+
+ '<line x1="40" y1="38" x2="320" y2="38" stroke="#ff8a70" stroke-width="1.5" stroke-dasharray="5 4"/>'+
+ '<line x1="40" y1="114" x2="84" y2="114" stroke="#72c6ff" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="84" y1="114" x2="84" y2="190" stroke="#72c6ff" stroke-width="1.5" stroke-dasharray="4 4"/>'+
+ mk(1,300,38,300,80)+mk(2,40,114,16,150)+mk(3,84,190,110,210)+mk(4,250,46,230,120)+mk(5,52,160,90,165)+'</svg>';
+var SVG_VK='<svg viewBox="0 0 340 230" role="img" aria-label="Cycle de la vitamine K">'+
+ '<rect x="110" y="14" width="120" height="38" rx="10" fill="#221a3d" stroke="#5a4d8f" stroke-width="2"/>'+
+ '<rect x="220" y="150" width="110" height="38" rx="10" fill="#221a3d" stroke="#55d6cf" stroke-width="2"/>'+
+ '<rect x="10" y="150" width="110" height="38" rx="10" fill="#221a3d" stroke="#ff8a70" stroke-width="2"/>'+
+ '<path d="M230 40 Q290 70 285 146" fill="none" stroke="#ffb547" stroke-width="3"/><path d="M218 172 H124" stroke="#ffb547" stroke-width="3"/><path d="M58 146 Q50 70 108 40" fill="none" stroke="#ffb547" stroke-width="3"/>'+
+ mk(1,170,33,300,30)+mk(2,275,168,300,215)+mk(3,170,172,170,210)+mk(4,62,96,20,110)+mk(5,268,92,320,110)+mk(6,65,168,40,215)+'</svg>';
+
+var B_EC=[["Oxydoréductase",""],["Transférase",""],["Hydrolase",""],["Lyase",""],["Isomérase",""],["Ligase",""]];
+var B_COF=[["Ion métallique",""],["Coenzyme",""]];
+var B_INH=[["Compétitif","site actif"],["Non compétitif","autre site"]];
+var B_MA=[["Michaélienne",""],["Allostérique",""]];
+var B_HL=[["Hydrosoluble",""],["Liposoluble",""]];
+var B_COE=[["Coenzyme de transfert",""],["Coenzyme d'oxydoréduction",""]];
+
+/* ---------- FICHE 7 · ENZYMES 1 ---------- */
+LV.ez1a={id:"ez1a",t:"Catalyse et classification",s:"Enzymes · Fiche 7 (1)",ic:"⚙",items:[
+"1 Les enzymes, catalyseurs biologiques",
+N(Q("Comment une enzyme accélère-t-elle une réaction ?",["Elle abaisse l'énergie d'activation, sans être consommée","Elle apporte de l'énergie","Elle déplace l'équilibre de la réaction"],"10³ à 10⁷ fois plus rapide."),
+  L("Légende le diagramme d'énergie.",SVG_EA,["Substrat S","Produit P","Ea sans enzyme","Ea avec enzyme"],["Site actif","Vmax"],"Le départ et l'arrivée ne changent pas."),
+  E(["Une enzyme accélère la réaction,"," modifie son équilibre"," et n'est pas consommée."],1,"Elle ne change pas l'équilibre : elle accélère les deux sens.","")),
+N(Q("Une enzyme peut-elle rendre possible une réaction impossible ?",["Non : elle ne fait qu'accélérer une réaction possible","Oui, en apportant de l'énergie","Oui, si elle est en grande quantité"],""),
+  W("Pourquoi les enzymes sont-elles indispensables à la cellule ?","Elles rendent possibles, à 37 °C et pH neutre, des réactions trop lentes sans elles, en épargnant l'énergie de la cellule. Elles évitent l'accumulation de sous-produits toxiques et permettent de contrôler et d'orienter les voies métaboliques.",["Réactions possibles à 37 °C","Pas de sous-produits toxiques","Contrôle des voies"])),
+N(Q("Quelle est la nature des enzymes ?",["Des protéines, en général globulaires (sauf les ribozymes, des ARN)","Des lipides","Des glucides"],"Sensibles à la température et au pH.")),
+"Nomenclature et classes",
+N(A("Relie chaque classe (EC) à la réaction catalysée.",[["1 Oxydoréductases","Transfert de protons et d'électrons"],["2 Transférases","Transfert d'un groupement"],["3 Hydrolases","Coupure par l'eau"],["4 Lyases","Coupure sans eau ni oxydation (double liaison)"],["5 Isomérases","Réarrangement interne"],["6 Ligases","Formation d'une liaison avec l'ATP"],["7 Translocases","Passage à travers une membrane"]],""),
+  [T(B_EC,"Lactate déshydrogénase",0,""),T(B_EC,"Transaminase",1,""),T(B_EC,"Trypsine",2,""),T(B_EC,"Aldolase",3,""),T(B_EC,"Phosphoglucose isomérase",4,""),T(B_EC,"Glutamine synthétase",5,"")],
+  CAS("Glucokinase : EC 2.7.1.1.",Q("Que signifie le premier chiffre ?",["Classe 2 : transférase (elle transfère un phosphate)","2 substrats","Elle est la 2e enzyme de la glycolyse"],"Les 4 nombres : classe, sous-classe, puis nature du substrat."))),
+N(Q("Toutes les enzymes digestives sont des…",["Hydrolases","Ligases","Isomérases"],""),
+  C("Combien de classes d'enzymes depuis 2018 ?",7,"Ajout des translocases."))
+]};
+
+LV.ez1b={id:"ez1b",t:"Site actif, cofacteurs, clinique",s:"Enzymes · Fiche 7 (2-6)",ic:"🔑",items:[
+"2 Site actif et spécificité",
+N(O("Remets la réaction enzymatique dans l'ordre.",["E + S","Complexe enzyme-substrat (ES)","Transformation","E + P (enzyme intacte)"],""),
+  A("Clé-serrure ou ajustement induit ?",[["Clé-serrure","Complémentarité de forme stricte"],["Ajustement induit","Le site actif change un peu de forme en fixant le substrat"]],"")),
+N(Q("La lactase coupe le lactose mais pas le saccharose : c'est…",["La spécificité de substrat","La spécificité de réaction","L'allostérie"],""),
+  A("Relie chaque localisation à une voie.",[["Cytosol","Glycolyse, synthèse des AG"],["Mitochondrie","Krebs, β-oxydation"],["Lysosome","Dégradation des macromolécules"],["Noyau","Réplication de l'ADN"]],"Exoenzymes = sécrétées (enzymes digestives).")),
+"3 Cofacteurs et coenzymes",
+N(F("{Apoenzyme|apoenzyme} (inactive) + cofacteur = {holoenzyme} (active).",""),
+  E(["L'holoenzyme est une enzyme"," faite uniquement d'acides aminés."],1,"Ça, c'est une holoprotéine. L'holoenzyme = apoenzyme + cofacteur (enzyme complète, active).",""),
+  null),
+N([T(B_COF,"Zn²⁺ de l'anhydrase carbonique",0,""),T(B_COF,"NAD⁺",1,""),T(B_COF,"Mg²⁺ des kinases",0,""),T(B_COF,"Coenzyme A",1,""),T(B_COF,"Sélénium de la glutathion peroxydase",0,"")],
+  A("Relie chaque métal à son enzyme.",[["Zinc","Anhydrase carbonique, carboxypeptidase"],["Magnésium","Kinases (Mg-ATP)"],["Fer","Cytochromes, catalase"],["Sélénium","Glutathion peroxydase"]],"")),
+N(Q("Coenzyme fortement liée (souvent covalente) :",["Groupement prosthétique (biotine, FAD de certaines enzymes)","Co-substrat qui va et vient","Effecteur allostérique"],""),
+  null),
+N(A("Relie chaque coenzyme à sa vitamine.",[["TPP","B1"],["FAD, FMN","B2"],["NAD⁺, NADP⁺","B3"],["Coenzyme A","B5"],["Phosphate de pyridoxal","B6"],["Biotine","B8"],["Tétrahydrofolate","B9"]],""),
+  null,
+  CAS("Pyruvate → acétyl-CoA.",W("Pourquoi une carence en B1 touche-t-elle d'abord le cerveau et le cœur ?","La pyruvate déshydrogénase a besoin de 5 coenzymes, dont TPP (B1), CoA (B5), FAD (B2) et NAD⁺ (B3). Sans B1, le pyruvate n'entre plus dans Krebs : l'utilisation du glucose ralentit. Les organes qui dépendent du glucose (cerveau, cœur) souffrent les premiers.",["5 coenzymes dont B1, B2, B3, B5","Glucose mal utilisé","Cerveau, cœur"]))),
+"5 Régulation dans la cellule",
+N(O("Classe ces mécanismes du plus rapide au plus lent.",["Disponibilité du substrat","Allostérie","Phosphorylation (hormones)","Transcription (nouvelles enzymes)"],""),
+  null),
+"6 Clinique et agroalimentaire",
+N(A("Relie chaque enzyme dosée à son origine.",[["ALAT","Foie (cytolyse hépatique)"],["Créatine kinase","Muscle, cœur, cerveau"],["Lipase","Pancréas"],["Phosphatases alcalines","Foie (voies biliaires), os"]],""),
+  Q("Qu'est-ce qu'une isoenzyme ?",["Même activité, structure un peu différente selon le tissu","Une enzyme inactive","Un inhibiteur"],"Ex. phosphatases alcalines hépatiques.")),
+N(A("Relie chaque enzymopathie à l'enzyme déficitaire.",[["Phénylcétonurie","Phénylalanine hydroxylase"],["Fructosémie","Aldolase B"],["Maladie de Pompe","α-glucosidase acide"],["Maladie de Gaucher","Glucocérébrosidase"]],""),
+  null,
+  CAS("Un enfant atteint de fructosémie.",W("Quel régime, et pourquoi ?","Régime strict sans fructose, saccharose ni sorbitol : sans aldolase B, le fructose ingéré provoque hypoglycémie, vomissements, douleurs, retard de croissance et risque d'insuffisance hépatique.",["Sans fructose, saccharose, sorbitol","Aldolase B absente","Hypoglycémie, foie"]))),
+N(O("Remets la fabrication du sirop de fructose dans l'ordre.",["Amidon chauffé dans l'eau","α-amylase thermostable","Glucoamylase → glucose","Glucose isomérase → fructose"],""),
+  null)
+]};
+
+/* ---------- FICHE 8 · ENZYMES 2 ---------- */
+LV.ez2a={id:"ez2a",t:"Cinétique : Vmax et Km",s:"Enzymes · Fiche 8 (1-2)",ic:"📈",items:[
+"1 La réaction enzymatique",
+N(A("Relie chaque constante à son sens.",[["k₁","Formation du complexe ES"],["k₋₁","Dissociation de ES en E + S"],["k₂ (kcat)","Transformation de ES en E + P"]],""),
+  Q("Pourquoi mesure-t-on la vitesse initiale ?",["Le substrat n'est pas encore consommé et le produit ne gêne pas (réaction inverse négligeable)","Elle est plus facile à lire à la fin","Pour mesurer l'équilibre"],"")),
+N(Q("Le site actif a un double rôle :",["Site de fixation (reconnaissance) et site catalytique","Fixer l'effecteur et le substrat","Stocker l'énergie"],"")),
+"2 La cinétique",
+N(Q("1 unité internationale (U) d'enzyme, c'est…",["La quantité qui transforme 1 µmol de substrat par minute","1 mg d'enzyme","1 mol par seconde"],"Unité officielle : le katal (mol/s)."),
+  O("Remets les phases de [P] = f(temps) dans l'ordre.",["Préstationnaire","Stationnaire (vitesse constante)","Ralentissement","Équilibre"],"")),
+N(Q("Équation de Michaelis-Menten :",["vᵢ = Vmax × [S] / (Km + [S])","vᵢ = Km × [S]","vᵢ = Vmax / [S]"],"Courbe en hyperbole."),
+  L("Légende la courbe de Michaelis-Menten.",SVG_MM,["Vmax","Vmax/2","Km","Plateau de saturation","Zone presque proportionnelle à [S]"],["K0,5","Ea"],"Le Km est la concentration de substrat qui donne Vmax/2."),
+  null),
+N(Q("Plus le Km est petit…",["Plus l'affinité de l'enzyme pour son substrat est grande","Plus l'affinité est faible","Plus la Vmax est grande"],""),
+  E(["Un Km élevé signifie"," une forte affinité de l'enzyme pour son substrat."],1,"Km élevé = faible affinité : il faut beaucoup de substrat pour atteindre Vmax/2.",""),
+  CAS("Hexokinase (Km ≈ 0,1 mM) et glucokinase du foie (Km ≈ 10 mM).",W("Laquelle travaille surtout après un repas, et pourquoi ?","La glucokinase : son Km élevé (faible affinité) fait qu'elle ne travaille vraiment que quand la glycémie est haute (après un repas) ; le foie capte alors le glucose en excès. L'hexokinase, très affine, travaille même à faible glycémie (tissus qui ont toujours besoin de glucose).",["Km élevé = active à forte [S]","Après le repas","Hexokinase : très affine"]))),
+N(Q("En substrat saturant, la vitesse est proportionnelle…",["À la concentration en enzyme : principe des dosages","Au Km","À la température seulement"],"Ex. ALAT en U/L."))
+]};
+
+LV.ez2b={id:"ez2b",t:"Température, pH, inhibiteurs",s:"Enzymes · Fiche 8 (3-5)",ic:"🌡",items:[
+"3 Température et pH",
+N(Q("Au-delà de la température optimale…",["La vitesse s'effondre : dénaturation irréversible","La vitesse augmente toujours","Rien ne change"],"Le froid ralentit, de façon réversible."),
+  W("Pourquoi blanchit-on les légumes avant de les congeler ?","Le froid ne fait que ralentir les enzymes (réversible) : à la décongélation, elles reprendraient leur activité et dégraderaient le légume. Le blanchiment (chaleur brève) les dénature : elles sont détruites.",["Froid = ralentit, réversible","Chaleur = dénature les enzymes"])),
+N(A("Relie chaque enzyme à son pH optimal.",[["Pepsine","≈ 2"],["Amylase salivaire","≈ 6,8"],["Trypsine","≈ 8"]],""),
+  Q("Pourquoi le pH modifie-t-il l'activité ?",["Il change l'ionisation des radicaux du site actif (et du substrat)","Il coupe les liaisons peptidiques","Il ajoute du substrat"],""),
+  CAS("Le bol alimentaire passe de la bouche à l'estomac.",Q("Que devient l'amylase salivaire ?",["Elle est arrêtée par l'acidité de l'estomac","Elle devient plus active","Elle se transforme en pepsine"],""))),
+"4 Inhibiteurs",
+N([T(B_INH,"Ressemble au substrat",0,""),T(B_INH,"Km augmente, Vmax inchangée",0,""),T(B_INH,"Vmax diminue, Km inchangé",1,""),T(B_INH,"Levé en ajoutant du substrat",0,""),T(B_INH,"Plomb, mercure sur les –SH",1,""),T(B_INH,"Statines",0,"")],
+  F("Astuce : compétitif → le {Km|km} change ; non compétitif → la {Vmax|vmax} change.",""),
+  E(["Un inhibiteur non compétitif"," se fixe sur le site actif"," et augmente le Km."],[1,2],"Il se fixe sur un autre site : Km inchangé, Vmax diminuée.","")),
+N(A("Relie chaque médicament à l'enzyme bloquée.",[["Statines","HMG-CoA réductase"],["Acarbose","α-glucosidases intestinales"],["Orlistat","Lipase pancréatique"],["Pénicilline","Transpeptidase bactérienne (irréversible)"],["Aspirine","Cyclo-oxygénase"]],""),
+  null),
+"5 Les proenzymes",
+N(Q("Pourquoi les protéases du pancréas sont-elles sécrétées inactives ?",["Pour ne pas digérer le pancréas lui-même","Parce qu'elles manquent de zinc","Pour agir dans l'estomac"],"Activation trop précoce = pancréatite."),
+  O("Remets l'activation dans l'ordre.",["Trypsinogène sécrété","Entérokinase de l'intestin","Trypsine","Active les autres proenzymes (autocatalyse)"],""),
+  null)
+]};
+
+/* ---------- FICHE 9 · ALLOSTÉRIE ---------- */
+LV.ez3={id:"ez3",t:"Les enzymes allostériques",s:"Enzymes · Fiche 9",ic:"🎚",items:[
+"1 Définition et structure",
+N(Q("Une enzyme allostérique possède…",["Un site actif + un ou plusieurs sites allostériques pour des effecteurs","Seulement un site actif","Aucun site actif"],"Allos = autre, stereos = forme."),
+  [T(B_MA,"Courbe en hyperbole",0,""),T(B_MA,"Courbe sigmoïde",1,""),T(B_MA,"Constante Km",0,""),T(B_MA,"K0,5",1,""),T(B_MA,"Régulée par des effecteurs",1,""),T(B_MA,"Sites indépendants",0,"")]),
+N(Q("Les enzymes allostériques ont presque toujours…",["Plusieurs sous-unités (structure quaternaire)","Une seule chaîne","Un groupement hème"],""),
+  null),
+"2 Cinétique et coopérativité",
+N(Q("Que traduit la courbe sigmoïde ?",["La coopérativité positive : la fixation d'un substrat facilite celle des suivants","Une inhibition compétitive","Une enzyme dénaturée"],"Effet « interrupteur »."),
+  A("Homotrope ou hétérotrope ?",[["Effet homotrope","Le substrat agit sur la fixation du même substrat"],["Effet hétérotrope","Un effecteur différent modifie la fixation du substrat"]],"")),
+N(A("Forme T ou R ?",[["Forme T","Tendue, faible affinité, peu active"],["Forme R","Relâchée, forte affinité, active"]],""),
+  A("Effet de l'effecteur sur la courbe.",[["Activateur","Courbe décalée à gauche (K0,5 ↓)"],["Inhibiteur","Courbe décalée à droite (K0,5 ↑)"]],"La Vmax reste presque la même.")),
+N(A("Modèle concerté ou séquentiel ?",[["Concerté (Monod, Wyman, Changeux)","Toutes les sous-unités passent ensemble de T à R"],["Séquentiel (Koshland)","Changement progressif, sous-unité par sous-unité"]],""),
+  null),
+"3 Régulation des voies",
+N(Q("La rétro-inhibition, c'est…",["Le produit final d'une voie freine la 1re enzyme","Un produit du début active une enzyme plus loin","Un inhibiteur compétitif"],""),
+  S("Quelle enzyme est l'étape clé de la glycolyse ? (sigle)",["pfk-1","pfk1","pfk","phosphofructokinase","phosphofructokinase-1"],"")),
+N(A("Activateur ou inhibiteur de la PFK-1 ?",[["AMP, ADP","Activateurs (énergie basse)"],["Fructose 2,6-bisP","Activateur très puissant"],["ATP, citrate, H⁺","Inhibiteurs (énergie suffisante)"]],""),
+  null,
+  W("Comment la PFK-1 « mesure »-t-elle l'énergie de la cellule ?","Beaucoup d'AMP/ADP signale un manque d'énergie : la PFK-1 est activée et la glycolyse accélère pour refaire de l'ATP. Beaucoup d'ATP et de citrate signalent assez d'énergie : elle est freinée. L'ATP est à la fois substrat et inhibiteur (site allostérique occupé à forte concentration).",["AMP ↑ → active","ATP, citrate ↑ → freine","ATP substrat et inhibiteur"])),
+N(A("Relie chaque enzyme à son effecteur.",[["Acétyl-CoA carboxylase","Activée par le citrate"],["CPT-I","Inhibée par le malonyl-CoA"],["Pyruvate carboxylase","Activée par l'acétyl-CoA"],["Hexokinase (muscle)","Inhibée par le glucose 6-P"],["Pyruvate kinase","Activée par le fructose 1,6-bisP"]],""),
+  null),
+N(Q("Les hormones (insuline, glucagon) sont-elles des effecteurs allostériques ?",["Non : elles agissent par phosphorylation ou en faisant fabriquer des enzymes","Oui, toutes","Seulement l'insuline"],""),
+  E(["Les coenzymes sont les régulateurs"," des enzymes allostériques."],0,"Ce sont les effecteurs allostériques qui les régulent ; les coenzymes participent à la réaction.",""))
+]};
+
+/* ---------- FICHE 10 · COENZYMES ET VITAMINES HYDROSOLUBLES ---------- */
+LV.ez4={id:"ez4",t:"Vitamines B et C",s:"Enzymes · Fiche 10",ic:"🍊",items:[
+"1 Coenzymes",
+N([T(B_COE,"Coenzyme A",0,""),T(B_COE,"TPP",0,""),T(B_COE,"Biotine",0,""),T(B_COE,"NAD⁺",1,""),T(B_COE,"FAD",1,""),T(B_COE,"Phosphate de pyridoxal",0,"")],
+  A("Relie chaque coenzyme à ce qu'elle transporte.",[["Coenzyme A","Groupes acyle"],["Biotine","CO₂"],["Phosphate de pyridoxal","Groupes amine"],["THF","Groupes à 1 carbone"],["NADPH","Électrons pour les synthèses"]],"")),
+"2 Généralités",
+N(Q("Quelles vitamines hydrosolubles sont stockées ?",["B9 (≈ 3 mois, foie) et B12 (plusieurs années)","B1 et C","Toutes"],"Les autres : apports réguliers."),
+  null,
+  W("Comment limiter les pertes de vitamines hydrosolubles en cuisine ?","Elles passent dans l'eau et sont fragiles à la chaleur (B1, B9, C), à la lumière (B2, B9) et à l'oxygène (C) : cuissons courtes, à la vapeur ou avec peu d'eau, réutiliser l'eau de cuisson, consommer des fruits et légumes crus et frais.",["Cuisson courte, vapeur","Réutiliser l'eau","Cru et frais"])),
+"3-4 Les vitamines une par une",
+N(A("Relie chaque vitamine à sa carence.",[["B1","Béribéri, Gayet-Wernicke"],["B3","Pellagre (dermatite, diarrhée, démence)"],["B9","Anémie ; tube neural du fœtus"],["B12","Anémie, troubles neurologiques"],["C","Scorbut"]],""),
+  S("Quelle vitamine manque dans la pellagre ?",["b3","vitamine b3","niacine","pp","vitamine pp"],"")),
+N(A("Relie chaque vitamine au public à risque.",[["B1","Alcoolisme, dénutrition"],["B9","Grossesse"],["B12","Végétaliens, âgés, chirurgie gastrique"],["B3","Alimentation à base de maïs"],["B8","Blanc d'œuf cru en excès, nutrition parentérale"]],""),
+  null,
+  CAS("Une femme a un projet de grossesse.",W("Que lui recommande-t-on pour la vitamine B9, et pourquoi ?","Une supplémentation de 0,4 mg/j, à commencer 4 semaines avant la conception et jusqu'à 12 semaines de grossesse : les folates sont indispensables à la synthèse de l'ADN, et leur carence expose le fœtus à un défaut de fermeture du tube neural (spina bifida).",["0,4 mg/j","4 sem. avant → 12 sem.","Tube neural (spina bifida)"]))),
+N(Q("Pourquoi la vitamine B12 nécessite-t-elle le facteur intrinsèque ?",["Pour être absorbée dans l'iléon","Pour être stockée dans le foie","Pour être éliminée"],"Facteur intrinsèque fabriqué par l'estomac."),
+  [S("La B12 est-elle présente dans les végétaux ? (oui/non)",["non"],"Presque uniquement animale."),S("Quel organe fabrique le facteur intrinsèque ?",["estomac","l'estomac"],"")],
+  CAS("Une patiente opérée de l'estomac (gastrectomie).",Q("Quelle carence surveiller à long terme ?",["Vitamine B12 (plus de facteur intrinsèque)","Vitamine D","Vitamine K"],"Le stock (plusieurs années) retarde l'apparition."))),
+N(A("Relie chaque vitamine à sa fragilité.",[["B1","Chaleur, thiaminase des poissons crus"],["B2","Lumière (lait en bouteille transparente)"],["C","Oxygène, chaleur, la plus fragile"]],""),
+  F("La niacine peut être fabriquée à partir du {tryptophane} (60 mg → 1 mg).","")),
+N(A("Relie chaque vitamine à son rôle clé.",[["B1 (TPP)","Pyruvate → acétyl-CoA"],["B2 (FAD)","β-oxydation, chaîne respiratoire"],["B6 (PLP)","Transaminations"],["B8 (biotine)","Carboxylations"],["C","Hydroxylation du collagène, absorption du fer"]],""),
+  null)
+]};
+
+/* ---------- FICHE 11 · VITAMINES ---------- */
+LV.ez5={id:"ez5",t:"Hydro- et liposolubles, E et K",s:"Enzymes · Fiche 11",ic:"🛡",items:[
+"1 La solubilité décide de tout",
+N([T(B_HL,"Absorption directe → veine porte",0,""),T(B_HL,"Micelles → chylomicrons → lymphe",1,""),T(B_HL,"Stockage faible, urines",0,""),T(B_HL,"Stockage foie, tissu adipeux",1,""),T(B_HL,"Toxicité en excès (A, D)",1,""),T(B_HL,"Carence en quelques semaines",0,"")],
+  CAS("Patient atteint de mucoviscidose (insuffisance pancréatique).",Q("Quelles vitamines risquent de manquer ?",["A, D, E, K (malabsorption des graisses)","B1 et C","B12 seulement"],"Formes émulsionnées, prises avec un repas gras."))),
+N(Q("Pourquoi les marins attrapaient-ils le scorbut après 1 à 3 mois en mer ?",["La vitamine C, très hydrosoluble, n'est pas stockée","Ils manquaient de soleil","Ils mangeaient trop de viande"],""),
+  null),
+N(Q("Exception parmi les liposolubles :",["La vitamine K est peu stockée (carence en 1 à 2 semaines)","La vitamine A n'est pas stockée","La vitamine D s'élimine dans les urines"],"")),
+"2 Structure → fonction → fragilité",
+N(A("Relie chaque structure à son rôle.",[["Énediol (vitamine C)","Très réductrice, antioxydante"],["Isoalloxazine (B2)","Accepte 2 H, photosensible"],["Chromanol (E)","Antioxydant membranaire"],["Polyène conjugué (A)","Absorbe la lumière (vision)"],["Naphtoquinone (K)","Coenzyme de carboxylation"]],""),
+  null),
+N(Q("Quelle forme de vitamine C a l'activité vitaminique ?",["L'acide L-ascorbique seulement","Toutes les formes","L'acide érythorbique (E315)"],""),
+  null),
+"3 Vitamine E et prématuré",
+N(Q("Pourquoi le prématuré fait-il une anémie hémolytique par manque de vitamine E ?",["Peu de réserves + membranes riches en AGPI + O₂ et fer : peroxydation en chaîne","Manque de fer seul","Excès de vitamine K"],""),
+  O("Remets la peroxydation lipidique dans l'ordre.",["Initiation : un radical arrache un H à un AGPI","L• + O₂ → LOO•","Propagation : LOO• attaque l'AGPI voisin","Membrane rompue : hémolyse"],""),
+  W("Comment la vitamine E arrête-t-elle la peroxydation ?","Elle cède un atome d'hydrogène au radical peroxyle (LOO•) : la chaîne est coupée. Elle devient un radical stable qui ne propage pas, puis elle est régénérée par la vitamine C.",["Cède un H• à LOO•","Radical stable","Régénérée par la vitamine C"])),
+"4 Réseau antioxydant",
+N(O("Remets le réseau antioxydant dans l'ordre de régénération.",["Vitamine E (membrane)","Vitamine C","Glutathion","Glutathion réductase (FAD, B2)","NADPH (voie des pentoses)"],""),
+  null),
+"5 Vitamine K et AVK",
+N(Q("Rôle de la vitamine K :",["Coenzyme de la carboxylation Glu → Gla des facteurs II, VII, IX, X","Antioxydant","Vision"],""),
+  L("Légende le cycle de la vitamine K.",SVG_VK,["Quinone (forme alimentaire)","Hydroquinone (forme active)","γ-glutamyl carboxylase : Glu → Gla","VKOR : époxyde → quinone","Réduction en hydroquinone","Époxyde (forme usée)"],["Facteur intrinsèque","Aromatase"],"La VKOR recycle la vitamine : besoins faibles."),
+  null),
+N(Q("Comment agissent les AVK ?",["Ils bloquent la VKOR : la vitamine K reste en époxyde, les facteurs ne sont plus carboxylés","Ils détruisent la vitamine K alimentaire","Ils bloquent l'absorption du calcium"],"Surveillance par l'INR ; antidote : vitamine K à forte dose."),
+  E(["Chez un patient sous AVK,"," il faut supprimer les légumes verts"," riches en vitamine K."],1,"On ne les supprime pas : on garde des apports réguliers et stables d'un jour à l'autre.",""),
+  CAS("Patiente sous warfarine qui veut commencer un régime riche en salades et brocolis.",W("Que lui conseilles-tu ?","Ne pas supprimer la vitamine K mais garder des apports stables d'un jour à l'autre ; signaler au médecin ce changement d'alimentation (l'INR peut se déséquilibrer), ainsi que tout complément (vitamine K, E à forte dose, millepertuis, ginkgo). Ces précautions ne concernent pas les anticoagulants oraux directs.",["Apports réguliers, pas de suppression","Prévenir le médecin (INR)","Compléments à signaler"])))
+]};
+
+var ENZ_STATIONS=[
+ {id:"ecat",icon:"react",name:"La Forge des catalyseurs",sub:"Fiche 7",desc:"Énergie d'activation, classes EC, site actif, cofacteurs, dosages, enzymopathies.",levels:[LV.ez1a,LV.ez1b]},
+ {id:"ecin",icon:"ph",name:"Le Chronomètre",sub:"Fiche 8",desc:"Michaelis-Menten, Km, Vmax, température, pH, inhibiteurs, proenzymes.",levels:[LV.ez2a,LV.ez2b]},
+ {id:"eall",icon:"bond",name:"La Salle des commandes",sub:"Fiche 9",desc:"Enzymes allostériques, coopérativité, formes T et R, PFK-1, rétro-inhibition.",levels:[LV.ez3]},
+ {id:"evb",icon:"plate",name:"Le Verger des vitamines B et C",sub:"Fiche 10",desc:"Coenzymes, les 8 vitamines B et la C : rôles, sources, carences, publics à risque.",levels:[LV.ez4]},
+ {id:"evl",icon:"sun",name:"Le Bouclier antioxydant",sub:"Fiche 11",desc:"Hydro- et liposolubles, vitamine E et prématuré, réseau antioxydant, vitamine K et AVK.",levels:[LV.ez5]},
+ {id:"edefi",icon:"star",name:"Défi des enzymes",sub:"Révision express",desc:"20 notions tirées des 5 fiches.",levels:[{id:"ezx",t:"Révision express",s:"Enzymes et vitamines",ic:"⏱",defi:"enz",n:20}]}
+];
+(function(){Object.keys(LV).forEach(function(k){if(!/^ez/.test(k))return;LV[k].items.forEach(function(it){
+  var fs=[];if(!it||typeof it!=="object")return;if(it.nt){it.f.forEach(function(t){if(t)t.forEach(function(x){fs.push(x)})})}else fs.push(it);
+  fs.forEach(function(f){if(f&&f.k==="erreur"&&Array.isArray(f.bad)){var a=f.bad[0],b=f.bad[f.bad.length-1];
+    var seg=f.segs.slice(a,b+1).join("");f.segs=f.segs.slice(0,a).concat([seg],f.segs.slice(b+1));f.bad=a;}});});});})();
+
 WORLDS.lip={name:"Lipides",eyebrow:"Famille 2 · Lipides",title:"Le monde des graisses",sub:"Structure et métabolisme des lipides, des acides gras aux lipoprotéines, de la β-oxydation au cholestérol.",stations:LIP_STATIONS};
 WORLDS.pro={name:"Protéines",eyebrow:"Famille 3 · Protéines",title:"La fabrique des protéines",sub:"Acides aminés, peptides, structures, hémoglobine et acides nucléiques.",stations:PRO_STATIONS};
+WORLDS.enz={name:"Enzymes et vitamines",eyebrow:"Famille 4 · Enzymes et vitamines",title:"L'atelier des catalyseurs",sub:"Catalyse, cinétique, allostérie, coenzymes et vitamines.",stations:ENZ_STATIONS};
 
 /* ===== PALIERS 2 ET 3 DES GLUCIDES (ajoutés aux notions existantes, par numéro) ===== */
 var UP={};
@@ -2686,8 +2891,8 @@ var FAM=[
  {r:"bio",id:"chi",name:"Prologue · Chimie",sub:"Atome, liaisons, molécules, réactions, pH",c:"var(--lilac)",on:true,tag:"Commence ici",g:"atom"},
  {r:"bio",id:"glu",name:"Glucides",sub:"Oses, digestion, glycolyse, Krebs, besoins",c:"var(--amber)",on:true,tag:"Paliers 1 à 3",g:"hex"},
  {r:"bio",id:"lip",name:"Lipides",sub:"Structure et métabolisme : acides gras, cholestérol, lipoprotéines, β-oxydation, corps cétoniques",c:"var(--coral)",on:true,tag:"Paliers 1 à 3",g:"chain"},
- {r:"bio",id:"pro",name:"Protéines",sub:"Acides aminés, peptides, holo- et hétéroprotéines, acides nucléiques",c:"var(--sky)",on:true,tag:"Nouveau",g:"beads"},
- {r:"bio",id:"enz",name:"Enzymes et vitamines",sub:"Réaction enzymatique, allostérie, coenzymes",c:"var(--teal)",tag:"Vague 4",g:"key"},
+ {r:"bio",id:"pro",name:"Protéines",sub:"Acides aminés, peptides, holo- et hétéroprotéines, acides nucléiques",c:"var(--sky)",on:true,tag:"Paliers 1 à 3",g:"beads"},
+ {r:"bio",id:"enz",name:"Enzymes et vitamines",sub:"Réaction enzymatique, allostérie, coenzymes",c:"var(--teal)",on:true,tag:"Nouveau",g:"key"},
  {r:"bio",id:"meta",name:"Métabolisme intégré",sub:"Acides aminés, urée, glycogène, néoglucogenèse, carrefours, eau et minéraux",c:"var(--ok)",tag:"Vague 5",g:"drop"},
  {r:"cel",id:"cel",name:"Biologie cellulaire",sub:"Cellule, membranes, cycle, ADN, protéines, hémostase, cicatrisation",c:"var(--sky)",tag:"Vagues 6-7",g:"cellg"},
  {r:"cel",id:"his",name:"Histologie",sub:"Épithéliums, conjonctifs, nerveux, muscles, liquides, sang",c:"var(--lilac)",tag:"Vagues 8-9",g:"grid"},
