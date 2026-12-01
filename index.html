@@ -1665,7 +1665,236 @@ var LIP_STATIONS=[
   fs.forEach(function(f){if(f&&f.k==="erreur"&&Array.isArray(f.bad)){var a=f.bad[0],b=f.bad[f.bad.length-1];
     var seg=f.segs.slice(a,b+1).join("");f.segs=f.segs.slice(0,a).concat([seg],f.segs.slice(b+1));f.bad=a;}});});});})();
 
-WORLDS.lip={name:"Lipides",eyebrow:"Famille 2 · Lipides",title:"Le monde des graisses",sub:"Structure des lipides : acides gras, glycérides, cholestérol, membranes et vitamines liposolubles.",stations:LIP_STATIONS};
+/* ================= LIPIDES · MÉTABOLISME (fiches 1 à 5) ================= */
+var SVG_LPP='<svg viewBox="0 0 340 230" role="img" aria-label="Structure d\'une lipoprotéine">'+
+ '<circle cx="120" cy="115" r="92" fill="#2d2450" stroke="#72c6ff" stroke-width="3"/>'+
+ '<circle cx="120" cy="115" r="62" fill="#ffb547" opacity=".35"/>'+
+ (function(){var s="";for(var i=0;i<18;i++){var a=i*Math.PI/9,x=120+Math.cos(a)*86,y=115+Math.sin(a)*86;s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="#72c6ff"/>';}return s})()+
+ '<path d="M40 60 q-14 30 6 58 q8 14 -2 30" fill="none" stroke="#ae8dff" stroke-width="12" stroke-linecap="round"/>'+
+ '<path d="M196 70 q16 30 -2 60" fill="none" stroke="#ae8dff" stroke-width="12" stroke-linecap="round"/>'+
+ '<rect x="148" y="30" width="7" height="22" rx="3" fill="#ff8a70" transform="rotate(25 151 41)"/>'+
+ '<g fill="#ffb547"><circle cx="100" cy="100" r="6"/><circle cx="130" cy="120" r="6"/><circle cx="112" cy="140" r="6"/></g>'+
+ '<g fill="#d6a8ff"><rect x="135" y="90" width="12" height="6" rx="3"/><rect x="95" y="122" width="12" height="6" rx="3"/></g>'+
+ mk(1,120,26,300,30)+mk(2,152,40,300,72)+mk(3,198,95,300,114)+mk(4,112,140,300,156)+mk(5,141,93,300,198)+'</svg>';
+var SVG_CARN='<svg viewBox="0 0 340 220" role="img" aria-label="Navette de la carnitine">'+
+ '<rect x="100" y="16" width="12" height="190" fill="#5a4d8f"/><rect x="210" y="16" width="12" height="190" fill="#5a4d8f"/>'+
+ '<text x="48" y="208" text-anchor="middle" font-size="11" fill="#b4a9d2">cytosol</text><text x="275" y="208" text-anchor="middle" font-size="11" fill="#b4a9d2">matrice</text>'+
+ '<text x="40" y="60" text-anchor="middle" font-size="12" fill="#f4effd">AG</text><path d="M40 68 v30" stroke="#ffb547" stroke-width="3"/><text x="40" y="116" text-anchor="middle" font-size="12" fill="#f4effd">Acyl-CoA</text>'+
+ '<circle cx="106" cy="116" r="10" fill="#ff8a70"/><circle cx="216" cy="116" r="10" fill="#72c6ff"/><circle cx="216" cy="150" r="9" fill="#ae8dff"/>'+
+ '<path d="M118 116 h88 M226 116 h30" stroke="#ffb547" stroke-width="3"/><text x="285" y="120" text-anchor="middle" font-size="12" fill="#f4effd">Acyl-CoA</text><text x="285" y="150" text-anchor="middle" font-size="11" fill="#f4effd">→ β-ox.</text>'+
+ mk(1,40,84,150,30)+mk(2,106,116,70,170)+mk(3,216,150,170,180)+mk(4,216,116,260,60)+mk(5,160,116,160,80)+'</svg>';
+
+var B_LPS=[["Cœur hydrophobe",""],["Surface polaire",""]];
+var B_APO=[["Apo A",""],["Apo B48",""],["Apo B100",""],["Apo C",""],["Apo E",""]];
+var B_LIPO=[["Voie exogène","lipides du repas"],["Voie endogène","lipides du foie"],["Transport inverse","vers le foie"]];
+var B_LPL=[["Tissu adipeux","LPL stimulée par l'insuline"],["Muscle, cœur","LPL indépendante de l'insuline"]];
+var B_BOX=[["β-oxydation",""],["Lipogenèse",""]];
+var B_HORM=[["Active la lipolyse",""],["Inhibe la lipolyse",""]];
+var B_CETO=[["Cétogenèse (foie)",""],["Cétolyse (tissus)",""]];
+
+/* ---------- FICHE 1 · LIPOPROTÉINES ---------- */
+LV.lm1a={id:"lm1a",t:"Structure, apoprotéines, chylomicrons",s:"Métabolisme des lipides · Fiche 1 (1-3)",ic:"🚢",items:[
+"1 Aspect général",
+N(Q("Pourquoi les lipides ont-ils besoin de lipoprotéines ?",["Hydrophobes, ils ne peuvent pas circuler librement dans le sang ou la lymphe","Pour être digérés","Pour être stockés dans le foie"],"L'albumine transporte, elle, les AG libres."),
+  S("Quelle protéine du sang transporte les AG libres (non estérifiés) ?",["albumine","l'albumine"],"Surtout lors de la lipolyse."),
+  null),
+N([T(B_LPS,"Triglycérides",0,""),T(B_LPS,"Cholestérol estérifié",0,""),T(B_LPS,"Phospholipides",1,""),T(B_LPS,"Cholestérol libre",1,""),T(B_LPS,"Apoprotéines",1,"Pas de liaison covalente entre lipides et protéines.")],
+  L("Légende la lipoprotéine.",SVG_LPP,["Surface : phospholipides","Cholestérol libre","Apoprotéine","Triglycérides (cœur)","Cholestérol estérifié (cœur)"],["Albumine","Glycogène"],"Cœur hydrophobe (TG, cholestérol estérifié), enveloppe polaire (PL, cholestérol libre, apo)."),
+  null),
+N(O("Classe du moins dense au plus dense.",["Chylomicrons","VLDL","IDL","LDL","HDL"],"La densité augmente quand la part de lipides diminue."),
+  F("Plus une lipoprotéine contient de {lipides}, plus elle est grosse et {légère|legere} (faible densité).",""),
+  E(["Les HDL sont les lipoprotéines"," les plus grosses et les plus riches en lipides."],1,"Les HDL sont les plus petites et les plus denses (riches en protéines). Les plus grosses : chylomicrons.","")),
+"2 Les apoprotéines",
+N(A("Relie chaque apoprotéine à son rôle.",[["Apo A (A1)","Active la LCAT (HDL)"],["Apo B48","Structure des chylomicrons (entérocyte)"],["Apo B100","Reconnaissance par le récepteur des LDL"],["Apo C (C2)","Active la lipoprotéine lipase (LPL)"],["Apo E","Captation par les récepteurs du foie"]],""),
+  [S("Quelle apoprotéine active la LPL ?",["apo c","c","apoc","apo c2","c2"],""),S("Quelle apoprotéine reconnaît le récepteur des LDL ?",["apo b100","b100","apob100"],"")],
+  null),
+N(Q("Le chiffre de l'apo B48 indique…",["La masse de la protéine","Le nombre d'acides aminés","Le nombre de lipides"],"B48 : entérocyte ; B100 : hépatocyte."),
+  null),
+N(Q("Où agit la lipoprotéine lipase (LPL) ?",["Fixée sur la face interne des cellules endothéliales des capillaires (muscle, tissu adipeux, cœur)","Dans la lumière intestinale","Dans le foie uniquement"],"Elle hydrolyse les TG des lipoprotéines → AG captés par les tissus."),
+  [T(B_LPL,"Stockage des AG après le repas",0,""),T(B_LPL,"Fournir des AG pour la β-oxydation",1,"")]),
+"3 Les chylomicrons",
+N(O("Remets la formation des chylomicrons dans l'ordre.",["Sels biliaires : émulsion","Lipases pancréatiques → AG, monoglycérides","Micelles → membrane apicale","REL : réestérification en TG","Apoprotéines (RER) et Golgi","Exocytose → chylifère (lymphe)"],""),
+  E(["Les sels biliaires hydrolysent les triglycérides"," en acides gras et monoglycérides."],0,"La bile émulsionne (ce n'est pas une hydrolyse) ; ce sont les lipases qui hydrolysent.",""),
+  CAS("Patient avec une malabsorption des graisses (manque de bile).",Q("Quelles huiles peut-on lui proposer ?",["Des huiles à TCM (triglycérides à chaîne moyenne)","Plus d'huile d'olive","Des huiles riches en AG longs"],"Absorbés sans micelles ni chylomicrons, ils passent par la veine porte."))),
+N(Q("Pourquoi les chylomicrons passent-ils par la lymphe ?",["Trop gros pour les capillaires sanguins : chylifères → canal thoracique → veine subclavière gauche","Ils sont trop petits","Pour aller directement au foie"],"Les lipides absorbés évitent ainsi d'abord le foie."),
+  S("Quelle protéine transporte le cholestérol à travers la membrane apicale ? (sigle)",["npc1l1"],"")),
+N(C("Quel pourcentage de TG contient un chylomicron ?",90,"Composition proche du repas.","%"),
+  C("Demi-vie d'un chylomicron, en heures ?",1,"Présents seulement en période post-prandiale.","h")),
+N(O("Remets la dégradation des chylomicrons dans l'ordre.",["Chylomicron natif (apo A, B48)","Échanges avec les HDL : reçoit apo C et E","LPL (activée par l'apo C) : hydrolyse des TG","Restes de chylomicrons (apo B48, E)","Captés par le foie (récepteurs apo E)"],""),
+  W("Que deviennent les produits de la LPL sur les chylomicrons ?","Les AG sont captés par le muscle (β-oxydation, ATP) ou par le tissu adipeux (réestérifiés et stockés). Le glycérol reste dans le sang et est récupéré par le foie. Les restes de chylomicrons sont captés par le foie.",["AG → muscle ou tissu adipeux","Glycérol → foie","Restes → foie"]),
+  CAS("Déficit génétique en LPL.",Q("Conséquence ?",["Hyperchylomicronémie → hypertriglycéridémie (type I)","Hypercholestérolémie à LDL","Hypoglycémie"],"")))
+]};
+
+LV.lm1b={id:"lm1b",t:"VLDL, LDL, HDL et athérome",s:"Métabolisme des lipides · Fiche 1 (4-5)",ic:"❤",items:[
+"4 VLDL, IDL, LDL, HDL",
+N([T(B_LIPO,"Chylomicrons",0,""),T(B_LIPO,"VLDL",1,""),T(B_LIPO,"LDL",1,""),T(B_LIPO,"HDL",2,"")],
+  A("Relie chaque lipoprotéine à son rôle.",[["Chylomicrons","Lipides alimentaires (exogènes)"],["VLDL","Lipides endogènes du foie, surtout TG"],["LDL","Distribuent le cholestérol aux tissus"],["HDL","Ramènent l'excès de cholestérol au foie"]],"")),
+N(O("Remets la voie endogène dans l'ordre.",["Foie : VLDL","LPL : perte d'AG et d'apo C","IDL","Lipase hépatique","LDL","Récepteur apo B100 : endocytose"],""),
+  C("Demi-vie des VLDL, en heures ?",4,"Les LDL : plusieurs jours.","h")),
+N(A("Relie chaque lipoprotéine à sa composition dominante.",[["VLDL","60 % de TG"],["LDL","35 % de cholestérol estérifié"],["HDL","45 % d'apoprotéines"]],""),
+  null),
+N(Q("Quel organe capte la majorité des LDL ?",["Le foie (aussi surrénales et gonades)","Le muscle","L'intestin"],""),
+  S("Quelle enzyme des HDL estérifie le cholestérol récupéré ? (sigle)",["lcat"],"Activée par l'apo A.")),
+N(Q("Les HDL…",["Naissent discoïdes, se chargent de cholestérol estérifié et deviennent sphériques","Sont fabriquées par l'adipocyte","Transportent surtout des TG"],"Anti-inflammatoires, limitent l'oxydation des LDL."),
+  null,
+  CAS("Bilan : VLDL et TG élevés chez un patient.",Q("Quelle cause alimentaire chercher en priorité ?",["Excès de sucres, d'alcool et d'énergie","Manque de cholestérol alimentaire","Excès de fibres"],""))),
+"5 Lipoprotéines et santé",
+N(Q("« Bon » et « mauvais » cholestérol :",["Le même cholestérol ; seule la lipoprotéine change (LDL athérogènes, HDL protectrices)","Deux molécules différentes","Le bon est végétal, le mauvais animal"],"Appellations abusives."),
+  E(["Le « bon cholestérol »"," est une molécule différente"," du « mauvais cholestérol »."],1,"C'est la même molécule ; ce qui change, c'est la lipoprotéine qui la transporte.","")),
+N(O("Remets la formation de la plaque d'athérome dans l'ordre.",["Excès de LDL dans le sang","LDL oxydés","Captés par les macrophages (sans rétrocontrôle)","Cellules spumeuses dans la paroi","Plaque d'athérome"],""),
+  W("Pourquoi un foie surchargé en cholestérol fait-il monter le LDL sanguin ?","Le cholestérol en excès dans l'hépatocyte freine la HMG-CoA réductase et la synthèse des récepteurs de l'apo B100. Le foie se protège, mais il capte moins de LDL : ceux-ci s'accumulent dans le plasma. Même effet en cas de déficit génétique des récepteurs.",["Rétrocontrôle : récepteurs LDL ↓","Moins de LDL captés","LDL plasmatiques ↑"]))
+]};
+
+/* ---------- FICHE 2 · LIPOLYSE, β-OXYDATION, LIPOGENÈSE ---------- */
+LV.lm2a={id:"lm2a",t:"Lipolyse et β-oxydation",s:"Métabolisme des lipides · Fiche 2 (1-2)",ic:"🔥",items:[
+"1 La lipolyse",
+N(Q("La lipolyse, c'est…",["L'hydrolyse des TG de l'adipocyte en glycérol + 3 AG","La synthèse des AG","La dégradation du cholestérol"],"Jeûne, effort, stress."),
+  S("Quelle est l'enzyme clé de la lipolyse ?",["lipase hormono-sensible","lipase hormono sensible","lipase hs","la lipase hormono-sensible","lhs"],"")),
+N([T(B_HORM,"Glucagon",0,""),T(B_HORM,"Adrénaline",0,""),T(B_HORM,"Cortisol",0,""),T(B_HORM,"Hormones thyroïdiennes",0,""),T(B_HORM,"Insuline",1,"")],
+  O("Remets l'activation de la lipolyse dans l'ordre.",["Glucagon ou adrénaline sur son récepteur","Adénylate cyclase","AMPc","Protéine kinase","Lipase HS phosphorylée = active"],""),
+  W("Comment l'insuline freine-t-elle la lipolyse ?","Après un repas, l'insuline active une phosphatase qui retire le phosphate de la lipase hormono-sensible : déphosphorylée, elle est inactive. Les TG restent stockés et l'insuline favorise même leur mise en réserve.",["Phosphatase","Lipase HS déphosphorylée = inactive","Stockage favorisé"])),
+N(Q("Que deviennent les produits de la lipolyse ?",["AG → sang (albumine) → muscles, cœur, foie ; glycérol → foie (néoglucogenèse)","Tout est transformé en glucose","Tout reste dans l'adipocyte"],""),
+  E(["Lors de la lipolyse, les acides gras"," sont transformés en glucose par le foie."],1,"Seul le glycérol peut redevenir du glucose (glycérol kinase du foie). Les AG sont brûlés (β-oxydation).","")),
+"2 La β-oxydation",
+N(Q("Où a lieu la β-oxydation ?",["Dans la matrice mitochondriale","Dans le cytosol","Dans le réticulum"],"Coupure de 2 C en 2 C, libérés en acétyl-CoA."),
+  F("La β-oxydation oxyde le carbone {β|beta} (C{3}) et libère la chaîne {2} carbones par {2}.","")),
+N(Q("Coût de l'activation d'un AG en acyl-CoA :",["2 ATP (ATP → AMP + PPi)","1 ATP","Aucun"],"Acyl-CoA synthétase (thiokinase), irréversible."),
+  L("Légende la navette de la carnitine.",SVG_CARN,["Activation (acyl-CoA synthétase, 2 ATP)","CAT I (inhibée par le malonyl-CoA)","Translocase (membrane interne)","CAT II","Acyl-carnitine"],["Albumine","ACC"],"L'acyl-CoA ne traverse pas la membrane interne : il passe sous forme d'acyl-carnitine."),
+  null),
+N(O("Remets la navette de la carnitine dans l'ordre.",["Acyl-CoA (cytosol)","CAT I → acyl-carnitine","Translocase (membrane interne)","CAT II → acyl-CoA dans la matrice","La carnitine repart"],""),
+  null,
+  CAS("Une cliente veut prendre de la carnitine pour « brûler les graisses ».",Q("Que lui réponds-tu ?",["Le corps en fabrique (et la viande en apporte) : chez une personne en bonne santé, les compléments ne font pas brûler plus de graisses","C'est indispensable pour maigrir","Ça bloque la lipolyse"],""))),
+N(O("Remets les 4 réactions de l'hélice de Lynen dans l'ordre.",["Oxydation (FADH₂)","Hydratation","Oxydation (NADH,H⁺)","Thiolyse (acétyl-CoA libéré)"],""),
+  F("Chaque tour : 1 {FADH2|FADH₂|fadh2}, 1 {NADH|NADH,H⁺|nadh} et 1 {acétyl-CoA|acetyl-coa|acetyl coa}.","")),
+N(C("Acide palmitique (C16) : combien de tours d'hélice de Lynen ?",7,"(16 − 2)/2 = 7."),
+  [C("C16 : combien d'acétyl-CoA ?",8,"16/2 = 8 : le dernier tour coupe le butyryl-CoA en 2."),C("Acide stéarique (C18) : combien de tours ?",8,"(18 − 2)/2 = 8.")],
+  CAS("Calcule le bilan énergétique de l'acide palmitique (3 ATP/NADH, 2/FADH₂, 12/acétyl-CoA).",C("Combien d'ATP au total ?",129,"7×2 + 7×3 + 8×12 − 2 = 14 + 21 + 96 − 2 = 129.","ATP"))),
+N(Q("Pourquoi la dégradation des AG est-elle plus rentable que celle du glucose ?",["Leurs carbones sont moins oxydés : ≈ 8 ATP/C contre ≈ 6 pour le glucose","Ils sont plus petits","Ils ne passent pas par Krebs"],"129/16 vs 38/6."),
+  null,
+  W("Pourquoi la β-oxydation s'arrête-t-elle en effort intense anaérobie ?","Elle a besoin d'O₂ : sans O₂, la chaîne respiratoire se bloque, FAD et NAD⁺ ne sont plus régénérés et le cycle de Krebs s'arrête. Seule la glycolyse (avec fermentation lactique) fournit alors de l'ATP.",["Besoin d'O₂","FAD/NAD⁺ non régénérés","Seule la glycolyse"])),
+N(A("Relie chaque cas particulier à sa solution.",[["AG insaturé (cis)","Isomérase : cis-Δ3 → trans-Δ2 (1 FADH₂ en moins)"],["AG à nombre impair de C","Propionyl-CoA → succinyl-CoA (biotine, B12)"],["AG polyinsaturé","+ une réductase (NADPH)"]],""),
+  C("Acide palmitoléique (16:1) : combien d'ATP ?",127,"129 − 2 (une double liaison = 1 FADH₂ en moins).","ATP")),
+N(Q("Quelle quantité d'eau métabolique produit un acide palmitique ?",["145 H₂O","16 H₂O","2 H₂O"],"La bosse du chameau : réserve de graisse… et d'eau."))
+]};
+
+LV.lm2b={id:"lm2b",t:"Lipogenèse et régulation",s:"Métabolisme des lipides · Fiche 2 (2-4)",ic:"🔀",items:[
+"Régulation : le malonyl-CoA",
+N(Q("Quelle molécule sert d'interrupteur entre synthèse et dégradation des AG ?",["Le malonyl-CoA","L'acétyl-CoA","Le citrate"],"Il inhibe la CAT I."),
+  O("Après un repas : remets la chaîne dans l'ordre.",["Insuline","Phosphatase : ACC active","Malonyl-CoA ↑","Synthèse des AG ↑ et CAT I inhibée","β-oxydation stoppée"],""),
+  W("Pourquoi le malonyl-CoA empêche-t-il un « cycle inutile » ?","Il est le premier produit de la synthèse des AG et il bloque la CAT I, donc l'entrée des AG dans la mitochondrie. Quand on fabrique des AG, on ne les brûle pas ; au jeûne, l'ACC est inactivée, le malonyl-CoA baisse et la β-oxydation reprend.",["1er produit de la synthèse","Inhibe la CAT I","Les deux voies ne tournent pas ensemble"])),
+"3 La lipogenèse",
+N(Q("La lipogenèse a lieu…",["Dans le cytosol, surtout du foie et du tissu adipeux, après un repas","Dans la mitochondrie, au jeûne","Dans le muscle, à l'effort"],"Hormone : insuline."),
+  A("Relie chaque besoin de la lipogenèse à son origine.",[["Acétyl-CoA","Surtout le glucose (glycolyse → pyruvate)"],["NADPH,H⁺","Voie des pentoses phosphates (et enzyme malique)"],["ATP","Énergie"]],"")),
+N(O("Remets la synthèse du palmitate dans l'ordre.",["Acétyl-CoA + oxaloacétate → citrate","Citrate sort (translocase)","ATP citrate lyase : acétyl-CoA dans le cytosol","ACC : malonyl-CoA","AG synthase : 7 tours","Palmitate (C16)"],""),
+  F("Bilan : {8} acétyl-CoA + {7} ATP + {14} NADPH,H⁺ → palmitate.","")),
+N([T(B_BOX,"Mitochondrie",0,""),T(B_BOX,"Cytosol",1,""),T(B_BOX,"FAD et NAD⁺",0,""),T(B_BOX,"NADPH,H⁺",1,""),T(B_BOX,"Porteur : ACP",1,""),T(B_BOX,"Contrôle : CAT I",0,""),T(B_BOX,"Insuline",1,""),T(B_BOX,"Glucagon, adrénaline",0,"")],
+  E(["La lipogenèse est exactement l'inverse de la β-oxydation :"," mêmes enzymes, même lieu."],1,"Voies distinctes : lieux, enzymes, coenzymes et porteurs différents, régulées en sens opposé.","")),
+N(Q("Comment l'insuline favorise-t-elle la lipogenèse dans l'adipocyte ?",["LPL ↑, GLUT4, glycolyse ↑, ACC active, pentoses ↑, lipase HS inhibée","Elle active la lipase HS","Elle bloque l'entrée du glucose"],""),
+  null,
+  W("Pourquoi un excès de glucose (ou de fructose) favorise-t-il la synthèse des lipides ?","Il fournit tout ce qu'il faut : de l'acétyl-CoA (glycolyse), du NADPH (voie des pentoses phosphates) et du glycérol-3-P (DHAP) pour fabriquer les TG. L'insuline active en plus l'ACC.",["Acétyl-CoA","NADPH","Glycérol-3-P","Insuline → ACC"])),
+N(Q("Pourquoi l'homme doit-il trouver le linoléique et l'α-linolénique dans l'alimentation ?",["Ses désaturases ne créent pas de double liaison au-delà de Δ9","Il ne sait pas fabriquer d'AG","Ils sont détruits par la bile"],""),
+  S("Quelle hormone, produite par le tissu adipeux, freine l'appétit ?",["leptine","la leptine"],"Elle diminue le neuropeptide Y (hypothalamus)."))
+]};
+
+/* ---------- FICHE 3 · CÉTOGENÈSE ET CÉTOLYSE ---------- */
+LV.lm3={id:"lm3",t:"Cétogenèse et cétolyse",s:"Métabolisme des lipides · Fiche 3",ic:"🍏",items:[
+"1 Les corps cétoniques",
+N(A("Relie chaque corps cétonique à sa particularité.",[["Acétoacétate","Le premier formé"],["β-hydroxybutyrate","Le plus abondant dans le sang"],["Acétone","Déchet (haleine « pomme verte », urines)"]],""),
+  S("Quel est le corps cétonique le plus abondant dans le sang ?",["beta-hydroxybutyrate","β-hydroxybutyrate","bhb","beta hydroxybutyrate","hydroxybutyrate"],""),
+  E(["Les corps cétoniques sont des lipides"," transportés dans le sang par les lipoprotéines."],[0,1],"Ce ne sont pas des lipides : petites molécules solubles, qui traversent les membranes par simple diffusion.","")),
+N(Q("Quelle part de l'énergie du cerveau peuvent fournir les corps cétoniques en jeûne prolongé ?",["60 à 70 %","5 %","100 %"],"Épargne du glucose et des protéines musculaires."),
+  S("Quelles cellules ne peuvent utiliser que le glucose ? (sans mitochondries)",["hematies","hématies","globules rouges","les hematies","les hématies","erythrocytes","érythrocytes"],"")),
+"2 La cétogenèse",
+N(Q("Où a lieu la cétogenèse ?",["Dans la matrice mitochondriale de l'hépatocyte (foie seul)","Dans le muscle","Dans le cerveau"],"Jeûne prolongé, régime pauvre en glucides, effort prolongé, diabète non traité."),
+  O("Remets la cétogenèse dans l'ordre.",["2 acétyl-CoA → acétoacétyl-CoA (thiolase)","+ 1 acétyl-CoA → HMG-CoA (synthase)","HMG-CoA lyase → acétoacétate","Acétoacétate → β-hydroxybutyrate ou acétone"],""),
+  W("Pourquoi l'acétyl-CoA s'accumule-t-il dans le foie au jeûne ?","Le foie fait en même temps la β-oxydation (beaucoup d'acétyl-CoA) et la néoglucogenèse, qui consomme l'oxaloacétate. Or l'acétyl-CoA a besoin de l'oxaloacétate pour entrer dans le cycle de Krebs (citrate). Sans lui, il s'accumule et part vers la cétogenèse.",["β-oxydation → acétyl-CoA","Néoglucogenèse consomme l'oxaloacétate","Krebs bloqué → cétogenèse"])),
+N(Q("Quelles étapes sont communes avec la synthèse du cholestérol ?",["Les 2 premières, jusqu'au HMG-CoA (mais dans le cytosol pour le cholestérol)","Aucune","Toutes"],"L'HMG-CoA lyase, irréversible, est propre à la cétogenèse."),
+  null),
+"3 La cétolyse",
+N(Q("Quels tissus utilisent les corps cétoniques ?",["Muscles, cœur, rein, et le cerveau en jeûne prolongé","Le foie","Les hématies"],""),
+  W("Pourquoi le foie n'utilise-t-il jamais les corps cétoniques ?","Il n'a pas l'enzyme d'activation (succinyl-CoA transférase). Et ce serait inutile : c'est justement son excès d'acétyl-CoA qui déclenche la cétogenèse ; il les exporte vers les tissus.",["Pas de succinyl-CoA transférase","Il les produit à cause d'un excès d'acétyl-CoA"])),
+N(O("Remets la cétolyse dans l'ordre.",["β-hydroxybutyrate → acétoacétate (NADH)","Succinyl-CoA transférase → acétoacétyl-CoA","Thiolase → 2 acétyl-CoA","Cycle de Krebs → ATP"],""),
+  [T(B_CETO,"Matrice mitochondriale du foie",0,""),T(B_CETO,"Succinyl-CoA transférase",1,""),T(B_CETO,"HMG-CoA lyase",0,""),T(B_CETO,"Oxaloacétate disponible",1,"")]),
+"4 Régulation",
+N(Q("Quel est le principal facteur anticétogène ?",["L'insuline (elle inhibe la lipolyse)","Le glucagon","Le cortisol"],""),
+  A("Effet de chaque facteur sur la cétogenèse.",[["Jeûne, glucose peu disponible","↑"],["Repas riche en glucides","↓ (minimale)"],["Glucagon, adrénaline, cortisol","↑ (lipolyse)"],["Insuline","↓"]],"")),
+N(A("D'où vient l'acétyl-CoA ?",[["β-oxydation","Acides gras"],["Pyruvate déshydrogénase","Glucose (glycolyse)"],["Alcool","Éthanol → acétaldéhyde → acétate"],["Cétolyse","Corps cétoniques"]],"Molécule carrefour du métabolisme.")),
+"5 Applications",
+N(Q("Le régime cétogène :",["Très pauvre en glucides ; risques : déséquilibre électrolytique, carences, constipation, LDL ↑ ; jamais sans avis","Riche en sucres rapides","Sans risque pour tous"],"Utilisé dans certaines épilepsies."),
+  CAS("Jeune homme diabétique de type 1 : soif intense, urines abondantes, respiration rapide, haleine fruitée.",Q("Qu'évoques-tu ?",["Une acidocétose diabétique : urgence","Une cétose de jeûne banale","Une hypoglycémie"],"Sans insuline : lipolyse non freinée → corps cétoniques (acides) + hyperglycémie.")),
+  W("Quelle différence entre acidocétose diabétique et cétose de jeûne ?","Au jeûne, l'insuline, même basse, freine la lipolyse : la glycémie reste basse et le pH normal. Dans l'acidocétose (manque total d'insuline, DT1), rien ne freine la lipolyse : les corps cétoniques, acides, s'accumulent, avec une hyperglycémie : pH acide, déshydratation, risque de coma.",["Jeûne : insuline freine, pH normal","ACD : pas d'insuline, corps cétoniques ↑↑, hyperglycémie, pH acide"])),
+N(Q("Comment dépiste-t-on les corps cétoniques ?",["Bandelette urinaire ou lecteur de cétonémie","Glycémie capillaire seule","Prise de sang du cholestérol"],""))
+]};
+
+/* ---------- FICHE 4 · BIOSYNTHÈSE DES AG ---------- */
+LV.lm4={id:"lm4",t:"Biosynthèse des acides gras",s:"Métabolisme des lipides · Fiche 4",ic:"🏭",items:[
+"1 Généralités",
+N(Q("Où a surtout lieu la lipogenèse ?",["Foie et tissu adipeux (et glande mammaire pendant l'allaitement), dans le cytosol","Muscle et cerveau","Rein"],""),
+  S("Quel est le précurseur de la synthèse des AG ?",["acetyl-coa","acétyl-coa","acetyl coa","l'acetyl-coa","l'acétyl-coa"],"")),
+"2 La navette citrate-malate-pyruvate",
+N(Q("Pourquoi l'acétyl-CoA a-t-il besoin d'une navette ?",["Les membranes mitochondriales lui sont imperméables : il voyage sous forme de citrate","Il est trop gros pour le cytosol","Il est détruit dans le cytosol"],""),
+  A("Relie chaque enzyme de la navette à sa réaction.",[["Citrate synthase","Acétyl-CoA + oxaloacétate → citrate"],["ATP citrate lyase","Citrate → acétyl-CoA + oxaloacétate (cytosol)"],["Malate déshydrogénase","Oxaloacétate → malate"],["Enzyme malique","Malate → pyruvate + NADPH"],["Pyruvate carboxylase","Pyruvate → oxaloacétate (biotine)"]],""),
+  W("Quel est le double intérêt de la navette citrate-malate-pyruvate ?","Elle sort l'acétyl-CoA de la mitochondrie (sous forme de citrate) et fournit du NADPH dans le cytosol grâce à l'enzyme malique, indispensable aux réductions. Elle ne couvre qu'environ la moitié des besoins en NADPH ; le reste vient de la voie des pentoses phosphates.",["Sortie de l'acétyl-CoA","NADPH (enzyme malique)","≈ ½ ; reste : pentoses"])),
+"3 Synthèse de l'acide palmitique",
+N(Q("Quelle est l'étape clé de la synthèse des AG ?",["Acétyl-CoA → malonyl-CoA par l'acétyl-CoA carboxylase (biotine), irréversible","Citrate → acétyl-CoA","Palmitate → stéarate"],""),
+  S("Quelle vitamine est le cofacteur de l'ACC ?",["biotine","b8","vitamine b8","la biotine"],"")),
+N(Q("L'acide gras synthase…",["Complexe multienzymatique du cytosol ; la chaîne reste fixée sur l'ACP","Enzyme de la mitochondrie","Utilise le FAD"],"Fin : la palmityl thioestérase libère le palmitate."),
+  O("Remets les 4 réactions de l'hélice de Wakil dans l'ordre.",["Condensation (+ malonyl, − CO₂)","Réduction (NADPH)","Déshydratation","Réduction (NADPH)"],""),
+  CAS("On t'interroge sur le bilan de la synthèse d'un palmitate.",W("Explique d'où viennent 7 ATP et 14 NADPH.","7 ATP : il faut 7 malonyl-CoA (un par tour), chacun formé par l'ACC avec 1 ATP. 14 NADPH : 2 réductions par tour × 7 tours. Il faut 8 acétyl-CoA : 1 d'amorçage + 7 transformés en malonyl-CoA.",["7 malonyl-CoA = 7 ATP","2 réductions × 7 tours = 14 NADPH","8 acétyl-CoA"]))),
+N(Q("Que devient le CO₂ fixé par l'ACC ?",["Il est relâché à la condensation","Il est stocké","Il devient de l'urée"],"")),
+"4 AG insaturés",
+N(A("Relie chaque enzyme à son action.",[["Élongases (RE lisse)","+ 2 C par malonyl-CoA"],["Δ9 désaturase","Crée une double liaison en Δ9"]],""),
+  O("Remets dans l'ordre, à partir du palmitate.",["Acide palmitique 16:0","Élongase → acide stéarique 18:0","Δ9 désaturase → acide oléique 18:1"],""),
+  null),
+N(Q("Pourquoi conseille-t-on les poissons gras plutôt que compter sur l'α-linolénique ?",["La conversion de l'α-linolénique en EPA-DHA est faible","L'α-linolénique est toxique","Les poissons n'ont pas d'oméga 3"],""),
+  A("Relie chaque eicosanoïde à son rôle.",[["Prostaglandines","Contraction des muscles lisses (utérus), vasodilatation"],["Prostacycline","Antiagrégant plaquettaire"],["Leucotriènes","Migration des leucocytes, inflammation"]],"")),
+"5 Régulation",
+N(A("Activateur ou inhibiteur de l'ACC ?",[["Citrate","Activateur allostérique"],["Insuline","Activateur (déphosphorylation)"],["Palmitoyl-CoA","Inhibiteur (rétro-inhibition)"],["Glucagon, adrénaline","Inhibiteurs (phosphorylation)"]],""),
+  null),
+"6 Transport des AG",
+N(Q("Comment l'entérocyte reconstruit-il ses TG ?",["À partir du monoglycéride (MGAT puis DGAT), pas du glycérol-3-P","À partir du glycérol plasmatique","Il ne reconstruit pas de TG"],""),
+  E(["Comme le foie, l'entérocyte fabrique ses TG"," à partir du glycérol-3-phosphate."],1,"L'entérocyte part du 2-monoacylglycérol (MAG + acyl-CoA → DAG → TG).",""))
+]};
+
+/* ---------- FICHE 5 · CHOLESTÉROL ---------- */
+LV.lm5={id:"lm5",t:"Métabolisme du cholestérol",s:"Métabolisme des lipides · Fiche 5",ic:"💊",items:[
+"1 Origines",
+N(A("Origines du cholestérol.",[["Endogène (≈ 80 %)","≈ 800 mg/j, surtout le foie"],["Exogène","≈ 200 mg/j (produits animaux)"]],""),
+  C("Production endogène de cholestérol, en mg/j ?",800,"","mg")),
+"2 Biosynthèse",
+N(O("Remets la biosynthèse du cholestérol dans l'ordre.",["Acétyl-CoA","HMG-CoA","Mévalonate (6 C)","IPP (5 C)","Squalène (30 C)","Lanostérol","Cholestérol (27 C)"],""),
+  S("Quelle est l'enzyme clé de la synthèse du cholestérol ?",["hmg-coa reductase","hmg-coa réductase","hmg coa reductase","la hmg-coa reductase","hmgcoa reductase"],"Cible des statines."),
+  CAS("Ton patient prend une statine.",W("Explique comment elle fait baisser son LDL-cholestérol.","La statine bloque l'HMG-CoA réductase : le foie fabrique moins de cholestérol. La cellule « manque » de cholestérol et fabrique plus de récepteurs aux LDL : le foie capte davantage de LDL et le LDL sanguin baisse.",["Bloque l'HMG-CoA réductase","Récepteurs LDL ↑","LDL sanguin ↓"]))),
+N(Q("Où se déroule la synthèse du cholestérol ?",["Cytosol jusqu'à l'HMG-CoA, puis membrane du RE lisse","Matrice mitochondriale","Noyau"],""),
+  C("Combien d'acétyl-CoA faut-il pour un cholestérol ?",18,"6 mévalonates × 3 = 18, et 18 ATP.")),
+"3 Estérification",
+N(A("Relie chaque enzyme à son action.",[["ACAT","Estérifie le cholestérol dans les cellules (stockage)"],["LCAT","Estérifie le cholestérol dans les HDL (plasma)"],["Cholestérol estérase","Hydrolyse l'ester (intestin, cellules)"]],""),
+  null),
+"4 Régulation",
+N(Q("Quand le cholestérol augmente dans la cellule…",["HMG-CoA réductase ↓, ACAT ↑, récepteurs aux LDL ↓","Tout augmente","HMG-CoA réductase ↑"],"Rétrocontrôle négatif."),
+  A("Effet de chaque hormone sur l'HMG-CoA réductase.",[["Insuline","Active (déphosphorylation)"],["Glucagon","Inhibe (phosphorylation)"],["T3, T4","↑ l'enzyme et les récepteurs aux LDL"]],"D'où l'hypercholestérolémie fréquente dans l'hypothyroïdie.")),
+N(Q("Le cholestérol alimentaire influence-t-il beaucoup le cholestérol sanguin ?",["Peu chez la plupart des gens : la fabrication s'ajuste","Énormément, chez tout le monde","Jamais"],""),
+  A("Effet sur le LDL-cholestérol.",[["AG saturés et AG trans","↑"],["Remplacer les saturés par des insaturés","↓"],["Fibres solubles (avoine, légumineuses)","↓ (piègent les acides biliaires)"],["Oméga 3 des poissons gras","Surtout ↓ triglycérides"]],""),
+  CAS("Un patient a un LDL élevé et mange beaucoup de charcuterie et de beurre.",W("Quels conseils, et pourquoi ?","Réduire les AG saturés (charcuterie, beurre, produits laitiers entiers) et les AG trans, qui font monter le LDL ; les remplacer par des AG insaturés (huiles d'olive, colza, noix) ; augmenter les fibres solubles (avoine, légumineuses), qui piègent les acides biliaires ; poissons gras ; activité physique régulière (HDL ↑, TG ↓).",["↓ saturés et trans","→ insaturés","Fibres solubles","Activité physique"]))),
+"5 Catabolisme",
+N(Q("Le cholestérol peut-il fournir de l'énergie ?",["Non : l'organisme ne sait pas le transformer en acétyl-CoA","Oui, par la β-oxydation","Oui, par la glycolyse"],"Élimination par la bile : cholestérol libre et acides biliaires."),
+  S("Quelle est l'enzyme clé de la synthèse des acides biliaires ? (nom)",["7alpha-hydroxylase","7α-hydroxylase","7 alpha hydroxylase","cyp7a1","cholesterol 7alpha-hydroxylase","cholestérol 7α-hydroxylase"],"Inhibée par les acides biliaires."))
+]};
+
+/* nouvelles stations, insérées avant le défi */
+LIP_STATIONS.splice(LIP_STATIONS.length-1,0,
+ {id:"mlipo",icon:"drop",name:"Le Port des lipoprotéines",sub:"Métabolisme · Fiche 1",desc:"Apoprotéines, chylomicrons, VLDL, LDL, HDL et athérome.",levels:[LV.lm1a,LV.lm1b]},
+ {id:"mbox",icon:"mito",name:"La Centrale β",sub:"Métabolisme · Fiche 2",desc:"Lipolyse, navette carnitine, hélice de Lynen, bilan ATP, lipogenèse.",levels:[LV.lm2a,LV.lm2b]},
+ {id:"mceto",icon:"react",name:"La Distillerie cétonique",sub:"Métabolisme · Fiche 3",desc:"Corps cétoniques, cétogenèse, cétolyse, régime cétogène, acidocétose.",levels:[LV.lm3]},
+ {id:"mwak",icon:"chain",name:"L'Usine de Wakil",sub:"Métabolisme · Fiche 4",desc:"Navette citrate, ACC, acide gras synthase, élongation, désaturation.",levels:[LV.lm4]},
+ {id:"mchol",icon:"ring",name:"Le Contrôle du cholestérol",sub:"Métabolisme · Fiche 5",desc:"Biosynthèse, HMG-CoA réductase, statines, régulation, élimination.",levels:[LV.lm5]}
+);
+(function(){Object.keys(LV).forEach(function(k){if(!/^lm/.test(k))return;LV[k].items.forEach(function(it){
+  var fs=[];if(!it||typeof it!=="object")return;if(it.nt){it.f.forEach(function(t){if(t)t.forEach(function(x){fs.push(x)})})}else fs.push(it);
+  fs.forEach(function(f){if(f&&f.k==="erreur"&&Array.isArray(f.bad)){var a=f.bad[0],b=f.bad[f.bad.length-1];
+    var seg=f.segs.slice(a,b+1).join("");f.segs=f.segs.slice(0,a).concat([seg],f.segs.slice(b+1));f.bad=a;}});});});})();
+
+WORLDS.lip={name:"Lipides",eyebrow:"Famille 2 · Lipides",title:"Le monde des graisses",sub:"Structure et métabolisme des lipides, des acides gras aux lipoprotéines, de la β-oxydation au cholestérol.",stations:LIP_STATIONS};
 
 /* ===== PALIERS 2 ET 3 DES GLUCIDES (ajoutés aux notions existantes, par numéro) ===== */
 var UP={};
@@ -2187,7 +2416,7 @@ var REGIONS=[["bio","Biochimie","Les molécules du vivant et leur métabolisme"]
 var FAM=[
  {r:"bio",id:"chi",name:"Prologue · Chimie",sub:"Atome, liaisons, molécules, réactions, pH",c:"var(--lilac)",on:true,tag:"Commence ici",g:"atom"},
  {r:"bio",id:"glu",name:"Glucides",sub:"Oses, digestion, glycolyse, Krebs, besoins",c:"var(--amber)",on:true,tag:"Paliers 1 à 3",g:"hex"},
- {r:"bio",id:"lip",name:"Lipides",sub:"Acides gras, glycérides, cholestérol, membranes, vitamines A D E K",c:"var(--coral)",on:true,tag:"Nouveau",g:"chain"},
+ {r:"bio",id:"lip",name:"Lipides",sub:"Structure et métabolisme : acides gras, cholestérol, lipoprotéines, β-oxydation, corps cétoniques",c:"var(--coral)",on:true,tag:"Nouveau",g:"chain"},
  {r:"bio",id:"pro",name:"Protéines",sub:"Acides aminés, peptides, holo- et hétéroprotéines, acides nucléiques",c:"var(--sky)",tag:"Vague 3",g:"beads"},
  {r:"bio",id:"enz",name:"Enzymes et vitamines",sub:"Réaction enzymatique, allostérie, coenzymes",c:"var(--teal)",tag:"Vague 4",g:"key"},
  {r:"bio",id:"meta",name:"Métabolisme intégré",sub:"Acides aminés, urée, glycogène, néoglucogenèse, carrefours, eau et minéraux",c:"var(--ok)",tag:"Vague 5",g:"drop"},
